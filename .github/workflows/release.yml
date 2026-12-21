@@ -113,6 +113,7 @@ jobs:
 
   publish-release:
     needs: [build-windows, build-macos, build-macos-bigsur]
+    if: ${{ always() && (needs.build-windows.result == 'success' || needs.build-macos.result == 'success' || needs.build-macos-bigsur.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - name: Download release artifacts
