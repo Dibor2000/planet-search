@@ -620,9 +620,11 @@ void main() {
 
       // 3. Download PDF opens path picker dialog, streams progress, writes file.
       await tester.tap(find.byKey(const Key('patent_download_pdf_button')));
+      await tester.pump();
+      final pathInput = find.byKey(const Key('patent_pdf_path_input'));
+      await _pumpUntilFound(tester, pathInput);
       await tester.pumpAndSettle();
 
-      final pathInput = find.byKey(const Key('patent_pdf_path_input'));
       expect(pathInput, findsOneWidget);
       await tester.enterText(pathInput, pdfOutputPath);
       await tester.tap(

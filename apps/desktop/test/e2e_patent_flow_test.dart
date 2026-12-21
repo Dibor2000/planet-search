@@ -371,9 +371,12 @@ void main() {
 
       // 6. Download PDF -> verify saved file on disk.
       await tester.tap(find.byKey(const Key('patent_download_pdf_button')));
+      await tester.pump();
+      final pdfPathInput = find.byKey(const Key('patent_pdf_path_input'));
+      await pumpUntilFound(tester, pdfPathInput);
       await tester.pumpAndSettle();
       await tester.enterText(
-        find.byKey(const Key('patent_pdf_path_input')),
+        pdfPathInput,
         pdfOutputPath,
       );
       await tester.tap(

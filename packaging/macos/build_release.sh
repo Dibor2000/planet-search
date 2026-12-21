@@ -34,7 +34,7 @@ if [[ "$SKIP_CI" != "true" ]]; then
     flutter pub get
     flutter gen-l10n
     flutter analyze
-    flutter test
+    flutter test -r expanded
   )
 fi
 

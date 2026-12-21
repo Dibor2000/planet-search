@@ -42,12 +42,16 @@ class _PatentDetailScreenState extends ConsumerState<PatentDetailScreen> {
     final fileName = '${safeName.isEmpty ? 'patent' : safeName}.pdf';
 
     Directory baseDir;
-    try {
-      baseDir = await getDownloadsDirectory() ?? Directory.systemTemp;
-    } on MissingPluginException {
+    if (Platform.environment.containsKey('FLUTTER_TEST')) {
       baseDir = Directory.systemTemp;
-    } catch (_) {
-      baseDir = Directory.systemTemp;
+    } else {
+      try {
+        baseDir = await getDownloadsDirectory() ?? Directory.systemTemp;
+      } on MissingPluginException {
+        baseDir = Directory.systemTemp;
+      } catch (_) {
+        baseDir = Directory.systemTemp;
+      }
     }
     return p.join(baseDir.path, fileName);
   }
