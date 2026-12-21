@@ -3,10 +3,31 @@ set -euo pipefail
 
 VERSION="1.0.0"
 SKIP_CI="false"
-for arg in "$@"; do
-  case "$arg" in
-    --skip-ci) SKIP_CI="true" ;;
-    *) echo "Unknown argument: $arg" >&2; exit 1 ;;
+BIGSUR="false"
+DOWNLOAD_BASE_URL="https://github.com/Dibor2000/planet-search/releases/download"
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --skip-ci)
+      SKIP_CI="true"
+      shift
+      ;;
+    --bigsur)
+      BIGSUR="true"
+      shift
+      ;;
+    --download-base-url)
+      if [[ $# -lt 2 ]]; then
+        echo "ERROR: --download-base-url requires a value" >&2
+        exit 1
+      fi
+      DOWNLOAD_BASE_URL="${2%/}"
+      shift 2
+      ;;
+    *)
+      echo "Unknown argument: $1" >&2
+      exit 1
+      ;;
   esac
 done
 
@@ -16,8 +37,62 @@ CORE_DIR="$REPO_ROOT/packages/core"
 DESKTOP_DIR="$REPO_ROOT/apps/desktop"
 OUT_DIR="$SCRIPT_DIR/output"
 APP_BUNDLE="$DESKTOP_DIR/build/macos/Build/Products/Release/Patent Search.app"
-OUT_DMG="$OUT_DIR/PatentSearch-${VERSION}-macOS.dmg"
-MANIFEST="$OUT_DIR/update_manifest_macos.json"
+PBXPROJ="$DESKTOP_DIR/macos/Runner.xcodeproj/project.pbxproj"
+PODFILE="$DESKTOP_DIR/macos/Podfile"
+
+if [[ "$BIGSUR" == "true" ]]; then
+  TARGET_DEPLOYMENT="11.0"
+  DMG_FILENAME="PatentSearch-${VERSION}-macOS-BigSur.dmg"
+  MANIFEST_FILENAME="update_manifest_macos_bigsur.json"
+  DMG_VOLNAME="Patent Search (Big Sur)"
+  CHANGELOG_RU="Релиз Patent Search Desktop для macOS 11 Big Sur (Universal: Intel + Apple Silicon)."
+  CHANGELOG_EN="Patent Search Desktop release for macOS 11 Big Sur (Universal: Intel + Apple Silicon)."
+else
+  TARGET_DEPLOYMENT="12.0"
+  DMG_FILENAME="PatentSearch-${VERSION}-macOS.dmg"
+  MANIFEST_FILENAME="update_manifest_macos.json"
+  DMG_VOLNAME="Patent Search"
+  CHANGELOG_RU="Релиз Patent Search Desktop для macOS 12+."
+  CHANGELOG_EN="Patent Search Desktop release for macOS 12+."
+fi
+
+OUT_DMG="$OUT_DIR/$DMG_FILENAME"
+MANIFEST="$OUT_DIR/$MANIFEST_FILENAME"
+
+STAGING=""
+PBXPROJ_BACKUP=""
+PODFILE_BACKUP=""
+
+cleanup() {
+  if [[ -n "$PBXPROJ_BACKUP" && -f "$PBXPROJ_BACKUP" ]]; then
+    cp "$PBXPROJ_BACKUP" "$PBXPROJ"
+    rm -f "$PBXPROJ_BACKUP"
+  fi
+  if [[ -n "$PODFILE_BACKUP" && -f "$PODFILE_BACKUP" ]]; then
+    cp "$PODFILE_BACKUP" "$PODFILE"
+    rm -f "$PODFILE_BACKUP"
+  fi
+  if [[ -n "$STAGING" && -d "$STAGING" ]]; then
+    rm -rf "$STAGING"
+  fi
+}
+trap cleanup EXIT
+
+if [[ "$BIGSUR" == "true" ]]; then
+  echo "==> Configuring macOS ${TARGET_DEPLOYMENT} (Big Sur) deployment target"
+  PBXPROJ_BACKUP="$(mktemp)"
+  cp "$PBXPROJ" "$PBXPROJ_BACKUP"
+  sed -i '' 's/MACOSX_DEPLOYMENT_TARGET = 12\.0;/MACOSX_DEPLOYMENT_TARGET = 11.0;/g' "$PBXPROJ"
+
+  if [[ -f "$PODFILE" ]]; then
+    PODFILE_BACKUP="$(mktemp)"
+    cp "$PODFILE" "$PODFILE_BACKUP"
+    sed -i '' "s/platform :osx, '12\.0'/platform :osx, '11.0'/g" "$PODFILE"
+  fi
+
+  export MACOSX_DEPLOYMENT_TARGET="11.0"
+  rm -f "$CORE_DIR/pubspec.lock" "$DESKTOP_DIR/pubspec.lock"
+fi
 
 if [[ "$SKIP_CI" != "true" ]]; then
   echo "==> core: dart pub get / analyze / test"
@@ -36,9 +111,20 @@ if [[ "$SKIP_CI" != "true" ]]; then
     flutter analyze
     flutter test -r expanded
   )
+elif [[ "$BIGSUR" == "true" ]]; then
+  echo "==> Big Sur: resolving packages & generating l10n"
+  (
+    cd "$CORE_DIR"
+    dart pub get
+  )
+  (
+    cd "$DESKTOP_DIR"
+    flutter pub get
+    flutter gen-l10n
+  )
 fi
 
-echo "==> Building Flutter macOS Release"
+echo "==> Building Flutter macOS Release (target: ${TARGET_DEPLOYMENT})"
 (
   cd "$DESKTOP_DIR"
   flutter config --enable-macos-desktop
@@ -50,18 +136,20 @@ if [[ ! -d "$APP_BUNDLE" ]]; then
   exit 1
 fi
 
+echo "==> Verifying built bundle metadata"
+echo "    LSMinimumSystemVersion: $(defaults read "$APP_BUNDLE/Contents/Info.plist" LSMinimumSystemVersion)"
+lipo -info "$APP_BUNDLE/Contents/MacOS/Patent Search" || true
+
 echo "==> Packaging DMG: $OUT_DMG"
 mkdir -p "$OUT_DIR"
 rm -f "$OUT_DMG"
 
 STAGING="$(mktemp -d)"
-trap 'rm -rf "$STAGING"' EXIT
-
 cp -R "$APP_BUNDLE" "$STAGING/Patent Search.app"
 ln -s /Applications "$STAGING/Applications"
 
 hdiutil create \
-  -volname "Patent Search" \
+  -volname "$DMG_VOLNAME" \
   -srcfolder "$STAGING" \
   -ov \
   -format UDZO \
@@ -75,10 +163,11 @@ cat > "$MANIFEST" <<EOF
 {
   "version": "${VERSION}",
   "platform": "macos",
+  "minOsVersion": "${TARGET_DEPLOYMENT}",
   "releaseDate": "${RELEASE_DATE}",
-  "changelogRu": "Релиз Patent Search Desktop для macOS.",
-  "changelogEn": "Patent Search Desktop release for macOS.",
-  "downloadUrl": "https://releases.example.com/patent-search/v${VERSION}/PatentSearch-${VERSION}-macOS.dmg",
+  "changelogRu": "${CHANGELOG_RU}",
+  "changelogEn": "${CHANGELOG_EN}",
+  "downloadUrl": "${DOWNLOAD_BASE_URL}/v${VERSION}/${DMG_FILENAME}",
   "sha256": "${SHA256}",
   "sizeBytes": ${SIZE_BYTES},
   "mandatory": false,

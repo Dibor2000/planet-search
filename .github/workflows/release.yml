@@ -73,7 +73,7 @@ jobs:
       - name: Build & package macOS DMG
         run: |
           chmod +x packaging/macos/build_release.sh
-          ./packaging/macos/build_release.sh
+          ./packaging/macos/build_release.sh --download-base-url "https://github.com/${{ github.repository }}/releases/download"
 
       - name: Upload macOS release artifact
         uses: actions/upload-artifact@v4
@@ -84,8 +84,35 @@ jobs:
             packaging/macos/output/update_manifest_macos.json
           if-no-files-found: error
 
+  build-macos-bigsur:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter (3.44.x for macOS 11 Big Sur)
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.x'
+          channel: stable
+          cache: true
+
+      - name: Build & package macOS 11 Big Sur DMG
+        run: |
+          chmod +x packaging/macos/build_release.sh
+          ./packaging/macos/build_release.sh --bigsur --skip-ci --download-base-url "https://github.com/${{ github.repository }}/releases/download"
+
+      - name: Upload macOS Big Sur release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-macos-bigsur
+          path: |
+            packaging/macos/output/PatentSearch-*-macOS-BigSur.dmg
+            packaging/macos/output/update_manifest_macos_bigsur.json
+          if-no-files-found: error
+
   publish-release:
-    needs: [build-windows, build-macos]
+    needs: [build-windows, build-macos, build-macos-bigsur]
     runs-on: ubuntu-latest
     steps:
       - name: Download release artifacts
@@ -108,12 +135,13 @@ jobs:
 
             ### Загрузка / Downloads
             - **Windows (x64):** `PatentSearch-Setup-1.0.0.exe` (установщик Inno Setup + `update_manifest.json`)
-            - **macOS:** `PatentSearch-1.0.0-macOS.dmg` (образ приложения + `update_manifest_macos.json`)
+            - **macOS 12+ (Monterey и новее):** `PatentSearch-1.0.0-macOS.dmg` (образ приложения + `update_manifest_macos.json`)
+            - **macOS 11 (Big Sur, Intel + Apple Silicon):** `PatentSearch-1.0.0-macOS-BigSur.dmg` (совместимая сборка + `update_manifest_macos_bigsur.json`)
 
             ### Установка / Installation
             - **Windows:** запустите `PatentSearch-Setup-1.0.0.exe` и следуйте инструкциям мастера установки.
-            - **macOS:** откройте `PatentSearch-1.0.0-macOS.dmg` и перетащите **`Patent Search.app`** в папку **`Applications`**.
+            - **macOS (12+ или 11 Big Sur):** откройте соответствующий `.dmg` и перетащите **`Patent Search.app`** в папку **`Applications`**.
               > Поскольку сборка не подписана платным сертификатом Apple Developer, при первом запуске нажмите правой кнопкой по `Patent Search.app` → **Открыть** (или разрешите в «Настройки → Конфиденциальность и безопасность → Всё равно открыть»).
 
             ### Проверка целостности / Checksums
-            Контрольные суммы SHA-256 и размеры файлов приведены в `update_manifest.json` (Windows) и `update_manifest_macos.json` (macOS).
+            Контрольные суммы SHA-256 и размеры файлов приведены в `update_manifest.json` (Windows), `update_manifest_macos.json` (macOS 12+) и `update_manifest_macos_bigsur.json` (macOS 11 Big Sur).
