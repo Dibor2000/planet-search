@@ -140,6 +140,23 @@ echo "==> Verifying built bundle metadata"
 echo "    LSMinimumSystemVersion: $(defaults read "$APP_BUNDLE/Contents/Info.plist" LSMinimumSystemVersion)"
 lipo -info "$APP_BUNDLE/Contents/MacOS/Patent Search" || true
 
+ENTITLEMENTS="$DESKTOP_DIR/macos/Runner/Release.entitlements"
+echo "==> Signing app bundle with Hardened Runtime"
+if [[ -n "${APPLE_SIGN_IDENTITY:-}" ]]; then
+  echo "    Using Developer ID identity: $APPLE_SIGN_IDENTITY"
+  codesign --force --deep --timestamp --options runtime \
+    --entitlements "$ENTITLEMENTS" \
+    --sign "$APPLE_SIGN_IDENTITY" \
+    "$APP_BUNDLE"
+else
+  echo "    Using ad-hoc signature with Hardened Runtime (no APPLE_SIGN_IDENTITY set)"
+  codesign --force --deep --options runtime \
+    --entitlements "$ENTITLEMENTS" \
+    --sign - \
+    "$APP_BUNDLE"
+fi
+codesign -dv --verbose=2 "$APP_BUNDLE" 2>&1 || true
+
 echo "==> Packaging DMG: $OUT_DMG"
 mkdir -p "$OUT_DIR"
 rm -f "$OUT_DMG"
@@ -148,12 +165,46 @@ STAGING="$(mktemp -d)"
 cp -R "$APP_BUNDLE" "$STAGING/Patent Search.app"
 ln -s /Applications "$STAGING/Applications"
 
+cat > "$STAGING/КАК_ОТКРЫТЬ.txt" <<'GUIDE'
+Patent Search Desktop — как открыть приложение на macOS
+
+1. Перетащите «Patent Search.app» в папку «Applications» (Программы).
+   Не запускайте приложение прямо из открытого образа диска (.dmg).
+
+2. Так как тестовая сборка не подписана платным сертификатом Apple Developer,
+   при первом запуске macOS покажет предупреждение Gatekeeper.
+   Чтобы открыть приложение один раз:
+   - Откройте папку «Программы» (Applications).
+   - Нажмите ПРАВОЙ кнопкой мыши (или Control + клик) по «Patent Search».
+   - Выберите «Открыть», затем снова нажмите «Открыть» в появившемся окне.
+
+   Если macOS всё ещё блокирует запуск:
+   - Откройте «Системные настройки» → «Защита и безопасность» → «Основные».
+   - Нажмите «Всё равно открыть» напротив сообщения про «Patent Search».
+
+   Либо выполните одну команду в Терминале (если перенесли в /Applications):
+   xattr -dr com.apple.quarantine "/Applications/Patent Search.app"
+GUIDE
+
 hdiutil create \
   -volname "$DMG_VOLNAME" \
   -srcfolder "$STAGING" \
   -ov \
   -format UDZO \
   "$OUT_DMG"
+
+if [[ -n "${APPLE_SIGN_IDENTITY:-}" ]]; then
+  codesign --force --timestamp --sign "$APPLE_SIGN_IDENTITY" "$OUT_DMG"
+  if [[ -n "${APPLE_ID:-}" && -n "${APPLE_TEAM_ID:-}" && -n "${APPLE_APP_PASSWORD:-}" ]]; then
+    echo "==> Submitting DMG for Apple notarization"
+    xcrun notarytool submit "$OUT_DMG" \
+      --apple-id "$APPLE_ID" \
+      --team-id "$APPLE_TEAM_ID" \
+      --password "$APPLE_APP_PASSWORD" \
+      --wait
+    xcrun stapler staple "$OUT_DMG"
+  fi
+fi
 
 SHA256="$(shasum -a 256 "$OUT_DMG" | awk '{print $1}')"
 SIZE_BYTES="$(stat -f%z "$OUT_DMG")"
