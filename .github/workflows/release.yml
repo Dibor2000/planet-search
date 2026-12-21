@@ -1,0 +1,119 @@
+name: Release (Windows + macOS)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v1.0.0)'
+        required: false
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Ensure Inno Setup 6 is installed
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") -and -not (Get-Command iscc -ErrorAction SilentlyContinue)) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          Push-Location packages/core
+          dart pub get
+          Pop-Location
+          Push-Location apps/desktop
+          flutter pub get
+          Pop-Location
+
+      - name: Run CI & build Windows installer
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File packaging/windows/build_release.ps1 -DownloadBaseUrl "https://github.com/${{ github.repository }}/releases/download"
+
+      - name: Upload Windows release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: |
+            packaging/windows/output/PatentSearch-Setup-*.exe
+            packaging/windows/output/update_manifest.json
+          if-no-files-found: error
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build & package macOS DMG
+        run: |
+          chmod +x packaging/macos/build_release.sh
+          ./packaging/macos/build_release.sh
+
+      - name: Upload macOS release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-macos
+          path: |
+            packaging/macos/output/PatentSearch-*-macOS.dmg
+            packaging/macos/output/update_manifest_macos.json
+          if-no-files-found: error
+
+  publish-release:
+    needs: [build-windows, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: List release assets
+        run: ls -la release-assets
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: Patent Search Desktop ${{ inputs.tag || github.ref_name }}
+          files: release-assets/*
+          body: |
+            ## Patent Search Desktop ${{ inputs.tag || github.ref_name }}
+
+            ### Загрузка / Downloads
+            - **Windows (x64):** `PatentSearch-Setup-1.0.0.exe` (установщик Inno Setup + `update_manifest.json`)
+            - **macOS:** `PatentSearch-1.0.0-macOS.dmg` (образ приложения + `update_manifest_macos.json`)
+
+            ### Установка / Installation
+            - **Windows:** запустите `PatentSearch-Setup-1.0.0.exe` и следуйте инструкциям мастера установки.
+            - **macOS:** откройте `PatentSearch-1.0.0-macOS.dmg` и перетащите **`Patent Search.app`** в папку **`Applications`**.
+              > Поскольку сборка не подписана платным сертификатом Apple Developer, при первом запуске нажмите правой кнопкой по `Patent Search.app` → **Открыть** (или разрешите в «Настройки → Конфиденциальность и безопасность → Всё равно открыть»).
+
+            ### Проверка целостности / Checksums
+            Контрольные суммы SHA-256 и размеры файлов приведены в `update_manifest.json` (Windows) и `update_manifest_macos.json` (macOS).
