@@ -139,6 +139,8 @@ fi
 echo "==> Verifying built bundle metadata"
 echo "    LSMinimumSystemVersion: $(defaults read "$APP_BUNDLE/Contents/Info.plist" LSMinimumSystemVersion)"
 lipo -info "$APP_BUNDLE/Contents/MacOS/Patent Search" || true
+echo "    FLTEnableImpeller: $(defaults read "$APP_BUNDLE/Contents/Info.plist" FLTEnableImpeller || echo 'unset')"
+find "$APP_BUNDLE/Contents/Frameworks" -name '*.dylib' -exec lipo -info {} + 2>/dev/null || true
 
 ENTITLEMENTS="$DESKTOP_DIR/macos/Runner/Release.entitlements"
 echo "==> Signing app bundle with Hardened Runtime"
