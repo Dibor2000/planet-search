@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "dictionaryId": "synonyms_en",
+  "language": "en",
+  "updatedAt": "2026-12-16T12:25:00Z",
+  "groups": [
+    {
+      "id": "syn-en-0001",
+      "canonical": "apparatus",
+      "domain": "structural",
+      "terms": ["apparatus", "device", "unit", "assembly", "mechanism", "equipment", "instrument", "system"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0002",
+      "canonical": "method",
+      "domain": "structural",
+      "terms": ["method", "process", "technique", "procedure", "approach", "workflow"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0003",
+      "canonical": "comprising",
+      "domain": "legal",
+      "terms": ["comprising", "including", "containing", "having", "incorporating"],
+      "weight": 0.9
+    },
+    {
+      "id": "syn-en-0004",
+      "canonical": "connected",
+      "domain": "structural",
+      "terms": ["connected", "coupled", "linked", "attached", "joined", "interconnected", "fastened"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0005",
+      "canonical": "configured to",
+      "domain": "structural",
+      "terms": ["configured to", "adapted to", "arranged to", "operable to", "designed to"],
+      "weight": 0.85
+    },
+    {
+      "id": "syn-en-0006",
+      "canonical": "plurality",
+      "domain": "structural",
+      "terms": ["plurality", "multiplicity", "set", "array", "collection", "group"],
+      "weight": 0.9
+    },
+    {
+      "id": "syn-en-0007",
+      "canonical": "disposed",
+      "domain": "structural",
+      "terms": ["disposed", "arranged", "positioned", "mounted", "located", "situated", "placed"],
+      "weight": 0.9
+    },
+    {
+      "id": "syn-en-0008",
+      "canonical": "determine",
+      "domain": "structural",
+      "terms": ["determine", "compute", "calculate", "estimate", "derive", "evaluate", "identify"],
+      "weight": 0.9
+    },
+    {
+      "id": "syn-en-0009",
+      "canonical": "transmit",
+      "domain": "electronics",
+      "terms": ["transmit", "send", "broadcast", "emit", "forward", "convey", "output"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0010",
+      "canonical": "receive",
+      "domain": "electronics",
+      "terms": ["receive", "obtain", "acquire", "capture", "collect", "accept"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0011",
+      "canonical": "housing",
+      "domain": "mechanics",
+      "terms": ["housing", "casing", "enclosure", "shell", "chassis", "body", "frame"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0012",
+      "canonical": "shaft",
+      "domain": "mechanics",
+      "terms": ["shaft", "spindle", "axle", "rod", "arbor"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0013",
+      "canonical": "actuator",
+      "domain": "mechanics",
+      "terms": ["actuator", "drive", "motor", "servomotor", "driver", "mover"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0014",
+      "canonical": "valve",
+      "domain": "mechanics",
+      "terms": ["valve", "gate", "throttle", "regulator", "stopcock", "damper"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0015",
+      "canonical": "seal",
+      "domain": "mechanics",
+      "terms": ["seal", "gasket", "packing", "o-ring", "sealing ring", "bushing"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0016",
+      "canonical": "fastener",
+      "domain": "mechanics",
+      "terms": ["fastener", "bolt", "screw", "rivet", "pin", "clamp", "latch"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0017",
+      "canonical": "conduit",
+      "domain": "mechanics",
+      "terms": ["conduit", "duct", "channel", "passage", "pipe", "tube", "manifold"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0018",
+      "canonical": "spring",
+      "domain": "mechanics",
+      "terms": ["spring", "biasing member", "elastic member", "resilient element"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0019",
+      "canonical": "heat exchanger",
+      "domain": "mechanics",
+      "terms": ["heat exchanger", "radiator", "condenser", "evaporator", "thermal transfer unit", "heat sink"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0020",
+      "canonical": "sensor",
+      "domain": "electronics",
+      "terms": ["sensor", "detector", "transducer", "probe", "sensing element", "pickup"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0021",
+      "canonical": "processor",
+      "domain": "it_software",
+      "terms": ["processor", "cpu", "microprocessor", "controller", "processing unit", "compute core", "soc"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0022",
+      "canonical": "memory",
+      "domain": "it_software",
+      "terms": ["memory", "storage", "ram", "rom", "flash", "buffer", "cache", "register"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0023",
+      "canonical": "integrated circuit",
+      "domain": "electronics",
+      "terms": ["integrated circuit", "ic", "microchip", "chip", "semiconductor die", "asic", "fpga"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0024",
+      "canonical": "battery",
+      "domain": "electronics",
+      "terms": ["battery", "cell", "secondary cell", "accumulator", "energy storage device", "power cell"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0025",
+      "canonical": "substrate",
+      "domain": "electronics",
+      "terms": ["substrate", "wafer", "base layer", "carrier", "support plate"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0026",
+      "canonical": "dielectric",
+      "domain": "electronics",
+      "terms": ["dielectric", "insulator", "insulating layer", "passivation layer"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0027",
+      "canonical": "power converter",
+      "domain": "electronics",
+      "terms": ["power converter", "inverter", "rectifier", "dc-dc converter", "voltage regulator", "power supply"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0028",
+      "canonical": "antenna",
+      "domain": "electronics",
+      "terms": ["antenna", "aerial", "radiating element", "antenna array", "transducer"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0029",
+      "canonical": "neural network",
+      "domain": "it_software",
+      "terms": ["neural network", "deep learning model", "cnn", "rnn", "transformer", "ml model", "classifier"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0030",
+      "canonical": "encryption",
+      "domain": "it_software",
+      "terms": ["encryption", "ciphering", "cryptographic encoding", "scrambling"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0031",
+      "canonical": "authentication",
+      "domain": "it_software",
+      "terms": ["authentication", "verification", "identity check", "authorization", "validation"],
+      "weight": 0.9
+    },
+    {
+      "id": "syn-en-0032",
+      "canonical": "database",
+      "domain": "it_software",
+      "terms": ["database", "data store", "repository", "datastore", "ledger", "registry"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0033",
+      "canonical": "packet",
+      "domain": "it_software",
+      "terms": ["packet", "datagram", "frame", "protocol data unit", "message"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0034",
+      "canonical": "feature vector",
+      "domain": "it_software",
+      "terms": ["feature vector", "embedding", "latent vector", "descriptor", "representation"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0035",
+      "canonical": "compound",
+      "domain": "chemistry",
+      "terms": ["compound", "chemical entity", "molecule", "agent", "substance", "derivative"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0036",
+      "canonical": "composition",
+      "domain": "chemistry",
+      "terms": ["composition", "formulation", "mixture", "blend", "preparation"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0037",
+      "canonical": "polymer",
+      "domain": "chemistry",
+      "terms": ["polymer", "macromolecule", "resin", "copolymer", "elastomer", "plastic"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0038",
+      "canonical": "catalyst",
+      "domain": "chemistry",
+      "terms": ["catalyst", "catalytic agent", "promoter", "initiator"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0039",
+      "canonical": "solvent",
+      "domain": "chemistry",
+      "terms": ["solvent", "diluent", "carrier liquid", "reaction medium"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0040",
+      "canonical": "coating",
+      "domain": "chemistry",
+      "terms": ["coating", "film", "layer", "cladding", "surface finish", "varnish"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0041",
+      "canonical": "membrane",
+      "domain": "chemistry",
+      "terms": ["membrane", "separator", "diaphragm", "permeable film", "filter sheet"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0042",
+      "canonical": "antibody",
+      "domain": "biotech",
+      "terms": ["antibody", "immunoglobulin", "mab", "antigen-binding fragment", "nanobody"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0043",
+      "canonical": "nucleic acid",
+      "domain": "biotech",
+      "terms": ["nucleic acid", "polynucleotide", "oligonucleotide", "dna", "rna", "mrna"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0044",
+      "canonical": "protein",
+      "domain": "biotech",
+      "terms": ["protein", "polypeptide", "peptide", "fusion protein", "recombinant protein"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0045",
+      "canonical": "vaccine",
+      "domain": "biotech",
+      "terms": ["vaccine", "immunogenic composition", "toxoid", "immunization agent"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0046",
+      "canonical": "laser",
+      "domain": "optics",
+      "terms": ["laser", "coherent light source", "laser diode", "optical oscillator"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0047",
+      "canonical": "lens",
+      "domain": "optics",
+      "terms": ["lens", "objective", "optical element", "focusing element", "collimator"],
+      "weight": 0.95
+    },
+    {
+      "id": "syn-en-0048",
+      "canonical": "optical fiber",
+      "domain": "optics",
+      "terms": ["optical fiber", "lightguide", "fiber waveguide", "fiber optic cable"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0049",
+      "canonical": "photodetector",
+      "domain": "optics",
+      "terms": ["photodetector", "photodiode", "photosensor", "optical detector", "image sensor"],
+      "weight": 1.0
+    },
+    {
+      "id": "syn-en-0050",
+      "canonical": "display",
+      "domain": "optics",
+      "terms": ["display", "screen", "panel", "monitor", "lcd", "oled", "display device"],
+      "weight": 1.0
+    }
+  ]
+}

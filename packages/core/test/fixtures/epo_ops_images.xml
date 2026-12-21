@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ops:world-patent-data xmlns:ops="http://ops.epo.org">
+  <ops:document-inquiry>
+    <ops:publication-reference>
+      <document-id document-id-type="docdb">
+        <country>EP</country>
+        <doc-number>3910531</doc-number>
+        <kind>A1</kind>
+      </document-id>
+    </ops:publication-reference>
+    <ops:inquiry-result>
+      <ops:document-instance desc="Drawing" link="published-data/images/EP/3910531/A1/drawing" number-of-pages="2" system="ops.epo.org">
+        <ops:document-format-options>
+          <ops:document-format>image/png</ops:document-format>
+          <ops:document-format>image/tiff</ops:document-format>
+        </ops:document-format-options>
+        <ops:document-section name="DRAWINGS" start-page="1"/>
+        <ops:document-section name="DRAWINGS" start-page="2"/>
+      </ops:document-instance>
+      <ops:document-instance desc="FullDocument" link="published-data/images/EP/3910531/A1/fullimage" number-of-pages="14" system="ops.epo.org">
+        <ops:document-format-options>
+          <ops:document-format>application/pdf</ops:document-format>
+          <ops:document-format>image/tiff</ops:document-format>
+        </ops:document-format-options>
+      </ops:document-instance>
+    </ops:inquiry-result>
+  </ops:document-inquiry>
+</ops:world-patent-data>

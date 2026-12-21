@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "message-type": "work-list",
+  "message": {
+    "total-results": 2,
+    "items": [
+      {
+        "DOI": "10.1109/tnnls.2023.1004210",
+        "type": "journal-article",
+        "title": [
+          "Quantized Convolutional Neural Networks for Edge Patent Classification"
+        ],
+        "author": [
+          {
+            "given": "Elena",
+            "family": "Smirnova"
+          },
+          {
+            "given": "Marcus",
+            "family": "Chen"
+          }
+        ],
+        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "published": {
+          "date-parts": [
+            [2023, 5, 14]
+          ]
+        },
+        "abstract": "<jats:p>We present an <jats:italic>8-bit quantized</jats:italic> convolutional architecture for fast prior-art document retrieval.</jats:p>",
+        "URL": "https://doi.org/10.1109/tnnls.2023.1004210",
+        "license": [
+          {
+            "URL": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      },
+      {
+        "DOI": "10.1007/978-3-031-12345-6",
+        "type": "book",
+        "title": [
+          "Handbook of Neural Search Systems"
+        ],
+        "author": [
+          {
+            "name": "Academic AI Consortium"
+          }
+        ],
+        "publisher": "Springer Nature",
+        "issued": {
+          "date-parts": [
+            [2022]
+          ]
+        },
+        "ISBN": [
+          "9783031123456"
+        ],
+        "URL": "https://doi.org/10.1007/978-3-031-12345-6"
+      }
+    ]
+  }
+}

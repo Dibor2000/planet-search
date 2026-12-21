@@ -1,0 +1,26 @@
+# MSIX Packaging Configuration for Patent Search Desktop (Windows x64)
+#
+# Usage (from apps/desktop):
+#   1. Add `msix: ^3.18.0` under dev_dependencies in pubspec.yaml (or install globally).
+#   2. Replace `publisher` with your signing certificate Subject DN
+#      (for Microsoft Store or EV/OV code signing, or a self-signed test cert).
+#   3. Run:
+#      flutter build windows --release
+#      dart run msix:create --config-file ../../packaging/windows/msix_config.yaml
+
+msix_config:
+  display_name: Patent Search
+  publisher_display_name: Patent Search
+  identity_name: com.patentsearch.desktop
+  # Replace with exact Subject DN of your signing certificate, e.g. CN=YourCompany, O=YourCompany, C=RU
+  publisher: CN=PLACEHOLDER_PUBLISHER_ID
+  msix_version: 1.0.0.0
+  architecture: x64
+  logo_path: ../../apps/desktop/windows/runner/resources/app_icon.ico
+  capabilities: internetClient
+  file_extension: .patdata
+  languages: en-us, ru-ru
+  output_path: ../../packaging/windows/output
+  output_name: PatentSearch-1.0.0
+  install_certificate: false
+  store: false

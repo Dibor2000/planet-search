@@ -1,0 +1,82 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+**/doc/api/
+**/*.iml
+**/*.ipr
+**/*.iws
+.idea/
+.vscode/
+
+# Generated Dart / Drift / Freezed / Riverpod
+*.g.dart
+!packages/core/lib/data/db/app_database.g.dart
+*.freezed.dart
+*.gr.dart
+*.config.dart
+
+# Windows / Visual Studio / CMake / macOS build artifacts
+windows/flutter/ephemeral/
+**/windows/flutter/ephemeral/
+**/macos/Flutter/ephemeral/
+packaging/windows/output/
+packaging/macos/output/
+*.sln
+*.vcxproj*
+*.user
+*.suo
+*.pdb
+*.obj
+*.lib
+*.exp
+*.ilk
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ML models, corpora, and large translator artifacts (track manifests/configs only)
+tools/translator/data/
+tools/translator/models/
+tools/translator/checkpoints/
+tools/translator/exports/*.zip
+*.onnx
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Local secrets & environment files
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+
+# Databases & local app data
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# OS / Logs
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

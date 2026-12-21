@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "count": 42,
+    "db_response_time_ms": 18,
+    "page": 1,
+    "per_page": 25
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W2741809807",
+      "doi": "https://doi.org/10.1038/s41560-023-01234-5",
+      "title": "Solid-state sulfide electrolytes for high-energy lithium batteries",
+      "display_name": "Solid-state sulfide electrolytes for high-energy lithium batteries",
+      "publication_date": "2023-05-15",
+      "publication_year": 2023,
+      "type": "article",
+      "language": "en",
+      "primary_location": {
+        "is_oa": true,
+        "pdf_url": "https://example.org/papers/solid-state-electrolyte.pdf"
+      },
+      "open_access": {
+        "is_oa": true,
+        "oa_url": "https://example.org/oa/solid-state-electrolyte.pdf"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5001112223",
+            "display_name": "Elena Vance"
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I100001",
+              "display_name": "MIT Materials Lab",
+              "country_code": "US"
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5004445556",
+            "display_name": "Marcus Chen"
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I100002",
+              "display_name": "TU Munich",
+              "country_code": "DE"
+            }
+          ]
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C123",
+          "display_name": "Solid-state electrolyte",
+          "level": 3,
+          "score": 0.91
+        },
+        {
+          "id": "https://openalex.org/C456",
+          "display_name": "Lithium-ion battery",
+          "level": 2,
+          "score": 0.88
+        }
+      ],
+      "referenced_works": [
+        "https://openalex.org/W2100837269",
+        "https://openalex.org/W2987654321"
+      ],
+      "abstract_inverted_index": {
+        "conductivity.": [10],
+        "and": [8],
+        "A": [0],
+        "solid-state": [1],
+        "sulfide": [2],
+        "electrolyte": [3, 9],
+        "improves": [4],
+        "lithium": [5],
+        "battery": [6],
+        "safety": [7]
+      }
+    },
+    {
+      "id": "https://openalex.org/W3112233445",
+      "doi": null,
+      "title": null,
+      "display_name": "Polymer separator membrane for electrochemical cells",
+      "publication_date": "2022-11-01",
+      "publication_year": 2022,
+      "type": "preprint",
+      "language": "en",
+      "primary_location": {
+        "is_oa": true,
+        "pdf_url": null
+      },
+      "open_access": {
+        "is_oa": true,
+        "oa_url": "https://arxiv.org/pdf/2211.00123"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5007778889",
+            "display_name": "Ivan Petrov"
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I100003",
+              "display_name": "Moscow Institute of Physics",
+              "country_code": "RU"
+            }
+          ]
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C789",
+          "display_name": "Polymer membrane",
+          "level": 2,
+          "score": 0.85
+        }
+      ],
+      "referenced_works": [],
+      "abstract_inverted_index": {
+        "thermal": [4],
+        "stability.": [5],
+        "Separator": [0],
+        "membrane": [1],
+        "with": [2],
+        "high": [3]
+      }
+    }
+  ]
+}

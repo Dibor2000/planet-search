@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16T12:24:54Z",
+  "dictionaries": {
+    "patent_glossary_ru_en": {
+      "id": "patent_glossary_ru_en",
+      "file": "patent_glossary_ru_en.json",
+      "version": "1.0.0",
+      "schemaVersion": "1.0.0",
+      "updatedAt": "2026-12-16T12:25:00Z",
+      "sha256": "56dd7dcaddbb30642449b68e74e026a2ea77fc7135fe82546f35f35f41b06d1b",
+      "byteSize": 68251,
+      "entryCount": 180
+    },
+    "synonyms_en": {
+      "id": "synonyms_en",
+      "file": "synonyms_en.json",
+      "version": "1.0.0",
+      "schemaVersion": "1.0.0",
+      "updatedAt": "2026-12-16T12:25:00Z",
+      "sha256": "70331c35aacb6c3edf353a3268ee313e397ea2962cd38350c04409a1cff46bed",
+      "byteSize": 10781,
+      "entryCount": 50
+    },
+    "synonyms_ru": {
+      "id": "synonyms_ru",
+      "file": "synonyms_ru.json",
+      "version": "1.0.0",
+      "schemaVersion": "1.0.0",
+      "updatedAt": "2026-12-16T12:25:00Z",
+      "sha256": "016a76899042716e51d03bff0efd14da855956a82269e7e0e31afa0edc4c6327",
+      "byteSize": 14538,
+      "entryCount": 50
+    },
+    "ipc_cpc_index": {
+      "id": "ipc_cpc_index",
+      "file": "ipc_cpc_index.json",
+      "version": "1.0.0",
+      "schemaVersion": "1.0.0",
+      "updatedAt": "2026-12-16T12:25:00Z",
+      "sha256": "7ca39922f00c92733a9926fdaf94be8e676d5b458d55b43d0589fac532f52eb3",
+      "byteSize": 92396,
+      "entryCount": 146
+    }
+  },
+  "totals": {
+    "dictionaryCount": 4,
+    "entryCount": 426
+  }
+}

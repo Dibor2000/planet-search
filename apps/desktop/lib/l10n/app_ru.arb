@@ -1,0 +1,1349 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Поиск патентов",
+  "@appTitle": {
+    "description": "Название приложения"
+  },
+  "emptyStateTitle": "Рабочее пространство готово",
+  "@emptyStateTitle": {
+    "description": "Заголовок пустого экрана"
+  },
+  "emptyStateMessage": "Локальный поиск, анализ и перевод патентной документации.",
+  "@emptyStateMessage": {
+    "description": "Описание пустого экрана"
+  },
+  "themeLabel": "Тема",
+  "@themeLabel": {
+    "description": "Подпись переключателя темы"
+  },
+  "themeSystem": "Система",
+  "@themeSystem": {
+    "description": "Системная тема"
+  },
+  "themeLight": "Светлая",
+  "@themeLight": {
+    "description": "Светлая тема"
+  },
+  "themeDark": "Тёмная",
+  "@themeDark": {
+    "description": "Тёмная тема"
+  },
+  "themeToggleToDark": "Переключить на тёмную тему",
+  "@themeToggleToDark": {
+    "description": "Подсказка переключения на тёмную тему"
+  },
+  "themeToggleToLight": "Переключить на светлую тему",
+  "@themeToggleToLight": {
+    "description": "Подсказка переключения на светлую тему"
+  },
+  "languageLabel": "Язык",
+  "@languageLabel": {
+    "description": "Подпись переключателя языка"
+  },
+  "languageRu": "RU",
+  "@languageRu": {
+    "description": "Русский язык"
+  },
+  "languageEn": "EN",
+  "@languageEn": {
+    "description": "Английский язык"
+  },
+  "openComponentGallery": "Галерея компонентов",
+  "@openComponentGallery": {
+    "description": "Кнопка перехода в галерею компонентов дизайн-системы"
+  },
+  "galleryTitle": "Галерея дизайн-системы",
+  "@galleryTitle": {
+    "description": "Заголовок экрана галереи компонентов"
+  },
+  "gallerySubtitle": "Интерактивная витрина 10 базовых компонентов UI",
+  "@gallerySubtitle": {
+    "description": "Подзаголовок экрана галереи компонентов"
+  },
+  "galleryBackToHome": "На главную",
+  "@galleryBackToHome": {
+    "description": "Кнопка возврата на главный экран"
+  },
+  "gallerySectionButtons": "Кнопки (AppButton)",
+  "@gallerySectionButtons": {
+    "description": "Заголовок секции кнопок"
+  },
+  "gallerySectionSearch": "Поле поиска (AppSearchField)",
+  "@gallerySectionSearch": {
+    "description": "Заголовок секции поля поиска"
+  },
+  "gallerySectionModes": "Чипы режимов (ModeChip)",
+  "@gallerySectionModes": {
+    "description": "Заголовок секции чипов режимов"
+  },
+  "gallerySectionStatuses": "Статусы патентов (StatusBadge)",
+  "@gallerySectionStatuses": {
+    "description": "Заголовок секции бейджей статуса"
+  },
+  "gallerySectionMatchScore": "Оценка совпадения (MatchScoreIndicator)",
+  "@gallerySectionMatchScore": {
+    "description": "Заголовок секции индикаторов совпадения"
+  },
+  "gallerySectionPatentCard": "Карточка патента (PatentCardPlaceholder)",
+  "@gallerySectionPatentCard": {
+    "description": "Заголовок секции карточки патента"
+  },
+  "gallerySectionDialog": "Диалоговое окно (AppDialog)",
+  "@gallerySectionDialog": {
+    "description": "Заголовок секции диалога"
+  },
+  "gallerySectionTooltips": "Подсказки (AppTooltip)",
+  "@gallerySectionTooltips": {
+    "description": "Заголовок секции подсказок"
+  },
+  "gallerySectionEmptyState": "Пустое состояние (EmptyState)",
+  "@gallerySectionEmptyState": {
+    "description": "Заголовок секции пустого состояния"
+  },
+  "gallerySectionSkeletons": "Скелетоны загрузки (SkeletonBox и PatentCardSkeleton)",
+  "@gallerySectionSkeletons": {
+    "description": "Заголовок секции скелетонов загрузки"
+  },
+  "galleryButtonPrimary": "Основная",
+  "@galleryButtonPrimary": {
+    "description": "Основной вариант кнопки"
+  },
+  "galleryButtonSecondary": "Вторичная",
+  "@galleryButtonSecondary": {
+    "description": "Вторичный вариант кнопки"
+  },
+  "galleryButtonGhost": "Прозрачная",
+  "@galleryButtonGhost": {
+    "description": "Прозрачный вариант кнопки"
+  },
+  "galleryButtonDanger": "Опасная",
+  "@galleryButtonDanger": {
+    "description": "Опасный вариант кнопки"
+  },
+  "galleryButtonSmall": "Маленькая",
+  "@galleryButtonSmall": {
+    "description": "Маленький размер кнопки"
+  },
+  "galleryButtonMedium": "Средняя",
+  "@galleryButtonMedium": {
+    "description": "Средний размер кнопки"
+  },
+  "galleryButtonLarge": "Большая",
+  "@galleryButtonLarge": {
+    "description": "Большой размер кнопки"
+  },
+  "galleryButtonLoading": "Загрузка",
+  "@galleryButtonLoading": {
+    "description": "Кнопка в состоянии загрузки"
+  },
+  "galleryButtonDisabled": "Неактивна",
+  "@galleryButtonDisabled": {
+    "description": "Отключённая кнопка"
+  },
+  "galleryButtonExpanded": "Во всю ширину",
+  "@galleryButtonExpanded": {
+    "description": "Кнопка на всю ширину"
+  },
+  "galleryButtonClicked": "Нажата кнопка: {label}",
+  "@galleryButtonClicked": {
+    "description": "Сообщение о нажатии кнопки",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "gallerySearchHint": "Поиск по номеру патента, МПК или ключевым словам...",
+  "@gallerySearchHint": {
+    "description": "Подсказка в поле поиска"
+  },
+  "gallerySearchQueryLabel": "Текущий запрос: {query}",
+  "@gallerySearchQueryLabel": {
+    "description": "Текущий текст запроса",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "gallerySearchEmptyQuery": "Запрос пуст",
+  "@gallerySearchEmptyQuery": {
+    "description": "Метка пустого поискового запроса"
+  },
+  "gallerySearchActionLabel": "Найти",
+  "@gallerySearchActionLabel": {
+    "description": "Кнопка запуска поиска в поле поиска"
+  },
+  "modeKeywordSearch": "По ключевым словам",
+  "@modeKeywordSearch": {
+    "description": "Режим поиска по ключевым словам"
+  },
+  "modeSemanticSearch": "Семантический поиск",
+  "@modeSemanticSearch": {
+    "description": "Режим семантического поиска"
+  },
+  "modeImageSearch": "Поиск по чертежам",
+  "@modeImageSearch": {
+    "description": "Режим поиска по изображениям и чертежам"
+  },
+  "modeSoonLabel": "Скоро",
+  "@modeSoonLabel": {
+    "description": "Бейдж для функций, которые появятся скоро"
+  },
+  "modeImageSoonTooltip": "Поиск по изображениям появится в следующих версиях",
+  "@modeImageSoonTooltip": {
+    "description": "Подсказка для отключённого режима поиска по чертежам"
+  },
+  "gallerySelectedMode": "Выбран режим: {mode}",
+  "@gallerySelectedMode": {
+    "description": "Выбранный режим поиска",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "statusActive": "Действует",
+  "@statusActive": {
+    "description": "Статус действующего патента"
+  },
+  "statusPending": "Заявка",
+  "@statusPending": {
+    "description": "Статус патентной заявки"
+  },
+  "statusExpired": "Истёк",
+  "@statusExpired": {
+    "description": "Статус истёкшего патента"
+  },
+  "statusRevoked": "Отозван",
+  "@statusRevoked": {
+    "description": "Статус отозванного патента"
+  },
+  "statusUnknown": "Неизвестно",
+  "@statusUnknown": {
+    "description": "Неизвестный статус патента"
+  },
+  "matchScoreLabel": "Совпадение",
+  "@matchScoreLabel": {
+    "description": "Подпись индикатора совпадения"
+  },
+  "matchScoreHigh": "Высокое (92%)",
+  "@matchScoreHigh": {
+    "description": "Высокий уровень совпадения"
+  },
+  "matchScoreMedium": "Среднее (64%)",
+  "@matchScoreMedium": {
+    "description": "Средний уровень совпадения"
+  },
+  "matchScoreLow": "Низкое (28%)",
+  "@matchScoreLow": {
+    "description": "Низкий уровень совпадения"
+  },
+  "galleryPatentSampleTitle": "Способ локального векторного индексирования и поиска патентных формул с гибридным ранжированием",
+  "@galleryPatentSampleTitle": {
+    "description": "Демонстрационный заголовок патента"
+  },
+  "galleryPatentSampleSummary": "Изобретение относится к системам информационного поиска и обеспечивает быстрый офлайн-поиск по формуле и описанию изобретения с объяснимым ранжированием совпадений и локальным кешированием чертежей.",
+  "@galleryPatentSampleSummary": {
+    "description": "Демонстрационная аннотация патента"
+  },
+  "galleryPatentSampleCountry": "RU",
+  "@galleryPatentSampleCountry": {
+    "description": "Демонстрационная страна патента"
+  },
+  "galleryPatentSampleNumber": "RU 2794102 C1",
+  "@galleryPatentSampleNumber": {
+    "description": "Демонстрационный номер патента"
+  },
+  "galleryPatentSampleDate": "2024-03-18",
+  "@galleryPatentSampleDate": {
+    "description": "Демонстрационная дата публикации"
+  },
+  "galleryPatentCardTapped": "Открыта карточка: {number}",
+  "@galleryPatentCardTapped": {
+    "description": "Сообщение при нажатии на карточку патента",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "galleryPatentImageLabel": "Чертёж 1",
+  "@galleryPatentImageLabel": {
+    "description": "Подпись слота изображения на карточке"
+  },
+  "galleryDialogTrigger": "Открыть диалог",
+  "@galleryDialogTrigger": {
+    "description": "Кнопка открытия обычного диалога"
+  },
+  "galleryDialogDangerTrigger": "Открыть опасный диалог",
+  "@galleryDialogDangerTrigger": {
+    "description": "Кнопка открытия опасного диалога"
+  },
+  "galleryDialogTitle": "Подтверждение действия",
+  "@galleryDialogTitle": {
+    "description": "Заголовок демонстрационного диалога"
+  },
+  "galleryDialogContent": "Локальный индекс будет пересобран из сохранённых документов. Это не повлияет на исходные файлы патентов.",
+  "@galleryDialogContent": {
+    "description": "Текст демонстрационного диалога"
+  },
+  "galleryDialogDangerTitle": "Удалить локальный кэш?",
+  "@galleryDialogDangerTitle": {
+    "description": "Заголовок опасного диалога"
+  },
+  "galleryDialogDangerContent": "Все сохранённые фрагменты и векторные индексы будут удалены без возможности восстановления.",
+  "@galleryDialogDangerContent": {
+    "description": "Текст опасного диалога"
+  },
+  "galleryDialogConfirm": "Подтвердить",
+  "@galleryDialogConfirm": {
+    "description": "Кнопка подтверждения в диалоге"
+  },
+  "galleryDialogDelete": "Удалить",
+  "@galleryDialogDelete": {
+    "description": "Кнопка удаления в опасном диалоге"
+  },
+  "galleryDialogCancel": "Отмена",
+  "@galleryDialogCancel": {
+    "description": "Кнопка отмены в диалоге"
+  },
+  "galleryDialogResultConfirmed": "Диалог подтверждён",
+  "@galleryDialogResultConfirmed": {
+    "description": "Результат подтверждения диалога"
+  },
+  "galleryDialogResultCancelled": "Диалог отменён",
+  "@galleryDialogResultCancelled": {
+    "description": "Результат отмены диалога"
+  },
+  "galleryTooltipTarget": "Наведите или сфокусируйтесь",
+  "@galleryTooltipTarget": {
+    "description": "Текст цели подсказки"
+  },
+  "galleryTooltipMessage": "Компактная подсказка дизайн-системы с чётким контрастом",
+  "@galleryTooltipMessage": {
+    "description": "Текст подсказки"
+  },
+  "galleryTooltipSecondaryTarget": "Горячая клавиша",
+  "@galleryTooltipSecondaryTarget": {
+    "description": "Текст второй цели подсказки"
+  },
+  "galleryTooltipSecondaryMessage": "Нажмите Escape, чтобы очистить или снять фокус с поиска",
+  "@galleryTooltipSecondaryMessage": {
+    "description": "Текст второй подсказки"
+  },
+  "galleryEmptyTitle": "Патенты не найдены",
+  "@galleryEmptyTitle": {
+    "description": "Заголовок пустого состояния"
+  },
+  "galleryEmptyDescription": "Попробуйте изменить ключевые слова, снять фильтры по странам или расширить диапазон дат.",
+  "@galleryEmptyDescription": {
+    "description": "Описание пустого состояния"
+  },
+  "galleryEmptyAction": "Сбросить фильтры",
+  "@galleryEmptyAction": {
+    "description": "Кнопка действия пустого состояния"
+  },
+  "galleryEmptyActionTriggered": "Фильтры сброшены",
+  "@galleryEmptyActionTriggered": {
+    "description": "Статус после нажатия кнопки пустого состояния"
+  },
+  "gallerySkeletonBoxLabel": "Базовые блоки SkeletonBox",
+  "@gallerySkeletonBoxLabel": {
+    "description": "Подпись базовых скелетонов"
+  },
+  "gallerySkeletonCardLabel": "Заглушка карточки PatentCardSkeleton",
+  "@gallerySkeletonCardLabel": {
+    "description": "Подпись скелетона карточки"
+  },
+  "welcomeTitle": "Добро пожаловать в Поиск патентов",
+  "@welcomeTitle": {
+    "description": "Заголовок экрана приветствия"
+  },
+  "welcomeSubtitle": "Локальное рабочее пространство для поиска, анализа и перевода патентов. Ваши данные надёжно зашифрованы на этом устройстве.",
+  "@welcomeSubtitle": {
+    "description": "Подзаголовок экрана приветствия"
+  },
+  "welcomeContinueAsGuest": "Продолжить как гость",
+  "@welcomeContinueAsGuest": {
+    "description": "Основная кнопка входа без аккаунта"
+  },
+  "welcomeGuestHint": "Начните работу сразу без регистрации — поиск, избранное и заметки сохраняются локально.",
+  "@welcomeGuestHint": {
+    "description": "Пояснение локального гостевого режима"
+  },
+  "welcomeRemoteAuthDivider": "Облачные аккаунты",
+  "@welcomeRemoteAuthDivider": {
+    "description": "Разделитель перед облачными провайдерами входа"
+  },
+  "welcomeAuthYandex": "Войти через Яндекс ID",
+  "@welcomeAuthYandex": {
+    "description": "Кнопка входа через Яндекс ID"
+  },
+  "welcomeAuthEmail": "Войти по Email",
+  "@welcomeAuthEmail": {
+    "description": "Кнопка входа по электронной почте"
+  },
+  "welcomeRemoteAuthSoonTooltip": "Удалённый вход и облачная синхронизация появятся в версии v2",
+  "@welcomeRemoteAuthSoonTooltip": {
+    "description": "Подсказка для отключённых кнопок облачного входа"
+  },
+  "homeGuestProfileLabel": "Локальный гость",
+  "@homeGuestProfileLabel": {
+    "description": "Бейдж локального гостевого профиля на главном экране"
+  },
+  "homeHistoryTitle": "История поиска",
+  "@homeHistoryTitle": {
+    "description": "Заголовок боковой панели истории поиска"
+  },
+  "homeHistorySearchHint": "Поиск по истории...",
+  "@homeHistorySearchHint": {
+    "description": "Подсказка фильтра истории поиска"
+  },
+  "homeHistoryGroupPinned": "Закреплённые",
+  "@homeHistoryGroupPinned": {
+    "description": "Группа закреплённых запросов в истории"
+  },
+  "homeHistoryGroupToday": "Сегодня",
+  "@homeHistoryGroupToday": {
+    "description": "Группа запросов за сегодня"
+  },
+  "homeHistoryGroupYesterday": "Вчера",
+  "@homeHistoryGroupYesterday": {
+    "description": "Группа запросов за вчера"
+  },
+  "homeHistoryGroupEarlier": "Раньше",
+  "@homeHistoryGroupEarlier": {
+    "description": "Группа более ранних запросов"
+  },
+  "homeHistoryEmptyTitle": "История поиска пуста",
+  "@homeHistoryEmptyTitle": {
+    "description": "Текст при пустой истории поиска"
+  },
+  "homeHistoryEmptyFilter": "Совпадений в истории не найдено",
+  "@homeHistoryEmptyFilter": {
+    "description": "Текст при отсутствии результатов фильтрации истории"
+  },
+  "homeHistoryCollapseTooltip": "Свернуть историю",
+  "@homeHistoryCollapseTooltip": {
+    "description": "Подсказка кнопки сворачивания боковой панели"
+  },
+  "homeHistoryExpandTooltip": "Развернуть историю",
+  "@homeHistoryExpandTooltip": {
+    "description": "Подсказка кнопки разворачивания боковой панели"
+  },
+  "homeHistoryMenuTooltip": "Открыть историю поиска",
+  "@homeHistoryMenuTooltip": {
+    "description": "Подсказка кнопки открытия выдвижной панели истории"
+  },
+  "homeHistoryPinTooltip": "Закрепить",
+  "@homeHistoryPinTooltip": {
+    "description": "Подсказка кнопки закрепления записи истории"
+  },
+  "homeHistoryUnpinTooltip": "Открепить",
+  "@homeHistoryUnpinTooltip": {
+    "description": "Подсказка кнопки открепления записи истории"
+  },
+  "homeHistoryDeleteTooltip": "Удалить запись",
+  "@homeHistoryDeleteTooltip": {
+    "description": "Подсказка кнопки удаления записи истории"
+  },
+  "homeHistoryResultCount": "Результатов: {count}",
+  "@homeHistoryResultCount": {
+    "description": "Количество найденных результатов в записи истории",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSettingsTooltip": "Настройки",
+  "@homeSettingsTooltip": {
+    "description": "Подсказка кнопки открытия настроек"
+  },
+  "homeDialogClose": "Закрыть",
+  "@homeDialogClose": {
+    "description": "Кнопка закрытия информационного диалога"
+  },
+  "homeSearchHint": "Введите ключевые слова, номер патента или описание задачи...",
+  "@homeSearchHint": {
+    "description": "Подсказка в главном поле поиска"
+  },
+  "homeSearchClearTooltip": "Очистить запрос",
+  "@homeSearchClearTooltip": {
+    "description": "Подсказка кнопки очистки главного поля поиска"
+  },
+  "homeSearchSubmitLabel": "Найти",
+  "@homeSearchSubmitLabel": {
+    "description": "Текст кнопки запуска поиска"
+  },
+  "searchModeStandard": "Обычный",
+  "@searchModeStandard": {
+    "description": "Стандартный режим поиска"
+  },
+  "searchModeAdvanced": "Расширенный",
+  "@searchModeAdvanced": {
+    "description": "Расширенный режим поиска"
+  },
+  "searchModePatentability": "Патентоспособность",
+  "@searchModePatentability": {
+    "description": "Режим оценки патентоспособности"
+  },
+  "searchModeCopyright": "Авторское право",
+  "@searchModeCopyright": {
+    "description": "Режим поиска по авторскому праву"
+  },
+  "searchModeByNumber": "По номеру",
+  "@searchModeByNumber": {
+    "description": "Режим поиска по номеру патента"
+  },
+  "searchModeSoonTooltip": "Этот режим поиска появится в следующих версиях",
+  "@searchModeSoonTooltip": {
+    "description": "Подсказка для временно недоступных режимов поиска"
+  },
+  "homeResultsPreviewHeading": "Предпросмотр результатов",
+  "@homeResultsPreviewHeading": {
+    "description": "Заголовок секции предпросмотра результатов"
+  },
+  "homeResultsPreviewSubtitle": "Запрос: «{query}» · Режим: {mode} (демо-предпросмотр — поисковые провайдеры подключатся на этапе 7)",
+  "@homeResultsPreviewSubtitle": {
+    "description": "Подзаголовок секции предпросмотра результатов",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "homeResultsBackButton": "Новый поиск",
+  "@homeResultsBackButton": {
+    "description": "Кнопка сброса предпросмотра и возврата к новому поиску"
+  },
+  "settingsTitle": "Настройки",
+  "settingsBackToHome": "Назад",
+  "settingsSectionGeneral": "Основные",
+  "settingsSectionSearchSources": "Поиск и источники",
+  "settingsSectionAi": "ИИ",
+  "settingsSectionDataCache": "Данные и кэш",
+  "settingsSectionAccount": "Аккаунт",
+  "settingsSectionAbout": "О программе",
+  "settingsGeneralSubtitle": "Внешний вид, язык интерфейса и параметры автоматического перевода.",
+  "settingsThemeDescription": "Выберите светлую, тёмную или системную тему оформления.",
+  "settingsLanguageDescription": "Переключение языка интерфейса между русским и английским.",
+  "settingsAutoTranslateTitle": "Автоперевод результатов",
+  "settingsAutoTranslateDescription": "Автоматически переводить иностранные рефераты и формулы патентов на язык интерфейса.",
+  "settingsSearchSourcesSubtitle": "Языки поиска по умолчанию, патентные ведомства и активные источники данных.",
+  "settingsSearchLanguagesTitle": "Языки поиска по умолчанию",
+  "settingsSearchLanguagesDescription": "Языки, используемые для расширения запросов и двуязычного сопоставления.",
+  "settingsSearchCountriesTitle": "Страны и ведомства по умолчанию",
+  "settingsSearchCountriesDescription": "Юрисдикции, выбираемые по умолчанию при новом поиске.",
+  "settingsEnabledSourcesTitle": "Источники данных",
+  "settingsEnabledSourcesDescription": "Патентные базы, используемые при выполнении поиска.",
+  "settingsSourceGooglePatents": "Google Patents (Весь мир)",
+  "settingsSourceGooglePatentsDescription": "Бесплатный мировой поиск патентов (US, EP, WO, CN, JP, KR, DE) с полной формулой, чертежами и PDF со страницы без API-ключа.",
+  "settingsSourceCrossRef": "CrossRef (Мировые DOI)",
+  "settingsSourceCrossRefDescription": "Бесплатная международная база научных статей, патентных цитирований и технических публикаций без API-ключа.",
+  "settingsSourceArxiv": "arXiv (Препринты)",
+  "settingsSourceArxivDescription": "Бесплатный международный архив технических и научных препринтов с прямыми ссылками на PDF без API-ключа.",
+  "settingsSourceZenodo": "CERN Zenodo (Европейский архив)",
+  "settingsSourceZenodoDescription": "Бесплатный европейский репозиторий исследований, отчётов и наборов данных с PDF без API-ключа.",
+  "settingsSourceOstiUs": "OSTI.GOV (Минэнерго США)",
+  "settingsSourceOstiUsDescription": "Бесплатный реестр НИОКР, патентов и технических отчётов Минэнерго США без API-ключа.",
+  "settingsSourceNasaNtrs": "NASA NTRS (США)",
+  "settingsSourceNasaNtrsDescription": "Бесплатная база аэрокосмических отчётов, разработок NASA и PDF без API-ключа.",
+  "settingsSourcePubmedUs": "NIH PubMed (США)",
+  "settingsSourcePubmedUsDescription": "Бесплатный медицинский и биотехнологический индекс США для поиска уровня техники без API-ключа.",
+  "settingsSourceClinicalTrialsUs": "ClinicalTrials.gov (США)",
+  "settingsSourceClinicalTrialsUsDescription": "Бесплатный реестр клинических и фармацевтических исследований США без API-ключа.",
+  "settingsSourceHalFr": "HAL Archive (Франция)",
+  "settingsSourceHalFrDescription": "Бесплатный открытый архив CNRS/INRIA (Франция) с научными трудами и PDF без API-ключа.",
+  "settingsSourceEconbizDe": "EconBiz ZBW (Германия)",
+  "settingsSourceEconbizDeDescription": "Бесплатный немецкий портал Лейбница (ZBW) с промышленными исследованиями и PDF без API-ключа.",
+  "settingsSourceDataciteDe": "DataCite TIB (Германия / Мир)",
+  "settingsSourceDataciteDeDescription": "Бесплатный реестр DOI (TIB Ганновер) технических датасетов, ПО и отчётов без API-ключа.",
+  "settingsSourceEuropePmc": "Europe PMC (Великобритания / ЕС)",
+  "settingsSourceEuropePmcDescription": "Бесплатный европейский биотехнологический индекс с прямыми PDF без API-ключа.",
+  "settingsSourceUkriUk": "UKRI GtR (Великобритания)",
+  "settingsSourceUkriUkDescription": "Бесплатный британский портал инновационных грантов и инженерных проектов без API-ключа.",
+  "settingsSourceOpenaireEu": "OpenAIRE (Евросоюз)",
+  "settingsSourceOpenaireEuDescription": "Бесплатный общеевропейский архив научных и технологических проектов Horizon EU без API-ключа.",
+  "settingsSourceDoaj": "DOAJ (Швеция / 130+ стран)",
+  "settingsSourceDoajDescription": "Бесплатный шведский каталог рецензируемых журналов более чем из 130 стран без API-ключа.",
+  "settingsSourceCiniiJp": "CiNii Research (Япония)",
+  "settingsSourceCiniiJpDescription": "Бесплатный японский реестр NII с техническими публикациями и проектами KAKEN без API-ключа.",
+  "settingsSourceOpenCanada": "Open Canada (Канада)",
+  "settingsSourceOpenCanadaDescription": "Бесплатный государственный портал технических отчётов и данных Канады без API-ключа.",
+  "settingsSourceCsiroAu": "CSIRO Data Portal (Австралия)",
+  "settingsSourceCsiroAuDescription": "Бесплатный австралийский национальный архив научных и инженерных исследований без API-ключа.",
+  "settingsSourceInternetArchive": "Internet Archive (США / Мир)",
+  "settingsSourceInternetArchiveDescription": "Бесплатный архив исторических патентов USPTO, инженерных справочников и сканов без API-ключа.",
+  "settingsSourcePlos": "PLOS (США / Мир)",
+  "settingsSourcePlosDescription": "Бесплатный открытый реестр научных публикаций без API-ключа.",
+  "settingsSourceOpenAlex": "OpenAlex (онлайн-поиск)",
+  "settingsSourceOpenAlexDescription": "Бесплатный открытый индекс научных публикаций и технических документов без API-ключа.",
+  "settingsSourceEpoOps": "EPO Open Patent Services (OPS)",
+  "settingsSourceEpoOpsDescription": "Европейские и PCT-документы, рефераты и патентные семейства (нужны бесплатные API-ключи ниже).",
+  "settingsSourceUspto": "USPTO PatentsView",
+  "settingsSourceUsptoDescription": "Выданные патенты и опубликованные заявки США (нужен бесплатный API-ключ ниже).",
+  "settingsSourceRospatent": "Открытые данные Роспатента",
+  "settingsSourceRospatentDescription": "Реестр патентов Российской Федерации и евразийские документы.",
+  "settingsApiKeysTitle": "API-ключи источников",
+  "settingsApiKeysDescription": "Необязательные ключи для прямого поиска в реестрах EPO OPS, USPTO и Роспатента. Сохраняются локально и не включаются в экспорт .patdata.",
+  "settingsApiKeyEpoConsumerKeyLabel": "EPO OPS Consumer Key",
+  "settingsApiKeyEpoConsumerSecretLabel": "EPO OPS Consumer Secret",
+  "settingsApiKeyUsptoPatentsViewLabel": "USPTO PatentsView API Key",
+  "settingsApiKeyUsptoOdpLabel": "USPTO ODP API Key",
+  "settingsApiKeyRospatentTokenLabel": "Роспатент API Bearer Token",
+  "settingsApiKeysSaveButton": "Сохранить ключи",
+  "settingsApiKeysSavedMessage": "API-ключи сохранены и применены к поиску.",
+  "settingsSearchLangEn": "EN · Английский",
+  "settingsSearchLangRu": "RU · Русский",
+  "settingsSearchLangZh": "ZH · Китайский",
+  "settingsSearchLangJa": "JA · Японский",
+  "settingsSearchLangKo": "KO · Корейский",
+  "settingsSearchLangDe": "DE · Немецкий",
+  "settingsSearchLangFr": "FR · Французский",
+  "settingsSearchLangEs": "ES · Испанский",
+  "settingsCountryWo": "WO · ВОИС (PCT)",
+  "settingsCountryEp": "EP · ЕПВ",
+  "settingsCountryUs": "US · США",
+  "settingsCountryRu": "RU · Россия",
+  "settingsCountryCn": "CN · Китай",
+  "settingsCountryJp": "JP · Япония",
+  "settingsCountryKr": "KR · Корея",
+  "settingsCountryDe": "DE · Германия",
+  "settingsCountryFr": "FR · Франция",
+  "settingsCountryGb": "GB · Великобритания",
+  "settingsCountryCa": "CA · Канада",
+  "settingsCountryAu": "AU · Австралия",
+  "settingsAiSubtitle": "Выберите режим работы ИИ и задачи, использующие локальные или облачные модели.",
+  "settingsAiModeTitle": "Режим ИИ",
+  "settingsAiModeDescription": "Локальный режим работает офлайн на устройстве. Свой API-ключ добавляет бесплатное облачное расширение запросов и переранжирование; облачная подписка появится позже.",
+  "settingsAiModeLocal": "Локальный",
+  "settingsAiModeByok": "Свой API-ключ",
+  "settingsAiModeSubscription": "Подписка",
+  "settingsAiModeSoonTooltip": "Облачная подписка ИИ появится в следующих версиях",
+  "settingsGeminiApiKeyTitle": "API-ключ для ИИ-поиска",
+  "settingsGeminiApiKeyLabel": "API-ключ",
+  "settingsGeminiApiKeyHint": "Получите бесплатный ключ на aistudio.google.com/apikey. Хранится локально и не включается в экспорт .patdata.",
+  "settingsGeminiApiKeySaveButton": "Сохранить ключ",
+  "settingsGeminiApiKeySavedMessage": "API-ключ сохранён и активен для ИИ-поиска.",
+  "settingsAiTasksTitle": "Задачи ИИ",
+  "settingsAiTaskTranslationTitle": "Перевод",
+  "settingsAiTaskTranslationDescription": "Использовать согласование терминов с помощью ИИ при переводе формул и рефератов.",
+  "settingsAiTaskSearchTitle": "Поиск",
+  "settingsAiTaskSearchDescription": "Подбор синонимов, подсказок МПК и семантическое расширение запросов.",
+  "settingsDataCacheSubtitle": "Управление локальной историей поиска, памятью переводов и кэшем патентов.",
+  "settingsClearHistoryTitle": "История поиска",
+  "settingsClearHistoryDescription": "Удалить все сохранённые поисковые запросы, включая закреплённые, из локальной базы данных.",
+  "settingsClearHistoryButton": "Очистить историю поиска",
+  "settingsClearHistoryDialogTitle": "Очистить историю поиска?",
+  "settingsClearHistoryDialogBody": "Все записи истории поиска, включая закреплённые запросы, будут безвозвратно удалены с этого устройства.",
+  "settingsClearHistorySuccess": "История поиска очищена.",
+  "settingsClearCacheTitle": "Кэш переводов и патентов",
+  "settingsClearCacheDescription": "Очистить сохранённые переводы и удалить устаревшие снимки патентных документов.",
+  "settingsClearCacheButton": "Очистить кэш",
+  "settingsClearCacheDialogTitle": "Очистить локальный кэш?",
+  "settingsClearCacheDialogBody": "Все сохранённые переводы и устаревшие записи кэша патентов будут удалены.",
+  "settingsClearCacheSuccess": "Локальный кэш очищен.",
+  "settingsDialogCancel": "Отмена",
+  "settingsDialogConfirmClear": "Очистить",
+  "settingsAccountSubtitle": "Текущий локальный профиль и переносная резервная копия данных.",
+  "settingsAccountProfileIdLabel": "UUID профиля",
+  "settingsAccountBackupTitle": "Резервная копия (.patdata)",
+  "settingsAccountBackupDescription": "Экспорт или импорт зашифрованных коллекций, заметок и настроек.",
+  "settingsAccountExportButton": "Экспорт .patdata",
+  "settingsAccountImportButton": "Импорт .patdata",
+  "settingsAccountBackupSoonTooltip": "Зашифрованный экспорт и импорт .patdata появятся в следующих версиях",
+  "settingsAboutSubtitle": "Версия приложения, правовое уведомление и статус обновлений.",
+  "settingsAboutVersionLabel": "Версия",
+  "settingsAboutDisclaimerTitle": "Правовое уведомление",
+  "settingsAboutDisclaimerBody": "Приложение «Поиск патентов» предоставляет инструменты информационного поиска, перевода и анализа. Результаты поиска и переводы не являются юридической консультацией или официальным заключением о патентоспособности.",
+  "settingsCheckUpdatesButton": "Проверить обновления",
+  "settingsUpdatesUpToDate": "Установлена актуальная версия ({version}).",
+  "searchStagePreparing": "Анализ и нормализация запроса...",
+  "searchStageTranslating": "Перевод патентных терминов и подбор синонимов...",
+  "searchStageClassifying": "Определение классов МПК/CPC...",
+  "searchStageBuildingQueries": "Построение запросов для источников...",
+  "searchStageSearchingExact": "Точный поиск по патентным базам...",
+  "searchStageSearchingExpanded": "Расширенный поиск с учётом синонимов...",
+  "searchStageDeduplicating": "Дедупликация патентных семейств...",
+  "searchStageRanking": "Ранжирование результатов по релевантности...",
+  "searchStageCompleted": "Поиск завершён",
+  "searchStageFailed": "Ошибка поиска",
+  "searchStageCancelled": "Поиск отменён",
+  "searchCancelButton": "Отмена",
+  "searchRetryButton": "Повторить",
+  "searchPredictedIpcLabel": "Прогноз МПК/CPC",
+  "homeResultsHeading": "Результаты поиска",
+  "homeResultsSummary": "Найдено: {count} · Запрос: «{query}» · Режим: {mode}",
+  "@homeResultsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "query": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "patentNoAbstract": "Реферат отсутствует.",
+  "searchPartialErrorBanner": "Некоторые источники вернули ошибку ({providers}), поэтому показаны не все результаты. Для получения полных результатов попробуйте включить VPN.",
+  "@searchPartialErrorBanner": {
+    "placeholders": {
+      "providers": {
+        "type": "String"
+      }
+    }
+  },
+  "searchEmptyTitle": "Патенты не найдены",
+  "searchEmptyDescription": "По запросу «{query}» ничего не найдено. Попробуйте изменить ключевые слова или проверить активные источники в настройках.",
+  "@searchEmptyDescription": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchErrorTitle": "Ошибка поиска",
+  "searchErrorDescription": "Не удалось выполнить поиск из-за ошибки источника данных или сети. Проверьте подключение или попробуйте включить VPN и повторите попытку.",
+  "searchCancelledTitle": "Поиск отменён",
+  "searchCancelledDescription": "Поиск по запросу «{query}» был остановлен до завершения.",
+  "@searchCancelledDescription": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsShowingCount": "Показано {shown} из {filtered}",
+  "@resultsShowingCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "filtered": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsShowingFilteredCount": "Показано {shown} из {filtered} (всего {total})",
+  "@resultsShowingFilteredCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "filtered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsSortLabel": "Сортировка",
+  "resultsSortRelevance": "Релевантность",
+  "resultsSortFilingDate": "Дата подачи",
+  "resultsSortPubDate": "Дата публикации",
+  "resultsSortCountry": "Страна",
+  "resultsSortStatus": "Статус",
+  "resultsSortAscendingTooltip": "По возрастанию",
+  "resultsSortDescendingTooltip": "По убыванию",
+  "resultsFilterCountryLabel": "Страна",
+  "resultsFilterStatusLabel": "Статус",
+  "resultsFilterYearFromHint": "Год с",
+  "resultsFilterYearToHint": "Год по",
+  "resultsFilterIpcHint": "МПК (напр. H01M)",
+  "resultsResetFiltersButton": "Сбросить фильтры",
+  "resultsLoadMoreButton": "Показать ещё (осталось {remaining})",
+  "@resultsLoadMoreButton": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsFilteredEmptyTitle": "Нет подходящих патентов",
+  "resultsFilteredEmptyDescription": "По активным фильтрам ничего не найдено. Сбросьте фильтры, чтобы увидеть все результаты ({total}).",
+  "@resultsFilteredEmptyDescription": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "patentCardFilingDatePrefix": "Подан {date}",
+  "@patentCardFilingDatePrefix": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "patentSliderNoImages": "Нет чертежей",
+  "patentSliderLoadError": "Изображение недоступно",
+  "patentSliderImageSemantics": "Чертёж {index} из {total}",
+  "@patentSliderImageSemantics": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLanguagePacksTitle": "Офлайн-пакеты перевода",
+  "settingsLanguagePacksDescription": "Квантованные модели int8 работают на CPU.",
+  "settingsLanguagePacksLoading": "Загрузка списка языковых пакетов...",
+  "settingsLanguagePacksLoadError": "Не удалось загрузить список языковых пакетов.",
+  "settingsLanguagePacksRetryButton": "Повторить",
+  "settingsLanguagePackStatusNotInstalled": "Не установлен",
+  "settingsLanguagePackStatusInstalled": "Установлен",
+  "settingsLanguagePackStatusDownloading": "Загрузка ({percent}%)",
+  "@settingsLanguagePackStatusDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLanguagePackStatusVerifying": "Проверка SHA-256...",
+  "settingsLanguagePackStatusExtracting": "Распаковка...",
+  "settingsLanguagePackStatusCorrupted": "Повреждён",
+  "settingsLanguagePackStatusError": "Ошибка",
+  "settingsLanguagePackStatusCancelled": "Отменено",
+  "settingsLanguagePackDownloadButton": "Скачать",
+  "settingsLanguagePackCancelButton": "Отмена",
+  "settingsLanguagePackDeleteButton": "Удалить",
+  "settingsLanguagePackDeleteDialogTitle": "Удалить языковой пакет?",
+  "settingsLanguagePackDeleteDialogBody": "Удалить офлайн-пакет {pair} с этого устройства? Его можно будет скачать повторно позже.",
+  "@settingsLanguagePackDeleteDialogBody": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLanguagePackConfirmDelete": "Удалить",
+  "settingsLanguagePackErrorBanner": "Ошибка загрузки: {message}",
+  "@settingsLanguagePackErrorBanner": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLanguagePackSizeMb": "{size} МБ",
+  "@settingsLanguagePackSizeMb": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "patentDetailBackTooltip": "Назад к результатам",
+  "patentDetailFavoriteAdd": "В избранное",
+  "patentDetailFavoriteRemove": "Удалить из избранного",
+  "patentDetailCopyLink": "Копировать ссылку",
+  "patentDetailLinkCopied": "Ссылка скопирована",
+  "patentDetailOpenSource": "Открыть источник",
+  "patentDetailOpenSourceFailed": "Не удалось открыть ссылку",
+  "patentDetailDownloadPdf": "Скачать PDF",
+  "patentDetailDownloadPdfTitle": "Сохранить PDF патента",
+  "patentDetailDownloadPdfPathLabel": "Путь сохранения",
+  "patentDetailDownloadPdfPathHint": "Укажите полный путь к файлу (.pdf)",
+  "patentDetailDownloadPdfConfirm": "Скачать",
+  "patentDetailDownloadPdfCancel": "Отмена",
+  "patentDetailDownloadPdfProgress": "Загрузка PDF ({percent}%)",
+  "@patentDetailDownloadPdfProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "patentDetailDownloadPdfSaved": "PDF сохранён: {path}",
+  "@patentDetailDownloadPdfSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "patentDetailDownloadPdfUnavailable": "Ссылка на PDF недоступна для этого патента",
+  "patentDetailDownloadPdfError": "Ошибка загрузки PDF: {message}",
+  "@patentDetailDownloadPdfError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "patentDetailTranslateToRu": "Перевести на RU",
+  "patentDetailShowOriginal": "Оригинал",
+  "patentDetailMachineTranslationBadge": "Машинный перевод",
+  "patentDetailTranslatingBlock": "Перевод...",
+  "patentDetailTranslationError": "Ошибка перевода: {message}",
+  "@patentDetailTranslationError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "patentDetailLoadingDetails": "Загрузка полных сведений патента...",
+  "patentDetailMetaNumber": "Номер публикации",
+  "patentDetailMetaCountry": "Страна / ведомство",
+  "patentDetailMetaKind": "Код вида",
+  "patentDetailMetaFilingDate": "Дата подачи",
+  "patentDetailMetaPubDate": "Дата публикации",
+  "patentDetailMetaPriorityDate": "Дата приоритета",
+  "patentDetailMetaApplicants": "Заявители",
+  "patentDetailMetaInventors": "Авторы",
+  "patentDetailMetaClassification": "МПК / CPC",
+  "patentDetailMetaFamilyId": "ID семейства",
+  "patentDetailMetaCitations": "Цитирования",
+  "patentDetailSectionAbstract": "Реферат",
+  "patentDetailSectionClaims": "Формула изобретения",
+  "patentDetailSectionDescription": "Описание",
+  "patentDetailSectionGallery": "Чертежи и рисунки",
+  "patentDetailNoClaims": "Формула изобретения отсутствует.",
+  "patentDetailNoDescription": "Описание отсутствует.",
+  "patentDetailNoImages": "Чертежи отсутствуют.",
+  "patentDetailGalleryCloseTooltip": "Закрыть просмотр (Esc)",
+  "patentDetailGalleryPrevTooltip": "Предыдущий чертёж",
+  "patentDetailGalleryNextTooltip": "Следующий чертёж",
+  "patentDetailGalleryPageIndicator": "Чертёж {index} из {total}",
+  "@patentDetailGalleryPageIndicator": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchHintByNumber": "Введите номер патента (напр. EP3910531A1, US11625641B2, RU2798412C1)...",
+  "homeSearchHintCopyright": "Поиск статей, книг, программ ЭВМ и баз данных (DOI, ISBN, рег. номер)...",
+  "advancedSearchTitle": "Параметры расширенного поиска",
+  "advancedSearchApplicantLabel": "Заявитель",
+  "advancedSearchApplicantHint": "Напр. ООО «Технологии», Bosch",
+  "advancedSearchInventorLabel": "Автор / изобретатель",
+  "advancedSearchInventorHint": "Напр. Иванов, Smith",
+  "advancedSearchIpcLabel": "Коды МПК / CPC",
+  "advancedSearchIpcHint": "Напр. G06N 3/08, H01M",
+  "advancedSearchCountriesLabel": "Страны / ведомства",
+  "advancedSearchYearFromLabel": "Год с",
+  "advancedSearchYearToLabel": "Год по",
+  "advancedSearchStatusLabel": "Правовой статус",
+  "advancedSearchStatusAny": "Любой статус",
+  "advancedSearchFieldsLabel": "Область поиска",
+  "advancedSearchFieldTitle": "Название",
+  "advancedSearchFieldAbstract": "Реферат",
+  "advancedSearchFieldClaims": "Формула",
+  "advancedSearchApplyButton": "Найти с фильтрами",
+  "advancedSearchResetButton": "Сбросить",
+  "advancedSearchEditFiltersButton": "Изменить фильтры",
+  "advancedSearchSummaryDefault": "Расширенный фильтр",
+  "patentabilityTitle": "Предварительная оценка патентоспособности",
+  "patentabilitySubtitle": "Опишите техническое решение для выделения существенных признаков, поиска аналогов и формирования отчёта.",
+  "patentabilityIdeaLabel": "Описание технического решения",
+  "patentabilityIdeaHint": "Опишите решаемую задачу, основные узлы и отличительные признаки изобретения...",
+  "patentabilityAnalyzeButton": "Анализировать",
+  "patentabilityAnalyzingLabel": "Анализ уровня техники...",
+  "patentabilityErrorTitle": "Ошибка анализа",
+  "patentabilityRiskLow": "Низкий риск",
+  "patentabilityRiskMedium": "Средний риск",
+  "patentabilityRiskHigh": "Высокий риск",
+  "patentabilityOverlapScore": "{score}% совпадение",
+  "@patentabilityOverlapScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "patentabilityFeatureCounts": "Совпадает признаков: {covered} из {total} · Новых: {novel}",
+  "@patentabilityFeatureCounts": {
+    "placeholders": {
+      "covered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "novel": {
+        "type": "int"
+      }
+    }
+  },
+  "patentabilityDisclaimerHeading": "Правовое уведомление",
+  "patentabilitySectionFeatures": "Сравнение признаков",
+  "patentabilityColFeature": "Выделенный признак",
+  "patentabilityColStatus": "Статус",
+  "patentabilityColConfidence": "Уверенность",
+  "patentabilityColMatchedFields": "Поля",
+  "patentabilityColMatchingPatents": "Совпавшие патенты",
+  "patentabilityStatusCovered": "Известен",
+  "patentabilityStatusNovel": "Новый",
+  "patentabilityNoFeatures": "Не удалось выделить технические признаки из описания.",
+  "patentabilitySectionPriorArt": "Ближайшие аналоги (уровень техники)",
+  "patentabilityNoPriorArt": "Подходящие аналоги среди патентов не найдены.",
+  "patentabilitySectionRecommendations": "Рекомендации",
+  "patentabilityExportPdfButton": "Экспорт в PDF",
+  "patentabilityExportPdfDialogTitle": "Сохранить отчёт о патентоспособности (PDF)",
+  "patentabilityExportPdfSaved": "Отчёт сохранён: {path}",
+  "@patentabilityExportPdfSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "patentabilityExportPdfError": "Ошибка экспорта PDF: {message}",
+  "@patentabilityExportPdfError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "copyrightResultsHeading": "Результаты по авторскому праву и публикациям",
+  "copyrightEmptyTitle": "Произведения не найдены",
+  "copyrightEmptyDescription": "По запросу «{query}» не найдено публикаций, книг, программ ЭВМ или баз данных.",
+  "@copyrightEmptyDescription": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "copyrightTypeArticle": "Статья",
+  "copyrightTypeBook": "Книга",
+  "copyrightTypeSoftware": "Программа ЭВМ",
+  "copyrightTypeDatabase": "База данных",
+  "copyrightTypeCreativeWork": "Произведение",
+  "copyrightTypeUnknown": "Объект",
+  "copyrightOpenUrlButton": "Открыть URL",
+  "copyrightOpenUrlFailed": "Не удалось открыть ссылку",
+  "copyrightNoAbstract": "Описание отсутствует.",
+  "copyrightRegNumberPrefix": "Рег. № {number}",
+  "@copyrightRegNumberPrefix": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOpenLibraryButton": "Библиотека",
+  "homeSaveSearchButton": "Сохранить поиск",
+  "saveSearchDialogTitle": "Сохранить поисковый запрос",
+  "saveSearchNameLabel": "Название",
+  "saveSearchNameHint": "Напр. Твердотельные аккумуляторы",
+  "saveSearchConfirmButton": "Сохранить",
+  "saveSearchCancelButton": "Отмена",
+  "saveSearchSavedMessage": "Поиск «{name}» сохранён",
+  "@saveSearchSavedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryTitle": "Библиотека",
+  "libraryBackToHome": "Назад",
+  "libraryTabFavorites": "Избранное",
+  "libraryTabCollections": "Коллекции",
+  "libraryTabSavedSearches": "Сохранённые поиски",
+  "libraryFilterAllCollections": "Все коллекции",
+  "libraryFilterUnassigned": "Без коллекции",
+  "libraryMoveToCollectionLabel": "Коллекция",
+  "libraryOpenPatentButton": "Открыть",
+  "libraryRemoveFavoriteTooltip": "Удалить из избранного",
+  "libraryFavoritesEmptyTitle": "В избранном пока пусто",
+  "libraryFavoritesEmptyDescription": "Добавляйте патенты в закладки на экране поиска или в карточке патента.",
+  "libraryFavoritesFilteredEmptyTitle": "В этой коллекции пока нет патентов",
+  "libraryFavoritesFilteredEmptyDescription": "Переместите избранный патент в эту коллекцию или выберите другой фильтр.",
+  "libraryCreateCollectionButton": "Новая коллекция",
+  "libraryCreateCollectionDialogTitle": "Создать коллекцию",
+  "libraryCollectionNameLabel": "Название",
+  "libraryCollectionNameHint": "Напр. Отслеживание аналогов",
+  "libraryCollectionDescriptionLabel": "Описание (необязательно)",
+  "libraryCollectionDescriptionHint": "Пояснение к составу коллекции",
+  "libraryCollectionColorLabel": "Цвет",
+  "libraryCollectionCreateConfirm": "Создать",
+  "libraryCollectionDeleteTooltip": "Удалить коллекцию",
+  "libraryCollectionItemCount": "Патентов: {count}",
+  "@libraryCollectionItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryCollectionsEmptyTitle": "Коллекций пока нет",
+  "libraryCollectionsEmptyDescription": "Создавайте коллекции, чтобы группировать избранные патенты по проектам и темам.",
+  "librarySavedSearchRunButton": "Запустить",
+  "librarySavedSearchDeleteTooltip": "Удалить сохранённый поиск",
+  "librarySavedSearchLastRun": "Последний запуск: {date}",
+  "@librarySavedSearchLastRun": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySavedSearchesEmptyTitle": "Нет сохранённых поисков",
+  "librarySavedSearchesEmptyDescription": "Выполните поиск на главном экране и нажмите «Сохранить поиск» для быстрого повторного запуска.",
+  "patentDetailSectionNotes": "Личные заметки",
+  "patentDetailNoteAddHint": "Добавьте личную заметку по этому патенту...",
+  "patentDetailNoteAddButton": "Добавить заметку",
+  "patentDetailNoteEditTooltip": "Редактировать заметку",
+  "patentDetailNoteDeleteTooltip": "Удалить заметку",
+  "patentDetailNoteSaveButton": "Сохранить",
+  "patentDetailNoteCancelButton": "Отмена",
+  "patentDetailNoNotes": "Личных заметок пока нет. Добавьте первую выше.",
+  "patentDetailNoteUpdated": "Обновлено {date}",
+  "@patentDetailNoteUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "transferTitle": "Перенос данных (.patdata)",
+  "transferBackButton": "Назад",
+  "transferTabExport": "Экспорт",
+  "transferTabImport": "Импорт",
+  "transferExportSubtitle": "Создайте зашифрованный архив .patdata для резервной копии или переноса на другое устройство.",
+  "transferExportCategoriesTitle": "Категории данных для экспорта",
+  "transferCategoryHistory": "История поиска",
+  "transferCategoryFavorites": "Избранное",
+  "transferCategoryCollections": "Коллекции",
+  "transferCategoryNotes": "Личные заметки",
+  "transferCategorySavedSearches": "Сохранённые поиски",
+  "transferCategorySettings": "Настройки (без секретов)",
+  "transferCategoryTranslationCache": "Кэш переводов",
+  "transferExportPasswordLabel": "Пароль архива",
+  "transferExportPasswordHint": "Введите надёжный пароль шифрования",
+  "transferExportConfirmPasswordLabel": "Подтверждение пароля",
+  "transferExportConfirmPasswordHint": "Повторите пароль",
+  "transferExportPathLabel": "Путь к файлу .patdata",
+  "transferExportPathHint": "Укажите полный путь с расширением .patdata",
+  "transferExportAction": "Экспортировать .patdata",
+  "transferExportSuccess": "Зашифрованный архив сохранён ({bytes} байт): {path}",
+  "@transferExportSuccess": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "transferImportSubtitle": "Расшифруйте архив .patdata и объедините записи с локальной базой SQLite.",
+  "transferImportPathLabel": "Путь к файлу .patdata",
+  "transferImportPathHint": "Укажите путь к существующему файлу .patdata",
+  "transferImportPasswordLabel": "Пароль архива",
+  "transferImportPasswordHint": "Введите пароль, указанный при экспорте",
+  "transferImportStrategyTitle": "Стратегия разрешения конфликтов",
+  "transferStrategyLastWriteWins": "Последняя запись (LWW)",
+  "transferStrategyPreferIncoming": "Приоритет архива",
+  "transferStrategyPreferLocal": "Приоритет локальных",
+  "transferImportAction": "Импортировать .patdata",
+  "transferImportSummaryTitle": "Импорт завершён",
+  "transferImportSummaryTotals": "Добавлено: {imported} · Обновлено: {updated} · Пропущено: {skipped} · Конфликтов: {conflicts}",
+  "@transferImportSummaryTotals": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      },
+      "conflicts": {
+        "type": "int"
+      }
+    }
+  },
+  "transferErrorNoCategory": "Выберите хотя бы одну категорию данных для экспорта.",
+  "transferErrorEmptyPassword": "Пароль не может быть пустым.",
+  "transferErrorPasswordMismatch": "Пароли не совпадают.",
+  "transferErrorEmptyPath": "Укажите путь к файлу.",
+  "transferErrorFileNotFound": "Файл не найден: {path}",
+  "@transferErrorFileNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "transferErrorInvalidPassword": "Неверный пароль или повреждённый архив. Расшифровка не удалась.",
+  "transferErrorCorrupted": "Архив повреждён или не поддерживается: {message}",
+  "@transferErrorCorrupted": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "transferErrorGeneric": "Ошибка переноса: {message}",
+  "@transferErrorGeneric": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "errorBoundaryTitle": "Произошла ошибка интерфейса",
+  "errorBoundarySubtitle": "Возникла непредвиденная ошибка отображения. Вы можете скопировать диагностические сведения или вернуться на главный экран.",
+  "errorBoundaryCopyDetails": "Копировать детали",
+  "errorBoundaryCopied": "Скопировано",
+  "errorBoundaryBackToHome": "На главную",
+  "settingsUpdatesCheckFailed": "Не удалось проверить обновления: {message}",
+  "@settingsUpdatesCheckFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesAvailableTitle": "Доступно обновление: v{version}",
+  "@settingsUpdatesAvailableTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesReleaseDate": "Дата выпуска: {date}",
+  "@settingsUpdatesReleaseDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesMandatoryBadge": "Обязательное",
+  "settingsUpdatesChangelogLabel": "Что нового",
+  "settingsUpdatesDownloadButton": "Скачать и проверить ({size})",
+  "@settingsUpdatesDownloadButton": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesDownloading": "Загрузка обновления ({percent}%)...",
+  "@settingsUpdatesDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsUpdatesVerifying": "Проверка контрольной суммы SHA-256...",
+  "settingsUpdatesCancelButton": "Отмена",
+  "settingsUpdatesCancelled": "Загрузка обновления отменена.",
+  "settingsUpdatesDownloadError": "Ошибка загрузки обновления: {message}",
+  "@settingsUpdatesDownloadError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesReadyToInstall": "Обновление v{version} проверено (SHA-256) и готово к установке.",
+  "@settingsUpdatesReadyToInstall": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesLaunchInstallerButton": "Запустить установщик",
+  "settingsUpdatesInstallerLaunched": "Установщик запущен.",
+  "settingsUpdatesLaunchError": "Не удалось автоматически запустить установщик.",
+  "settingsPrivacyPolicyButton": "Политика конфиденциальности",
+  "settingsPrivacyPolicyTitle": "Политика конфиденциальности",
+  "settingsPrivacyPolicyBody": "1. Принцип Local-First и хранение данных:\nPatent Search Desktop хранит профиль, историю поиска, избранное, коллекции, личные заметки, сохранённые поиски, кэш переводов и кэш патентов исключительно на вашем локальном устройстве (<appSupportDir>/patent_search_encrypted.sqlite). Разработчик не ведёт централизованных серверов хранения ваших данных.\n\n2. Шифрование и защита ключей:\nЛокальная база SQLite (drift) шифруется с помощью SQLite3MultipleCiphers (sqlite3mc). 256-битный ключ генерируется локально и хранится в системном хранилище Windows Credential Manager (запись PatentSearch.DbEncryptionKey). Ключ никогда не записывается в открытом виде в конфиги и не передаётся по сети.\n\n3. Нулевая телеметрия и локальные журналы:\nПриложение не собирает и не отправляет телеметрию, аналитику использования, отчёты о сбоях, cookie или рекламные идентификаторы. Журналы диагностики (RotatingFileLogger) сохраняются строго локально в <appSupportDir>/logs/patent_search.log (ротация по 5 МБ, до 3 архивов).\n\n4. Внешние сетевые запросы:\nСетевые обращения выполняются только по инициативе пользователя и направляются напрямую в соответствующий сервис:\n• Подключённые патентные и научные реестры (до 25 источников: Google Patents, Роспатент/ФИПС, OpenAlex, CrossRef, arXiv, Zenodo, EPO OPS, USPTO, PubMed, HAL, DataCite, CiNii и др.) — получают текст запроса и ваши опциональные API-ключи.\n• Встроенный переводчик запросов (публичные сервисы перевода с резервом MyMemory) — переводит поисковые запросы на языки зарубежных реестров без передачи учётных данных и API-ключей.\n• Опциональный ИИ-поиск (режим «Свой API-ключ») — при активации отправляет запрос и фрагменты кандидатов напрямую в указанный API.\n• Пользовательские сайты поиска — запросы идут только на добавленные вами URL.\n• Опциональная загрузка офлайн-пакетов перевода и проверка обновлений (с проверкой SHA-256).\n\n5. Права пользователя, экспорт и удаление (152-ФЗ РФ / GDPR):\n• Экспорт: создание зашифрованной резервной копии .patdata (AES-GCM) в разделе переноса данных; все API-ключи и токены принудительно исключаются из архива.\n• Очистка в приложении: удаление истории поиска и кэша в разделе «Настройки → Данные и кэш».\n• Полное удаление: удалите каталог <appSupportDir> (база данных, языковые пакеты, логи) и запись PatentSearch.DbEncryptionKey из «Диспетчера учётных данных Windows».\n\n6. Возрастные ограничения и обновления политики:\nПрограмма предназначена для исследователей, инженеров и специалистов по интеллектуальной собственности. Изменения политики публикуются вместе с новыми версиями приложения.\n\nДата обновления: 21.12.2026.",
+  "settingsLegalDisclaimerButton": "Правовое уведомление",
+  "settingsLegalDisclaimerDialogTitle": "Правовое уведомление",
+  "settingsLegalDisclaimerDialogBody": "1. Только информационная цель: Patent Search предоставляет инструменты поиска, машинного перевода и предварительной оценки патентоспособности исключительно в справочных и исследовательских целях.\n\n2. Не является юридической консультацией: Результаты поиска, показатели релевантности, процент совпадения признаков и оценки рисков не являются юридическим заключением, официальной экспертизой патентоспособности или исследованием патентной чистоты (FTO).\n\n3. Точность и проверка: Офлайн-перевод и автоматическая классификация могут содержать неточности. Обязательно сверяйте библиографические данные, формулу изобретения и правовой статус в официальных реестрах и консультируйтесь с патентным поверенным перед принятием юридически значимых решений.",
+  "settingsDialogClose": "Закрыть",
+  "settingsSourceRospatentApi": "Роспатент / ФИПС (Онлайн)",
+  "settingsSourceRospatentApiDescription": "Онлайн-поиск по российским и евразийским патентам (работает в РФ без API-ключа и VPN).",
+  "homeHistoryCurrentSession": "Текущая сессия",
+  "homeHistorySessionQueryCount": "Запросов: {count}",
+  "@homeHistorySessionQueryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsFiltersButton": "Фильтры",
+  "settingsLanguagePacksVpnHint": "Если загрузка языковых пакетов не начинается или завершается ошибкой, попробуйте включить VPN.",
+  "homeHistoryDeleteSessionTooltip": "Удалить сессию",
+  "settingsCustomSitesTitle": "Пользовательские сайты поиска",
+  "settingsCustomSitesDescription": "Добавьте внешние URL для поиска патентов или публикаций (например, https://example.com/search?q=).",
+  "settingsCustomSitesEmpty": "Пользовательские сайты поиска ещё не добавлены.",
+  "settingsCustomSitesAddButton": "Добавить сайт",
+  "settingsCustomSitesRemoveTooltip": "Удалить сайт",
+  "settingsCustomSitesDialogTitle": "Добавить сайт поиска",
+  "settingsCustomSitesNameLabel": "Название сайта",
+  "settingsCustomSitesNameHint": "Напр. Google Patents",
+  "settingsCustomSitesUrlLabel": "Шаблон URL поиска",
+  "settingsCustomSitesUrlHint": "https://example.com/search?q=",
+  "settingsCustomSitesSaveButton": "Добавить",
+  "settingsCustomSitesValidationName": "Введите название сайта.",
+  "settingsCustomSitesValidationUrl": "Укажите корректный URL с http:// или https://.",
+  "settingsAccountSignInTitle": "Облачный вход",
+  "settingsAccountSignInDescription": "Синхронизация библиотеки и настроек между устройствами появится в будущей версии.",
+  "copyrightStatusProtected": "Подлежит авторскому праву",
+  "copyrightStatusPublicDomain": "Народное достояние",
+  "copyrightStatusOpenLicense": "Открытая лицензия",
+  "copyrightStatusNoneFound": "Авторское право не обнаружено",
+  "copyrightStatusMixed": "Смешанный статус",
+  "copyrightStatusSummaryCounts": "Произведений: {total} · Охраняемых: {protected} · Открытая лицензия: {openLicense} · Народное достояние: {publicDomain}",
+  "@copyrightStatusSummaryCounts": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "protected": {
+        "type": "int"
+      },
+      "openLicense": {
+        "type": "int"
+      },
+      "publicDomain": {
+        "type": "int"
+      }
+    }
+  },
+  "copyrightStatusDisclaimer": "Предварительная автоматическая оценка статуса авторского права по метаданным лицензии и дате публикации. Не является юридической консультацией.",
+  "settingsShowVpnHintsTitle": "Уведомления о VPN",
+  "settingsShowVpnHintsDescription": "Показывать подсказку о включении VPN при недоступности части источников (можно закрыть на крестик до следующего дня).",
+  "vpnBannerDismissTooltip": "Скрыть до завтра",
+  "settingsApiKeysGuideButton": "Как получить ключи?",
+  "settingsApiKeysGuideTitle": "Как получить API-ключи для реестров",
+  "settingsApiKeysGuideBody": "Большинство встроенных источников работает без API-ключей. Ключи нужны только для официальных спецреестров и опционального ИИ-расширения:\n\n1. EPO OPS (Европейское патентное ведомство — Consumer Key и Secret):\n• Зарегистрируйтесь на developers.epo.org.\n• Перейдите в «My Apps» → «Add a new app» и подключите доступ к OPS.\n• Скопируйте Consumer Key и Consumer Secret в поля ниже.\n\n2. USPTO PatentsView:\n• Запросите бесплатный ключ на patentsview.org/apis/keyrequest.\n• Подтвердите email и вставьте полученный ключ.\n\n3. USPTO ODP (Open Data Portal):\n• Зарегистрируйтесь на data.uspto.gov (аккаунт MyUSPTO).\n• Создайте API-ключ в разделе настроек API личного кабинета.\n\n4. Роспатент / ФИПС API:\n• Зарегистрируйтесь на searchplatform.rospatent.gov.ru.\n• Скопируйте Bearer-токен доступа из личного кабинета.\n• Примечание: базовый поиск работает и без токена.\n\n5. API-ключ для ИИ-поиска (опционально, бесплатно):\n• Откройте aistudio.google.com/apikey, войдите, нажмите «Create API key» и вставьте ключ в разделе «Настройки → ИИ → Свой API-ключ».\n\nВсе ключи хранятся строго локально и исключаются из экспорта .patdata.",
+  "settingsTermsOfUseButton": "Условия использования",
+  "settingsTermsOfUseTitle": "Условия использования",
+  "settingsTermsOfUseBody": "1. Принятие условий и лицензия:\nУстанавливая или используя Patent Search Desktop, вы соглашаетесь с настоящими Условиями использования. Вам предоставляется неисключительная отзывная лицензия на использование приложения в законных исследовательских, инженерных, образовательных и справочных целях.\n\n2. Допустимое использование:\nПользователь обязуется соблюдать законодательство и правила/лимиты всех внешних патентных, научных и переводческих сервисов. Запрещается использовать приложение для злоупотребления запросами, атак отказа в обслуживании или обхода средств защиты доступа и CAPTCHA.\n\n3. Сторонние реестры и пользовательские сайты:\nПриложение обращается к открытым реестрам и добавленным пользователем URL. Разработчик не контролирует доступность, полноту, точность и лицензионные ограничения сторонних данных. Пользователь самостоятельно отвечает за сохранность своих API-ключей и соблюдение правил выбранных сайтов.\n\n4. Отказ от гарантий («КАК ЕСТЬ») и не является юр. консультацией:\nПриложение и все результаты (поисковая выдача, переводы, прогнозы МПК/СПК, оценки совпадения, статусы авторского права и PDF-отчёты о патентоспособности) предоставляются «КАК ЕСТЬ» без каких-либо гарантий. Данные не являются юридической консультацией, официальной экспертизой патентоспособности или заключением о патентной чистоте (FTO).\n\n5. Ограничение ответственности:\nВ максимальной степени, допустимой законом, разработчик не несёт ответственности за косвенные убытки, упущенную выгоду, пропущенные сроки подачи заявок, отказы ведомств или претензии третьих лиц, связанные с использованием приложения или внешних реестров.\n\nДата обновления: 21.12.2026.",
+  "settingsOpenSourceLicensesButton": "Лицензии и источники данных",
+  "settingsOpenSourceLicensesTitle": "Открытые лицензии и источники данных",
+  "settingsOpenSourceLicensesBody": "Patent Search Desktop использует ПО с открытым исходным кодом и следующие открытые источники данных:\n\nОсновные библиотеки:\n• Flutter SDK (BSD-3-Clause)\n• Riverpod, GoRouter, http, archive, pdf (лицензии MIT / BSD)\n• Drift (MIT) и SQLite3MultipleCiphers / sqlite3mc (MIT / Public Domain)\n• Поддержка формата моделей CTranslate2 / OPUS-MT (MIT / CC-BY-4.0)\n\nАтрибуция открытых реестров и баз:\n• OpenAlex (CC0 1.0 Public Domain Dedication)\n• CrossRef, DataCite, OpenAIRE, DOAJ (метаданные по правилам провайдеров)\n• arXiv, Zenodo, HAL (Франция), PubMed / NCBI, Europe PMC, PLOS, NASA NTRS, OSTI.gov, ClinicalTrials.gov, EconBiz, UKRI Gateway to Research, CiNii (Япония), Open Government Canada, CSIRO (Австралия), Internet Archive\n• Google Patents (открытые патентные публикации)\n• Открытые данные Роспатента / ФИПС (Российская Федерация)\n\nВсе товарные знаки принадлежат их правообладателям. Полный список приведён в docs/OPEN_SOURCE_NOTICES.md."
+}

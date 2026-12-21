@@ -1,0 +1,45 @@
+{
+  "total": 1,
+  "count": 1,
+  "offset": 0,
+  "limit": 1,
+  "patentFileWrapperDataBag": [
+    {
+      "applicationNumberText": "17205123",
+      "filingDate": "2021-03-18",
+      "patentNumber": "11625641",
+      "grantDate": "2023-04-11",
+      "applicationMetaData": {
+        "inventionTitle": "Machine learning system for patent classification",
+        "applicationStatusDescriptionText": "Patented Case"
+      },
+      "cpcClassificationBag": [
+        "G06N 20/00",
+        "G06F 40/30"
+      ],
+      "applicantBag": [
+        {
+          "applicantName": "LexTech Innovations Inc."
+        }
+      ],
+      "inventorBag": [
+        {
+          "inventorName": "Elena Vance",
+          "countryName": "United States"
+        }
+      ],
+      "documentBag": [
+        {
+          "documentIdentifier": "ISSUE-11625641",
+          "documentCodeDescriptionText": "Issue Notification",
+          "downloadOptionBag": [
+            {
+              "mimeTypeIdentifier": "PDF",
+              "downloadUrl": "https://api.uspto.gov/api/v1/patent/applications/17205123/documents/ISSUE-11625641.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

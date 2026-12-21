@@ -1,0 +1,950 @@
+{
+  "@@locale": "en",
+  "appTitle": "Patent Search",
+  "emptyStateTitle": "Workspace is ready",
+  "emptyStateMessage": "Local search, analysis, and translation of patent documents.",
+  "themeLabel": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeToggleToDark": "Switch to dark theme",
+  "themeToggleToLight": "Switch to light theme",
+  "languageLabel": "Language",
+  "languageRu": "RU",
+  "languageEn": "EN",
+  "openComponentGallery": "Component Gallery",
+  "galleryTitle": "Design System Gallery",
+  "gallerySubtitle": "Interactive showcase of the 10 core UI components",
+  "galleryBackToHome": "Back to home",
+  "gallerySectionButtons": "Buttons (AppButton)",
+  "gallerySectionSearch": "Search Field (AppSearchField)",
+  "gallerySectionModes": "Mode Chips (ModeChip)",
+  "gallerySectionStatuses": "Status Badges (StatusBadge)",
+  "gallerySectionMatchScore": "Match Score Indicators (MatchScoreIndicator)",
+  "gallerySectionPatentCard": "Patent Card (PatentCardPlaceholder)",
+  "gallerySectionDialog": "Dialog (AppDialog)",
+  "gallerySectionTooltips": "Tooltips (AppTooltip)",
+  "gallerySectionEmptyState": "Empty State (EmptyState)",
+  "gallerySectionSkeletons": "Skeleton Loaders (SkeletonBox & PatentCardSkeleton)",
+  "galleryButtonPrimary": "Primary",
+  "galleryButtonSecondary": "Secondary",
+  "galleryButtonGhost": "Ghost",
+  "galleryButtonDanger": "Danger",
+  "galleryButtonSmall": "Small",
+  "galleryButtonMedium": "Medium",
+  "galleryButtonLarge": "Large",
+  "galleryButtonLoading": "Loading",
+  "galleryButtonDisabled": "Disabled",
+  "galleryButtonExpanded": "Full width",
+  "galleryButtonClicked": "Button pressed: {label}",
+  "gallerySearchHint": "Search by patent number, IPC, or keywords...",
+  "gallerySearchQueryLabel": "Current query: {query}",
+  "gallerySearchEmptyQuery": "Query is empty",
+  "gallerySearchActionLabel": "Search",
+  "modeKeywordSearch": "Keyword search",
+  "modeSemanticSearch": "Semantic search",
+  "modeImageSearch": "Drawing search",
+  "modeSoonLabel": "Soon",
+  "modeImageSoonTooltip": "Drawing search will be available in an upcoming release",
+  "gallerySelectedMode": "Selected mode: {mode}",
+  "statusActive": "Active",
+  "statusPending": "Pending",
+  "statusExpired": "Expired",
+  "statusRevoked": "Revoked",
+  "statusUnknown": "Unknown",
+  "matchScoreLabel": "Match",
+  "matchScoreHigh": "High (92%)",
+  "matchScoreMedium": "Medium (64%)",
+  "matchScoreLow": "Low (28%)",
+  "galleryPatentSampleTitle": "Method for local vector indexing and patent claim retrieval with hybrid ranking",
+  "galleryPatentSampleSummary": "The invention relates to information retrieval systems providing fast offline search across patent claims and descriptions with explainable match ranking and local drawing caching.",
+  "galleryPatentSampleCountry": "US",
+  "galleryPatentSampleNumber": "US 11,842,019 B2",
+  "galleryPatentSampleDate": "2024-03-18",
+  "galleryPatentCardTapped": "Opened card: {number}",
+  "galleryPatentImageLabel": "Figure 1",
+  "galleryDialogTrigger": "Open Dialog",
+  "galleryDialogDangerTrigger": "Open Danger Dialog",
+  "galleryDialogTitle": "Confirm Action",
+  "galleryDialogContent": "The local search index will be rebuilt from cached documents. Original patent files will not be modified.",
+  "galleryDialogDangerTitle": "Delete local cache?",
+  "galleryDialogDangerContent": "All cached segments and vector indices will be permanently removed.",
+  "galleryDialogConfirm": "Confirm",
+  "galleryDialogDelete": "Delete",
+  "galleryDialogCancel": "Cancel",
+  "galleryDialogResultConfirmed": "Dialog confirmed",
+  "galleryDialogResultCancelled": "Dialog cancelled",
+  "galleryTooltipTarget": "Hover or focus here",
+  "galleryTooltipMessage": "Compact design-system tooltip with crisp contrast",
+  "galleryTooltipSecondaryTarget": "Keyboard shortcut",
+  "galleryTooltipSecondaryMessage": "Press Escape to clear or unfocus the search field",
+  "galleryEmptyTitle": "No patents found",
+  "galleryEmptyDescription": "Try adjusting your keywords, clearing country filters, or widening the date range.",
+  "galleryEmptyAction": "Reset filters",
+  "galleryEmptyActionTriggered": "Filters reset",
+  "gallerySkeletonBoxLabel": "SkeletonBox primitives",
+  "gallerySkeletonCardLabel": "PatentCardSkeleton placeholder",
+  "welcomeTitle": "Welcome to Patent Search",
+  "welcomeSubtitle": "Local-first workspace for patent search, analysis, and translation. Your data stays encrypted on this device.",
+  "welcomeContinueAsGuest": "Continue as Guest",
+  "welcomeGuestHint": "Start immediately without an account — all searches, favorites, and notes are stored locally.",
+  "welcomeRemoteAuthDivider": "Cloud accounts",
+  "welcomeAuthYandex": "Sign in with Yandex ID",
+  "welcomeAuthEmail": "Sign in with Email",
+  "welcomeRemoteAuthSoonTooltip": "Remote sign-in and cloud sync will be available in v2",
+  "homeGuestProfileLabel": "Local guest",
+  "homeHistoryTitle": "Search history",
+  "homeHistorySearchHint": "Filter history...",
+  "homeHistoryGroupPinned": "Pinned",
+  "homeHistoryGroupToday": "Today",
+  "homeHistoryGroupYesterday": "Yesterday",
+  "homeHistoryGroupEarlier": "Earlier",
+  "homeHistoryEmptyTitle": "No searches yet",
+  "homeHistoryEmptyFilter": "No matching history entries",
+  "homeHistoryCollapseTooltip": "Collapse history",
+  "homeHistoryExpandTooltip": "Expand history",
+  "homeHistoryMenuTooltip": "Open search history",
+  "homeHistoryPinTooltip": "Pin query",
+  "homeHistoryUnpinTooltip": "Unpin query",
+  "homeHistoryDeleteTooltip": "Delete entry",
+  "homeHistoryResultCount": "{count} results",
+  "homeSettingsTooltip": "Settings",
+  "homeDialogClose": "Close",
+  "homeSearchHint": "Enter keywords, patent number, or technical problem...",
+  "homeSearchClearTooltip": "Clear search",
+  "homeSearchSubmitLabel": "Search",
+  "searchModeStandard": "Standard",
+  "searchModeAdvanced": "Advanced",
+  "searchModePatentability": "Patentability",
+  "searchModeCopyright": "Copyright",
+  "searchModeByNumber": "By Number",
+  "searchModeSoonTooltip": "This search mode will be available in a future stage",
+  "homeResultsPreviewHeading": "Results preview",
+  "homeResultsPreviewSubtitle": "Query: \"{query}\" · Mode: {mode} (mock preview — search providers connect in Stage 7)",
+  "homeResultsBackButton": "New search",
+  "settingsTitle": "Settings",
+  "settingsBackToHome": "Back",
+  "settingsSectionGeneral": "General",
+  "settingsSectionSearchSources": "Search & Sources",
+  "settingsSectionAi": "AI",
+  "settingsSectionDataCache": "Data & Cache",
+  "settingsSectionAccount": "Account",
+  "settingsSectionAbout": "About",
+  "settingsGeneralSubtitle": "Appearance, interface language, and automatic translation defaults.",
+  "settingsThemeDescription": "Choose light, dark, or match your system appearance.",
+  "settingsLanguageDescription": "Switch the application interface between Russian and English.",
+  "settingsAutoTranslateTitle": "Auto-translate results",
+  "settingsAutoTranslateDescription": "Automatically translate foreign patent abstracts and claims into your interface language.",
+  "settingsSearchSourcesSubtitle": "Default query languages, patent offices, and active data providers.",
+  "settingsSearchLanguagesTitle": "Default search languages",
+  "settingsSearchLanguagesDescription": "Languages used for query expansion and bilingual matching.",
+  "settingsSearchCountriesTitle": "Default patent offices & countries",
+  "settingsSearchCountriesDescription": "Jurisdictions pre-selected for new patent searches.",
+  "settingsEnabledSourcesTitle": "Data sources",
+  "settingsEnabledSourcesDescription": "Patent registries queried during search.",
+  "settingsSourceGooglePatents": "Google Patents (Global)",
+  "settingsSourceGooglePatentsDescription": "Free worldwide patents (US, EP, WO, CN, JP, KR, DE) with full claims, drawings, and PDFs without an API key.",
+  "settingsSourceCrossRef": "CrossRef (Worldwide DOIs)",
+  "settingsSourceCrossRefDescription": "Free international repository of research papers, prior art, and technical DOI metadata without an API key.",
+  "settingsSourceArxiv": "arXiv (Preprints)",
+  "settingsSourceArxivDescription": "Free open archive of physics, computer science, and engineering papers with direct PDF links without an API key.",
+  "settingsSourceZenodo": "CERN Zenodo (Open Research)",
+  "settingsSourceZenodoDescription": "Free European open-access research repository with datasets, reports, and PDFs without an API key.",
+  "settingsSourceOstiUs": "OSTI.GOV (US Dept. of Energy)",
+  "settingsSourceOstiUsDescription": "Free US DOE repository of energy R&D, patents, and technical reports without an API key.",
+  "settingsSourceNasaNtrs": "NASA NTRS (USA)",
+  "settingsSourceNasaNtrsDescription": "Free NASA Technical Reports Server with aerospace patents, papers, and PDFs without an API key.",
+  "settingsSourcePubmedUs": "NIH PubMed (USA)",
+  "settingsSourcePubmedUsDescription": "Free US National Library of Medicine index for biotech and pharma prior art without an API key.",
+  "settingsSourceClinicalTrialsUs": "ClinicalTrials.gov (USA)",
+  "settingsSourceClinicalTrialsUsDescription": "Free US clinical and pharmaceutical studies registry without an API key.",
+  "settingsSourceHalFr": "HAL Archive (France)",
+  "settingsSourceHalFrDescription": "Free French CNRS/INRIA open archive of engineering papers, patents, and PDFs without an API key.",
+  "settingsSourceEconbizDe": "EconBiz ZBW (Germany)",
+  "settingsSourceEconbizDeDescription": "Free German Leibniz search portal for industrial economics, R&D reports, and PDFs without an API key.",
+  "settingsSourceDataciteDe": "DataCite TIB (Germany / Global)",
+  "settingsSourceDataciteDeDescription": "Free German TIB and global DOI registry of technical datasets, software, and studies without an API key.",
+  "settingsSourceEuropePmc": "Europe PMC (UK / EU)",
+  "settingsSourceEuropePmcDescription": "Free European life-sciences and biotechnology research index with PDF links without an API key.",
+  "settingsSourceUkriUk": "UKRI GtR (United Kingdom)",
+  "settingsSourceUkriUkDescription": "Free UK Research and Innovation portal covering funded engineering and tech projects without an API key.",
+  "settingsSourceOpenaireEu": "OpenAIRE (European Union)",
+  "settingsSourceOpenaireEuDescription": "Free Horizon EU open-science research and innovation archive without an API key.",
+  "settingsSourceDoaj": "DOAJ (Sweden / 130+ Countries)",
+  "settingsSourceDoajDescription": "Free Swedish directory of peer-reviewed open journals across 130+ countries without an API key.",
+  "settingsSourceCiniiJp": "CiNii Research (Japan)",
+  "settingsSourceCiniiJpDescription": "Free Japanese NII index of technical papers, theses, and KAKEN R&D projects without an API key.",
+  "settingsSourceOpenCanada": "Open Canada (Canada)",
+  "settingsSourceOpenCanadaDescription": "Free Canadian federal technical datasets, IP reports, and public studies without an API key.",
+  "settingsSourceCsiroAu": "CSIRO Data Portal (Australia)",
+  "settingsSourceCsiroAuDescription": "Free Australian national science agency research collections without an API key.",
+  "settingsSourceInternetArchive": "Internet Archive (USA / Global)",
+  "settingsSourceInternetArchiveDescription": "Free archive of historical USPTO patents, engineering manuals, and technical scans without an API key.",
+  "settingsSourcePlos": "PLOS (USA / Global)",
+  "settingsSourcePlosDescription": "Free open-access scientific publications registry without an API key.",
+  "settingsSourceOpenAlex": "OpenAlex (Online Search)",
+  "settingsSourceOpenAlexDescription": "Free public index of research & technical documents — works out of the box without an API key.",
+  "settingsSourceEpoOps": "EPO Open Patent Services (OPS)",
+  "settingsSourceEpoOpsDescription": "European and PCT bibliographic, abstract, and family records (requires free API keys below).",
+  "settingsSourceUspto": "USPTO PatentsView",
+  "settingsSourceUsptoDescription": "United States granted patents and published applications (requires free API key below).",
+  "settingsSourceRospatent": "Rospatent Open Data",
+  "settingsSourceRospatentDescription": "Russian Federation patent registry and Eurasian records.",
+  "settingsApiKeysTitle": "Source API keys",
+  "settingsApiKeysDescription": "Optional credentials for live queries to EPO OPS, USPTO, and Rospatent registries. Stored locally and excluded from .patdata exports.",
+  "settingsApiKeyEpoConsumerKeyLabel": "EPO OPS Consumer Key",
+  "settingsApiKeyEpoConsumerSecretLabel": "EPO OPS Consumer Secret",
+  "settingsApiKeyUsptoPatentsViewLabel": "USPTO PatentsView API Key",
+  "settingsApiKeyUsptoOdpLabel": "USPTO ODP API Key",
+  "settingsApiKeyRospatentTokenLabel": "Rospatent API Bearer Token",
+  "settingsApiKeysSaveButton": "Save keys",
+  "settingsApiKeysSavedMessage": "API keys saved and applied to search.",
+  "settingsSearchLangEn": "EN · English",
+  "settingsSearchLangRu": "RU · Russian",
+  "settingsSearchLangZh": "ZH · Chinese",
+  "settingsSearchLangJa": "JA · Japanese",
+  "settingsSearchLangKo": "KO · Korean",
+  "settingsSearchLangDe": "DE · German",
+  "settingsSearchLangFr": "FR · French",
+  "settingsSearchLangEs": "ES · Spanish",
+  "settingsCountryWo": "WO · WIPO (PCT)",
+  "settingsCountryEp": "EP · EPO",
+  "settingsCountryUs": "US · USA",
+  "settingsCountryRu": "RU · Russia",
+  "settingsCountryCn": "CN · China",
+  "settingsCountryJp": "JP · Japan",
+  "settingsCountryKr": "KR · Korea",
+  "settingsCountryDe": "DE · Germany",
+  "settingsCountryFr": "FR · France",
+  "settingsCountryGb": "GB · United Kingdom",
+  "settingsCountryCa": "CA · Canada",
+  "settingsCountryAu": "AU · Australia",
+  "settingsAiSubtitle": "Choose the AI execution mode and tasks powered by local or cloud models.",
+  "settingsAiModeTitle": "AI mode",
+  "settingsAiModeDescription": "Local execution runs offline on your device. Own API key adds free cloud query expansion and semantic reranking; Cloud Subscription will arrive later.",
+  "settingsAiModeLocal": "Local",
+  "settingsAiModeByok": "Own API key",
+  "settingsAiModeSubscription": "Subscription",
+  "settingsAiModeSoonTooltip": "Cloud Subscription AI mode will be available in a future release",
+  "settingsGeminiApiKeyTitle": "AI Search API key",
+  "settingsGeminiApiKeyLabel": "API Key",
+  "settingsGeminiApiKeyHint": "Get a free API key at aistudio.google.com/apikey. Stored locally and excluded from .patdata exports.",
+  "settingsGeminiApiKeySaveButton": "Save key",
+  "settingsGeminiApiKeySavedMessage": "API key saved and active for AI search.",
+  "settingsAiTasksTitle": "AI-assisted tasks",
+  "settingsAiTaskTranslationTitle": "Translation",
+  "settingsAiTaskTranslationDescription": "Use AI terminology alignment when translating patent abstracts and claims.",
+  "settingsAiTaskSearchTitle": "Search",
+  "settingsAiTaskSearchDescription": "Generate synonyms, IPC hints, and semantic query expansion.",
+  "settingsDataCacheSubtitle": "Manage locally stored search history, translation memory, and cached patent documents.",
+  "settingsClearHistoryTitle": "Search history",
+  "settingsClearHistoryDescription": "Remove all saved search queries, including pinned entries, from the local database.",
+  "settingsClearHistoryButton": "Clear search history",
+  "settingsClearHistoryDialogTitle": "Clear search history?",
+  "settingsClearHistoryDialogBody": "All saved search history entries, including pinned queries, will be permanently removed from this device.",
+  "settingsClearHistorySuccess": "Search history cleared.",
+  "settingsClearCacheTitle": "Translation & patent cache",
+  "settingsClearCacheDescription": "Clear cached translations and purge expired patent document snapshots.",
+  "settingsClearCacheButton": "Clear cache",
+  "settingsClearCacheDialogTitle": "Clear local cache?",
+  "settingsClearCacheDialogBody": "All cached translations and expired patent cache entries will be deleted.",
+  "settingsClearCacheSuccess": "Local cache cleared.",
+  "settingsDialogCancel": "Cancel",
+  "settingsDialogConfirmClear": "Clear",
+  "settingsAccountSubtitle": "Active local profile and portable workspace backup.",
+  "settingsAccountProfileIdLabel": "Profile UUID",
+  "settingsAccountBackupTitle": "Portable backup (.patdata)",
+  "settingsAccountBackupDescription": "Export or import encrypted local collections, notes, and settings.",
+  "settingsAccountExportButton": "Export .patdata",
+  "settingsAccountImportButton": "Import .patdata",
+  "settingsAccountBackupSoonTooltip": "Encrypted .patdata export and import will be available in a future release",
+  "settingsAboutSubtitle": "Application version, legal notice, and update status.",
+  "settingsAboutVersionLabel": "Version",
+  "settingsAboutDisclaimerTitle": "Legal disclaimer",
+  "settingsAboutDisclaimerBody": "Patent Search provides informational search, translation, and analysis tools only. Search results and translations are not legal advice and do not constitute a formal patentability or freedom-to-operate opinion.",
+  "settingsCheckUpdatesButton": "Check for updates",
+  "settingsUpdatesUpToDate": "You are up to date (version {version}).",
+  "searchStagePreparing": "Analyzing and normalizing query...",
+  "searchStageTranslating": "Translating patent terms and synonyms...",
+  "searchStageClassifying": "Predicting IPC/CPC classifications...",
+  "searchStageBuildingQueries": "Building provider query plans...",
+  "searchStageSearchingExact": "Searching exact matches...",
+  "searchStageSearchingExpanded": "Expanding search with synonyms...",
+  "searchStageDeduplicating": "Deduplicating patent families...",
+  "searchStageRanking": "Ranking results by relevance...",
+  "searchStageCompleted": "Search complete",
+  "searchStageFailed": "Search failed",
+  "searchStageCancelled": "Search cancelled",
+  "searchCancelButton": "Cancel",
+  "searchRetryButton": "Retry",
+  "searchPredictedIpcLabel": "Predicted IPC/CPC",
+  "homeResultsHeading": "Search results",
+  "homeResultsSummary": "{count} results · Query: \"{query}\" · Mode: {mode}",
+  "@homeResultsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "query": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "patentNoAbstract": "No abstract available.",
+  "searchPartialErrorBanner": "Some data sources returned errors ({providers}), so not all results are shown. Try enabling a VPN for full results.",
+  "@searchPartialErrorBanner": {
+    "placeholders": {
+      "providers": {
+        "type": "String"
+      }
+    }
+  },
+  "searchEmptyTitle": "No patents found",
+  "searchEmptyDescription": "No matching patents were found for \"{query}\". Try broadening keywords or checking active sources in Settings.",
+  "@searchEmptyDescription": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchErrorTitle": "Search failed",
+  "searchErrorDescription": "Could not complete the search due to a provider or network error, so results could not be loaded. Check your connection or try enabling a VPN and retry.",
+  "searchCancelledTitle": "Search cancelled",
+  "searchCancelledDescription": "The search for \"{query}\" was stopped before completion.",
+  "@searchCancelledDescription": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsShowingCount": "Showing {shown} of {filtered}",
+  "@resultsShowingCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "filtered": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsShowingFilteredCount": "Showing {shown} of {filtered} ({total} total)",
+  "@resultsShowingFilteredCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "filtered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsSortLabel": "Sort",
+  "resultsSortRelevance": "Relevance",
+  "resultsSortFilingDate": "Filing date",
+  "resultsSortPubDate": "Publication date",
+  "resultsSortCountry": "Country",
+  "resultsSortStatus": "Status",
+  "resultsSortAscendingTooltip": "Ascending order",
+  "resultsSortDescendingTooltip": "Descending order",
+  "resultsFilterCountryLabel": "Country",
+  "resultsFilterStatusLabel": "Status",
+  "resultsFilterYearFromHint": "From year",
+  "resultsFilterYearToHint": "To year",
+  "resultsFilterIpcHint": "IPC (e.g. H01M)",
+  "resultsResetFiltersButton": "Reset filters",
+  "resultsLoadMoreButton": "Load more ({remaining} remaining)",
+  "@resultsLoadMoreButton": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsFilteredEmptyTitle": "No matching patents",
+  "resultsFilteredEmptyDescription": "No results match your active filters. Reset filters to view all {total} results.",
+  "@resultsFilteredEmptyDescription": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "patentCardFilingDatePrefix": "Filed {date}",
+  "@patentCardFilingDatePrefix": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "patentSliderNoImages": "No drawings",
+  "patentSliderLoadError": "Image unavailable",
+  "patentSliderImageSemantics": "Drawing {index} of {total}",
+  "@patentSliderImageSemantics": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLanguagePacksTitle": "Offline translation packs",
+  "settingsLanguagePacksDescription": "Quantized int8 models run on CPU.",
+  "settingsLanguagePacksLoading": "Loading language packs...",
+  "settingsLanguagePacksLoadError": "Could not load offline language packs.",
+  "settingsLanguagePacksRetryButton": "Retry",
+  "settingsLanguagePackStatusNotInstalled": "Not installed",
+  "settingsLanguagePackStatusInstalled": "Installed",
+  "settingsLanguagePackStatusDownloading": "Downloading ({percent}%)",
+  "@settingsLanguagePackStatusDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLanguagePackStatusVerifying": "Verifying SHA-256...",
+  "settingsLanguagePackStatusExtracting": "Extracting...",
+  "settingsLanguagePackStatusCorrupted": "Corrupted",
+  "settingsLanguagePackStatusError": "Error",
+  "settingsLanguagePackStatusCancelled": "Cancelled",
+  "settingsLanguagePackDownloadButton": "Download",
+  "settingsLanguagePackCancelButton": "Cancel",
+  "settingsLanguagePackDeleteButton": "Delete",
+  "settingsLanguagePackDeleteDialogTitle": "Delete language pack?",
+  "settingsLanguagePackDeleteDialogBody": "Remove the offline {pair} pack from this device? You can download it again later.",
+  "@settingsLanguagePackDeleteDialogBody": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLanguagePackConfirmDelete": "Delete",
+  "settingsLanguagePackErrorBanner": "Download failed: {message}",
+  "@settingsLanguagePackErrorBanner": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLanguagePackSizeMb": "{size} MB",
+  "@settingsLanguagePackSizeMb": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "patentDetailBackTooltip": "Back to results",
+  "patentDetailFavoriteAdd": "Add to favorites",
+  "patentDetailFavoriteRemove": "Remove from favorites",
+  "patentDetailCopyLink": "Copy link",
+  "patentDetailLinkCopied": "Link copied to clipboard",
+  "patentDetailOpenSource": "Open source",
+  "patentDetailOpenSourceFailed": "Could not open source link",
+  "patentDetailDownloadPdf": "Download PDF",
+  "patentDetailDownloadPdfTitle": "Save patent PDF",
+  "patentDetailDownloadPdfPathLabel": "Destination path",
+  "patentDetailDownloadPdfPathHint": "Enter full file path (.pdf)",
+  "patentDetailDownloadPdfConfirm": "Download",
+  "patentDetailDownloadPdfCancel": "Cancel",
+  "patentDetailDownloadPdfProgress": "Downloading PDF ({percent}%)",
+  "@patentDetailDownloadPdfProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "patentDetailDownloadPdfSaved": "PDF saved to {path}",
+  "@patentDetailDownloadPdfSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "patentDetailDownloadPdfUnavailable": "PDF link is not available for this patent",
+  "patentDetailDownloadPdfError": "PDF download failed: {message}",
+  "@patentDetailDownloadPdfError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "patentDetailTranslateToRu": "Translate to RU",
+  "patentDetailShowOriginal": "Original",
+  "patentDetailMachineTranslationBadge": "Machine translation",
+  "patentDetailTranslatingBlock": "Translating...",
+  "patentDetailTranslationError": "Translation error: {message}",
+  "@patentDetailTranslationError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "patentDetailLoadingDetails": "Loading full patent details...",
+  "patentDetailMetaNumber": "Publication number",
+  "patentDetailMetaCountry": "Jurisdiction",
+  "patentDetailMetaKind": "Kind code",
+  "patentDetailMetaFilingDate": "Filing date",
+  "patentDetailMetaPubDate": "Publication date",
+  "patentDetailMetaPriorityDate": "Priority date",
+  "patentDetailMetaApplicants": "Applicants",
+  "patentDetailMetaInventors": "Inventors",
+  "patentDetailMetaClassification": "IPC / CPC",
+  "patentDetailMetaFamilyId": "Family ID",
+  "patentDetailMetaCitations": "Citations",
+  "patentDetailSectionAbstract": "Abstract",
+  "patentDetailSectionClaims": "Claims",
+  "patentDetailSectionDescription": "Description",
+  "patentDetailSectionGallery": "Drawings & Figures",
+  "patentDetailNoClaims": "No claims available.",
+  "patentDetailNoDescription": "No description available.",
+  "patentDetailNoImages": "No drawings available.",
+  "patentDetailGalleryCloseTooltip": "Close viewer (Esc)",
+  "patentDetailGalleryPrevTooltip": "Previous drawing",
+  "patentDetailGalleryNextTooltip": "Next drawing",
+  "patentDetailGalleryPageIndicator": "Figure {index} of {total}",
+  "@patentDetailGalleryPageIndicator": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchHintByNumber": "Enter patent number (e.g. EP3910531A1, US11625641B2, RU2798412C1)...",
+  "homeSearchHintCopyright": "Search articles, books, software, or databases (title, author, DOI, ISBN)...",
+  "advancedSearchTitle": "Advanced search filters",
+  "advancedSearchApplicantLabel": "Applicant",
+  "advancedSearchApplicantHint": "e.g. Bosch, Tech Lab",
+  "advancedSearchInventorLabel": "Inventor",
+  "advancedSearchInventorHint": "e.g. Ivanov, Smith",
+  "advancedSearchIpcLabel": "IPC / CPC codes",
+  "advancedSearchIpcHint": "e.g. G06N 3/08, H01M",
+  "advancedSearchCountriesLabel": "Countries / Offices",
+  "advancedSearchYearFromLabel": "Year from",
+  "advancedSearchYearToLabel": "Year to",
+  "advancedSearchStatusLabel": "Legal status",
+  "advancedSearchStatusAny": "Any status",
+  "advancedSearchFieldsLabel": "Search fields",
+  "advancedSearchFieldTitle": "Title",
+  "advancedSearchFieldAbstract": "Abstract",
+  "advancedSearchFieldClaims": "Claims",
+  "advancedSearchApplyButton": "Search with filters",
+  "advancedSearchResetButton": "Reset",
+  "advancedSearchEditFiltersButton": "Edit filters",
+  "advancedSearchSummaryDefault": "Advanced filter",
+  "patentabilityTitle": "Preliminary Patentability Check",
+  "patentabilitySubtitle": "Describe your technical solution to extract key features, search prior art, and generate a structured overlap report.",
+  "patentabilityIdeaLabel": "Invention description",
+  "patentabilityIdeaHint": "Describe the technical problem, components, and distinguishing features of your idea...",
+  "patentabilityAnalyzeButton": "Analyze",
+  "patentabilityAnalyzingLabel": "Analyzing prior art...",
+  "patentabilityErrorTitle": "Analysis failed",
+  "patentabilityRiskLow": "Low Risk",
+  "patentabilityRiskMedium": "Medium Risk",
+  "patentabilityRiskHigh": "High Risk",
+  "patentabilityOverlapScore": "{score}% overlap",
+  "@patentabilityOverlapScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "patentabilityFeatureCounts": "{covered} of {total} features covered · {novel} novel",
+  "@patentabilityFeatureCounts": {
+    "placeholders": {
+      "covered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "novel": {
+        "type": "int"
+      }
+    }
+  },
+  "patentabilityDisclaimerHeading": "Legal notice",
+  "patentabilitySectionFeatures": "Feature Comparison",
+  "patentabilityColFeature": "Extracted feature",
+  "patentabilityColStatus": "Status",
+  "patentabilityColConfidence": "Confidence",
+  "patentabilityColMatchedFields": "Fields",
+  "patentabilityColMatchingPatents": "Matching prior art",
+  "patentabilityStatusCovered": "Covered",
+  "patentabilityStatusNovel": "Novel",
+  "patentabilityNoFeatures": "No distinct technical features could be extracted from the description.",
+  "patentabilitySectionPriorArt": "Closest Prior-Art Patents",
+  "patentabilityNoPriorArt": "No prior-art patents matched the extracted queries.",
+  "patentabilitySectionRecommendations": "Recommendations",
+  "patentabilityExportPdfButton": "Export PDF",
+  "patentabilityExportPdfDialogTitle": "Export patentability report (PDF)",
+  "patentabilityExportPdfSaved": "Report saved to {path}",
+  "@patentabilityExportPdfSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "patentabilityExportPdfError": "PDF export failed: {message}",
+  "@patentabilityExportPdfError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "copyrightResultsHeading": "Copyright & Literature Results",
+  "copyrightEmptyTitle": "No works found",
+  "copyrightEmptyDescription": "No matching publications, books, software, or databases were found for \"{query}\".",
+  "@copyrightEmptyDescription": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "copyrightTypeArticle": "Article",
+  "copyrightTypeBook": "Book",
+  "copyrightTypeSoftware": "Software",
+  "copyrightTypeDatabase": "Database",
+  "copyrightTypeCreativeWork": "Creative Work",
+  "copyrightTypeUnknown": "Work",
+  "copyrightOpenUrlButton": "Open URL",
+  "copyrightOpenUrlFailed": "Could not open work URL",
+  "copyrightNoAbstract": "No description available.",
+  "copyrightRegNumberPrefix": "Reg. No. {number}",
+  "@copyrightRegNumberPrefix": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOpenLibraryButton": "Library",
+  "homeSaveSearchButton": "Save search",
+  "saveSearchDialogTitle": "Save search",
+  "saveSearchNameLabel": "Search name",
+  "saveSearchNameHint": "e.g. Solid-state battery patents",
+  "saveSearchConfirmButton": "Save",
+  "saveSearchCancelButton": "Cancel",
+  "saveSearchSavedMessage": "Saved search \"{name}\"",
+  "@saveSearchSavedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryTitle": "Library",
+  "libraryBackToHome": "Back",
+  "libraryTabFavorites": "Favorites",
+  "libraryTabCollections": "Collections",
+  "libraryTabSavedSearches": "Saved Searches",
+  "libraryFilterAllCollections": "All collections",
+  "libraryFilterUnassigned": "No collection",
+  "libraryMoveToCollectionLabel": "Collection",
+  "libraryOpenPatentButton": "Open",
+  "libraryRemoveFavoriteTooltip": "Remove from favorites",
+  "libraryFavoritesEmptyTitle": "No favorite patents yet",
+  "libraryFavoritesEmptyDescription": "Bookmark patents from search results or the patent detail view to see them here.",
+  "libraryFavoritesFilteredEmptyTitle": "No favorites in this collection",
+  "libraryFavoritesFilteredEmptyDescription": "Assign a favorite patent to this collection or switch the filter above.",
+  "libraryCreateCollectionButton": "New collection",
+  "libraryCreateCollectionDialogTitle": "Create collection",
+  "libraryCollectionNameLabel": "Name",
+  "libraryCollectionNameHint": "e.g. Prior Art Watchlist",
+  "libraryCollectionDescriptionLabel": "Description (optional)",
+  "libraryCollectionDescriptionHint": "Notes on what belongs in this collection",
+  "libraryCollectionColorLabel": "Color",
+  "libraryCollectionCreateConfirm": "Create",
+  "libraryCollectionDeleteTooltip": "Delete collection",
+  "libraryCollectionItemCount": "{count} items",
+  "@libraryCollectionItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryCollectionsEmptyTitle": "No collections yet",
+  "libraryCollectionsEmptyDescription": "Create collections to organize your bookmarked patents by project or topic.",
+  "librarySavedSearchRunButton": "Run",
+  "librarySavedSearchDeleteTooltip": "Delete saved search",
+  "librarySavedSearchLastRun": "Last run: {date}",
+  "@librarySavedSearchLastRun": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySavedSearchesEmptyTitle": "No saved searches yet",
+  "librarySavedSearchesEmptyDescription": "Run a search on the home screen and click \"Save search\" to reuse it later.",
+  "patentDetailSectionNotes": "Personal Notes",
+  "patentDetailNoteAddHint": "Write a personal note about this patent...",
+  "patentDetailNoteAddButton": "Add note",
+  "patentDetailNoteEditTooltip": "Edit note",
+  "patentDetailNoteDeleteTooltip": "Delete note",
+  "patentDetailNoteSaveButton": "Save",
+  "patentDetailNoteCancelButton": "Cancel",
+  "patentDetailNoNotes": "No personal notes yet. Add one above.",
+  "patentDetailNoteUpdated": "Updated {date}",
+  "@patentDetailNoteUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "transferTitle": "Device Transfer (.patdata)",
+  "transferBackButton": "Back",
+  "transferTabExport": "Export",
+  "transferTabImport": "Import",
+  "transferExportSubtitle": "Create an encrypted .patdata archive to back up or move your workspace to another device.",
+  "transferExportCategoriesTitle": "Data categories to include",
+  "transferCategoryHistory": "Search history",
+  "transferCategoryFavorites": "Favorites",
+  "transferCategoryCollections": "Collections",
+  "transferCategoryNotes": "Personal notes",
+  "transferCategorySavedSearches": "Saved searches",
+  "transferCategorySettings": "App settings (secrets excluded)",
+  "transferCategoryTranslationCache": "Translation cache",
+  "transferExportPasswordLabel": "Archive password",
+  "transferExportPasswordHint": "Enter a strong encryption password",
+  "transferExportConfirmPasswordLabel": "Confirm password",
+  "transferExportConfirmPasswordHint": "Re-enter the password",
+  "transferExportPathLabel": "Target .patdata file path",
+  "transferExportPathHint": "Enter full path ending with .patdata",
+  "transferExportAction": "Export .patdata",
+  "transferExportSuccess": "Exported encrypted archive ({bytes} bytes) to {path}",
+  "@transferExportSuccess": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "transferImportSubtitle": "Decrypt and merge a .patdata archive into your local SQLite database.",
+  "transferImportPathLabel": "Source .patdata file path",
+  "transferImportPathHint": "Enter path to an existing .patdata file",
+  "transferImportPasswordLabel": "Archive password",
+  "transferImportPasswordHint": "Enter the password used during export",
+  "transferImportStrategyTitle": "Conflict resolution strategy",
+  "transferStrategyLastWriteWins": "Last-Write-Wins",
+  "transferStrategyPreferIncoming": "Prefer Incoming",
+  "transferStrategyPreferLocal": "Prefer Local",
+  "transferImportAction": "Import .patdata",
+  "transferImportSummaryTitle": "Import complete",
+  "transferImportSummaryTotals": "Imported: {imported} · Updated: {updated} · Skipped: {skipped} · Conflicts: {conflicts}",
+  "@transferImportSummaryTotals": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      },
+      "conflicts": {
+        "type": "int"
+      }
+    }
+  },
+  "transferErrorNoCategory": "Select at least one data category to export.",
+  "transferErrorEmptyPassword": "Password cannot be empty.",
+  "transferErrorPasswordMismatch": "Passwords do not match.",
+  "transferErrorEmptyPath": "File path cannot be empty.",
+  "transferErrorFileNotFound": "File not found: {path}",
+  "@transferErrorFileNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "transferErrorInvalidPassword": "Invalid password or tampered archive. Decryption failed.",
+  "transferErrorCorrupted": "Archive is corrupted or unsupported: {message}",
+  "@transferErrorCorrupted": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "transferErrorGeneric": "Transfer failed: {message}",
+  "@transferErrorGeneric": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "errorBoundaryTitle": "Something went wrong",
+  "errorBoundarySubtitle": "An unexpected interface error occurred. You can copy diagnostic details or return to the home screen.",
+  "errorBoundaryCopyDetails": "Copy details",
+  "errorBoundaryCopied": "Copied",
+  "errorBoundaryBackToHome": "Back to Home",
+  "settingsUpdatesCheckFailed": "Failed to check for updates: {message}",
+  "@settingsUpdatesCheckFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesAvailableTitle": "Update available: v{version}",
+  "@settingsUpdatesAvailableTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesReleaseDate": "Released {date}",
+  "@settingsUpdatesReleaseDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesMandatoryBadge": "Mandatory",
+  "settingsUpdatesChangelogLabel": "What's new",
+  "settingsUpdatesDownloadButton": "Download & Verify ({size})",
+  "@settingsUpdatesDownloadButton": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesDownloading": "Downloading update ({percent}%)...",
+  "@settingsUpdatesDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsUpdatesVerifying": "Verifying SHA-256 checksum...",
+  "settingsUpdatesCancelButton": "Cancel",
+  "settingsUpdatesCancelled": "Update download cancelled.",
+  "settingsUpdatesDownloadError": "Update download failed: {message}",
+  "@settingsUpdatesDownloadError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesReadyToInstall": "Update v{version} verified (SHA-256) and ready to install.",
+  "@settingsUpdatesReadyToInstall": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdatesLaunchInstallerButton": "Launch Installer",
+  "settingsUpdatesInstallerLaunched": "Installer launched.",
+  "settingsUpdatesLaunchError": "Could not launch the installer automatically.",
+  "settingsPrivacyPolicyButton": "Privacy Policy",
+  "settingsPrivacyPolicyTitle": "Privacy Policy",
+  "settingsPrivacyPolicyBody": "1. Local-first architecture & data storage:\nPatent Search Desktop stores your profile, search history, bookmarks, collections, personal notes, saved searches, translation cache, and patent document cache exclusively on your local device (<appSupportDir>/patent_search_encrypted.sqlite). The developer operates no central database and does not store your workspace data on remote servers.\n\n2. Encryption at rest & key protection:\nThe local SQLite database (drift) is encrypted with SQLite3MultipleCiphers (sqlite3mc). A cryptographically secure 256-bit key is generated locally and stored in Windows Credential Manager (target: PatentSearch.DbEncryptionKey). Keys are never written to plaintext config files or transmitted over the network.\n\n3. Zero telemetry & local diagnostic logs:\nThe application collects and sends zero telemetry, analytics, crash reports, cookies, or tracking/advertising identifiers. Diagnostic logs (RotatingFileLogger) stay strictly local in <appSupportDir>/logs/patent_search.log (5 MB rotation, up to 3 backup files).\n\n4. Outbound network connections:\nAll external requests occur only when initiated by you and go directly to the target service:\n• Enabled patent/scientific registries (up to 25 sources, e.g., Google Patents, Rospatent/FIPS, OpenAlex, CrossRef, arXiv, Zenodo, EPO OPS, USPTO, PubMed, HAL, DataCite, CiNii, etc.) — receives your query terms and optional user-supplied registry API keys.\n• Built-in query translator (public translation endpoints with MyMemory fallback) — translates search queries across registry languages when you search without an AI key; no account data or API keys are sent.\n• Optional AI search (BYOK) — if you enable \"Own API key\" and enter your key, queries and top candidate snippets are sent directly to the configured AI API endpoint.\n• User-configured custom sites — requests go strictly to URLs you added.\n• Optional offline language packs and SHA-256-verified app update checks.\n\n5. Data portability, retention & deletion (GDPR / 152-FZ):\n• Export: Create a password-encrypted .patdata backup (AES-GCM) in Settings / Transfer Wizard; all API keys and secret tokens are strictly excluded from exports.\n• In-app cleanup: Clear search history or local caches at any time in Settings -> Data & Cache.\n• Full erasure: Delete <appSupportDir> (database, language packs, logs) and remove PatentSearch.DbEncryptionKey from Windows Credential Manager.\n\n6. Children's privacy & policy updates:\nThe app is intended for researchers, engineers, and IP professionals and does not knowingly collect personal data from children. Updates to this policy are distributed with new application releases.\n\nLast updated: 2026-12-21.",
+  "settingsLegalDisclaimerButton": "Legal Disclaimer",
+  "settingsLegalDisclaimerDialogTitle": "Legal Disclaimer",
+  "settingsLegalDisclaimerDialogBody": "1. Informational purpose only: Patent Search provides search, machine translation, and preliminary patentability analysis tools solely for informational and research purposes.\n\n2. Not legal advice: Nothing in this application—including search results, relevance scores, overlap percentages, or risk assessments—constitutes legal advice, a formal patentability opinion, or a freedom-to-operate (FTO) clearance.\n\n3. Accuracy & verification: Offline translations and automated classifications may contain errors or omissions. Always verify bibliographic details, claims, and legal status directly in official patent office registers and consult a qualified patent attorney before making filing or commercial decisions.",
+  "settingsDialogClose": "Close",
+  "settingsSourceRospatentApi": "Rospatent / FIPS (Online)",
+  "settingsSourceRospatentApiDescription": "Live search across Russian Federation and Eurasian patents (works in RF without an API key or VPN).",
+  "homeHistoryCurrentSession": "Current session",
+  "homeHistorySessionQueryCount": "{count} queries",
+  "@homeHistorySessionQueryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsFiltersButton": "Filters",
+  "settingsLanguagePacksVpnHint": "If language pack downloads fail or do not start, try enabling a VPN.",
+  "homeHistoryDeleteSessionTooltip": "Delete session",
+  "settingsCustomSitesTitle": "Custom search sites",
+  "settingsCustomSitesDescription": "Add external patent or publication search URLs (for example, https://example.com/search?q=).",
+  "settingsCustomSitesEmpty": "No custom search sites added yet.",
+  "settingsCustomSitesAddButton": "Add site",
+  "settingsCustomSitesRemoveTooltip": "Remove site",
+  "settingsCustomSitesDialogTitle": "Add custom search site",
+  "settingsCustomSitesNameLabel": "Site name",
+  "settingsCustomSitesNameHint": "e.g. Google Patents",
+  "settingsCustomSitesUrlLabel": "Search URL template",
+  "settingsCustomSitesUrlHint": "https://example.com/search?q=",
+  "settingsCustomSitesSaveButton": "Add",
+  "settingsCustomSitesValidationName": "Enter a site name.",
+  "settingsCustomSitesValidationUrl": "Enter a valid http:// or https:// URL.",
+  "settingsAccountSignInTitle": "Cloud sign-in",
+  "settingsAccountSignInDescription": "Sync your library and settings across devices in a future release.",
+  "copyrightStatusProtected": "Subject to Copyright",
+  "copyrightStatusPublicDomain": "Public Domain",
+  "copyrightStatusOpenLicense": "Open License",
+  "copyrightStatusNoneFound": "No Copyright Found",
+  "copyrightStatusMixed": "Mixed Status",
+  "copyrightStatusSummaryCounts": "Works: {total} · Protected: {protected} · Open license: {openLicense} · Public domain: {publicDomain}",
+  "@copyrightStatusSummaryCounts": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "protected": {
+        "type": "int"
+      },
+      "openLicense": {
+        "type": "int"
+      },
+      "publicDomain": {
+        "type": "int"
+      }
+    }
+  },
+  "copyrightStatusDisclaimer": "Automated preliminary copyright status assessment based on license metadata and publication date. Not legal advice.",
+  "settingsShowVpnHintsTitle": "VPN notifications",
+  "settingsShowVpnHintsDescription": "Show a reminder to enable a VPN when some sources are unavailable (can be dismissed until the next day with ×).",
+  "vpnBannerDismissTooltip": "Dismiss until tomorrow",
+  "settingsApiKeysGuideButton": "How to get keys?",
+  "settingsApiKeysGuideTitle": "How to get registry API keys",
+  "settingsApiKeysGuideBody": "Most built-in sources work without API keys. Keys are only needed for official specialized registries and optional AI expansion:\n\n1. EPO OPS (European Patent Office — Consumer Key & Secret):\n• Sign up at developers.epo.org.\n• Open \"My Apps\" -> \"Add a new app\", enable OPS access.\n• Copy Consumer Key and Consumer Secret into the fields below.\n\n2. USPTO PatentsView:\n• Request a free API key at patentsview.org/apis/keyrequest.\n• Confirm your email and paste the issued key.\n\n3. USPTO ODP (Open Data Portal):\n• Register at data.uspto.gov (MyUSPTO account).\n• Generate an API key in your account developer/API settings.\n\n4. Rospatent / FIPS API:\n• Register on searchplatform.rospatent.gov.ru (or open API portal).\n• Copy your Bearer access token from your account cabinet.\n• Note: basic search also works without a token.\n\n5. AI search API key (optional, free tier):\n• Open aistudio.google.com/apikey, sign in, click \"Create API key\", and paste it under Settings -> AI -> Own API key.\n\nAll keys are stored strictly locally and excluded from .patdata exports.",
+  "settingsTermsOfUseButton": "Terms of Use",
+  "settingsTermsOfUseTitle": "Terms of Use",
+  "settingsTermsOfUseBody": "1. Acceptance & license:\nBy installing or using Patent Search Desktop, you agree to these Terms of Use. You are granted a non-exclusive, revocable license to use the application for lawful research, engineering, educational, and informational purposes.\n\n2. Acceptable use:\nYou must comply with all applicable laws and the terms of service and rate limits of every external patent, scientific, or translation service accessed through the application. Do not use the software for abusive scraping, automated denial-of-service, or circumventing access controls/CAPTCHAs.\n\n3. Third-party registries & custom sites:\nPatent Search Desktop aggregates publicly available and API-accessible data from independent third-party registries and any custom URLs you add. We do not control, endorse, or guarantee the availability, completeness, licensing, or accuracy of external content. You are solely responsible for securing and complying with the terms of your own API keys and custom sites.\n\n4. No legal advice & \"AS IS\" warranty disclaimer:\nThe application and all outputs (search results, translations, IPC/CPC predictions, relevance scores, copyright status hints, and patentability/PDF reports) are provided \"AS IS\" and \"AS AVAILABLE\" without warranties of any kind. Nothing constitutes legal advice, a formal patentability opinion, or Freedom-to-Operate (FTO) clearance.\n\n5. Limitation of liability:\nTo the maximum extent permitted by law, the developers shall not be liable for any indirect, incidental, special, consequential, or business losses (including missed filing deadlines, rejected applications, or infringement claims) arising from reliance on the software or external data.\n\nLast updated: 2026-12-21.",
+  "settingsOpenSourceLicensesButton": "Open Source & Data Notices",
+  "settingsOpenSourceLicensesTitle": "Open Source & Data Notices",
+  "settingsOpenSourceLicensesBody": "Patent Search Desktop uses open-source software and acknowledges the following open patent and scientific data sources:\n\nCore Libraries:\n• Flutter SDK (BSD-3-Clause)\n• Riverpod, GoRouter, http, archive, pdf (MIT / BSD licenses)\n• Drift (MIT) & SQLite3MultipleCiphers / sqlite3mc (MIT / Public Domain)\n• CTranslate2 / OPUS-MT model format support (MIT / CC-BY-4.0 models)\n\nOpen Data & Registry Attribution:\n• OpenAlex (CC0 1.0 Public Domain Dedication)\n• CrossRef, DataCite, OpenAIRE, DOAJ (metadata per provider terms)\n• arXiv, Zenodo, HAL (France), PubMed / NCBI, Europe PMC, PLOS, NASA NTRS, OSTI.gov, ClinicalTrials.gov, EconBiz, UKRI Gateway to Research, CiNii (Japan), Open Government Canada, CSIRO (Australia), Internet Archive\n• Google Patents (public patent records)\n• Rospatent / FIPS open data (Russian Federation)\n\nAll third-party trademarks belong to their respective owners. See docs/OPEN_SOURCE_NOTICES.md for the full notice list."
+}

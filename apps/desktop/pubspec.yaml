@@ -1,0 +1,46 @@
+name: patent_search_desktop
+description: "Local-first patent search, analysis, and translation desktop app."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  drift: ^2.22.0
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  ffi: ^2.1.3
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.6.2
+  http: ^1.3.0
+  intl: any
+  logging: ^1.3.0
+  material_ui: ^1.1.0
+  patent_search_core:
+    path: ../../packages/core
+  path: ^1.9.0
+  path_provider: ^2.1.4
+  sqlite3: ^3.1.3
+  win32: ^5.10.0
+
+dev_dependencies:
+  archive: ^4.0.4
+  crypto: ^3.0.6
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/dictionaries/
+    - assets/data/

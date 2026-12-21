@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "releaseDate": "2026-12-17T00:00:00Z",
+  "changelogRu": "Первый стабильный релиз v1.0.0: зашифрованное локальное хранилище SQLite (sqlite3mc + Windows Credential Manager), федеративный поиск патентов и объектов авторского права, анализ патентоспособности, офлайн-перевод CTranslate2, экспорт/импорт .patdata, ротация логов и проверка обновлений.",
+  "changelogEn": "Initial stable v1.0.0 release: encrypted local SQLite storage (sqlite3mc + Windows Credential Manager), federated patent and copyright search, patentability analysis, offline CTranslate2 translation, .patdata export/import, rotating logs, and auto-update verification.",
+  "downloadUrl": "https://releases.example.com/patent-search/v1.0.0/PatentSearch-Setup-1.0.0.exe",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sizeBytes": 47185920,
+  "mandatory": false,
+  "minSupportedVersion": "1.0.0"
+}

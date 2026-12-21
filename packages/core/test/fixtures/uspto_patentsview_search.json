@@ -1,0 +1,98 @@
+{
+  "error": false,
+  "count": 2,
+  "total_hits": 418,
+  "patents": [
+    {
+      "patent_id": "11625641",
+      "patent_title": "Machine learning system for patent classification",
+      "patent_abstract": "A system and method for classifying patent documents using transformer neural networks and hierarchical CPC embeddings.",
+      "patent_date": "2023-04-11",
+      "patent_type": "utility",
+      "application": [
+        {
+          "filing_date": "2021-03-18"
+        }
+      ],
+      "inventors": [
+        {
+          "inventor_name_first": "Elena",
+          "inventor_name_last": "Vance"
+        },
+        {
+          "inventor_name_first": "Marcus",
+          "inventor_name_last": "Chen"
+        }
+      ],
+      "assignees": [
+        {
+          "assignee_organization": "LexTech Innovations Inc."
+        }
+      ],
+      "cpc_current": [
+        {
+          "cpc_section_id": "G",
+          "cpc_class_id": "G06",
+          "cpc_subclass_id": "G06N",
+          "cpc_group_id": "G06N 20/00",
+          "cpc_type": "primary"
+        },
+        {
+          "cpc_section_id": "G",
+          "cpc_class_id": "G06",
+          "cpc_subclass_id": "G06F",
+          "cpc_group_id": "G06F 40/30",
+          "cpc_type": "additional"
+        }
+      ],
+      "ipcr": [
+        {
+          "ipc_section": "G",
+          "ipc_class": "06",
+          "ipc_subclass": "N",
+          "ipc_main_group": "20",
+          "ipc_subgroup": "00"
+        }
+      ],
+      "us_patent_citations": [
+        {
+          "citation_patent_id": "10984210",
+          "citation_patent_title": "Automated document tagging system",
+          "citation_category": "cited by examiner"
+        }
+      ],
+      "foreign_citations": [
+        {
+          "citation_country": "EP",
+          "citation_document_number": "3610402",
+          "citation_category": "cited by applicant"
+        }
+      ]
+    },
+    {
+      "patent_id": "11748632",
+      "patent_title": "Neural network inference accelerator",
+      "patent_abstract": "Hardware accelerator architecture with systolic array MAC units and on-chip weight decompression.",
+      "patent_date": "2023-09-05",
+      "application": {
+        "filing_date": "2021-04-12"
+      },
+      "inventors": [
+        {
+          "inventor_name_first": "David",
+          "inventor_name_last": "Kim"
+        }
+      ],
+      "assignees": [
+        {
+          "assignee_organization": "Silicon Compute Corp."
+        }
+      ],
+      "cpc_current": [
+        {
+          "cpc_group_id": "G06N 3/063"
+        }
+      ]
+    }
+  ]
+}

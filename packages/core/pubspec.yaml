@@ -1,0 +1,30 @@
+name: patent_search_core
+description: Core domain models, interfaces, database, and logging for Patent Search.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  archive: ^4.0.4
+  crypto: ^3.0.6
+  cryptography: ^2.7.0
+  drift: ^2.22.0
+  ffi: ^2.1.3
+  http: ^1.3.0
+  # Keep image <4.10.0 so pub does not select image 4.11.0 (which calls
+  # ZLibDecoder.decodeLazy unavailable in archive <4.1.0 required by pdf 3.12.0).
+  image: '>=4.1.0 <4.10.0'
+  logging: ^1.3.0
+  meta: ^1.15.0
+  pdf: ^3.11.1
+  uuid: ^4.5.1
+  xml: ^6.5.0
+
+dev_dependencies:
+  build_runner: ^2.4.13
+  drift_dev: ^2.22.0
+  lints: ^5.1.1
+  sqlite3: ^2.7.5
+  test: ^1.25.15

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ops:world-patent-data xmlns:ops="http://ops.epo.org" xmlns="http://www.epo.org/exchange">
+  <exchange-documents>
+    <exchange-document system="ops.epo.org" family-id="67891234" country="EP" doc-number="3910531" kind="A1">
+      <bibliographic-data>
+        <publication-reference>
+          <document-id document-id-type="docdb">
+            <country>EP</country>
+            <doc-number>3910531</doc-number>
+            <kind>A1</kind>
+            <date>20211117</date>
+          </document-id>
+        </publication-reference>
+        <application-reference>
+          <document-id document-id-type="docdb">
+            <country>EP</country>
+            <doc-number>20174210</doc-number>
+            <kind>A</kind>
+            <date>20200512</date>
+          </document-id>
+        </application-reference>
+        <priority-claims>
+          <priority-claim sequence="1">
+            <document-id document-id-type="docdb">
+              <country>DE</country>
+              <doc-number>102019112233</doc-number>
+              <kind>A</kind>
+              <date>20190514</date>
+            </document-id>
+          </priority-claim>
+        </priority-claims>
+        <classifications-ipcr>
+          <classification-ipcr sequence="1">
+            <text>G06N   3/08        20060101AFI20211022BHEP        </text>
+          </classification-ipcr>
+          <classification-ipcr sequence="2">
+            <text>G06N   3/04        20060101ALI20211022BHEP        </text>
+          </classification-ipcr>
+        </classifications-ipcr>
+        <patent-classifications>
+          <patent-classification sequence="1">
+            <classification-scheme scheme="CPCI"/>
+            <section>G</section>
+            <class>06</class>
+            <subclass>N</subclass>
+            <main-group>3</main-group>
+            <subgroup>08</subgroup>
+          </patent-classification>
+        </patent-classifications>
+        <parties>
+          <applicants>
+            <applicant sequence="1" data-format="epodoc">
+              <applicant-name><name>DEEPVISION GMBH</name></applicant-name>
+            </applicant>
+          </applicants>
+          <inventors>
+            <inventor sequence="1" data-format="epodoc">
+              <inventor-name><name>MUELLER LUKAS</name></inventor-name>
+            </inventor>
+            <inventor sequence="2" data-format="epodoc">
+              <inventor-name><name>WEBER ANNA</name></inventor-name>
+            </inventor>
+          </inventors>
+        </parties>
+        <invention-title lang="en">Neural network training method and apparatus</invention-title>
+        <references-cited>
+          <citation cited-phase="search">
+            <patcit num="1">
+              <document-id document-id-type="docdb">
+                <country>US</country>
+                <doc-number>10423882</doc-number>
+                <kind>B2</kind>
+              </document-id>
+              <text>System for quantized neural network training</text>
+            </patcit>
+            <category>X</category>
+          </citation>
+          <citation cited-phase="search">
+            <nplcit num="2">
+              <text>Courbariaux et al., BinaryConnect: Training Deep Neural Networks with binary weights, NeurIPS 2015</text>
+            </nplcit>
+            <category>A</category>
+          </citation>
+        </references-cited>
+      </bibliographic-data>
+      <abstract lang="en">
+        <p>A computer-implemented method for quantizing weights of a convolutional neural network during backpropagation while preserving gradient precision.</p>
+      </abstract>
+    </exchange-document>
+  </exchange-documents>
+</ops:world-patent-data>

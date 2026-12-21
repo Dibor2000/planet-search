@@ -1,0 +1,42 @@
+name: Build macOS DMG
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build & package macOS DMG
+        run: |
+          chmod +x patent_search/packaging/macos/build_release.sh 2>/dev/null || chmod +x packaging/macos/build_release.sh
+          if [ -f patent_search/packaging/macos/build_release.sh ]; then
+            ./patent_search/packaging/macos/build_release.sh
+          else
+            ./packaging/macos/build_release.sh
+          fi
+
+      - name: Upload macOS DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PatentSearch-macOS-DMG
+          path: |
+            patent_search/packaging/macos/output/PatentSearch-*.dmg
+            patent_search/packaging/macos/output/update_manifest_macos.json
+            packaging/macos/output/PatentSearch-*.dmg
+            packaging/macos/output/update_manifest_macos.json
+          if-no-files-found: error

@@ -1,0 +1,49 @@
+{
+  "numFound": 2,
+  "start": 0,
+  "docs": [
+    {
+      "key": "/works/OL27482W",
+      "title": "Deep Learning for Information Retrieval",
+      "subtitle": "Principles and Patent Search",
+      "author_name": [
+        "Alice Johnson",
+        "Dmitry Sokolov"
+      ],
+      "publisher": [
+        "MIT Press"
+      ],
+      "first_publish_year": 2021,
+      "isbn": [
+        "9780262045674",
+        "0262045672"
+      ],
+      "first_sentence": [
+        "Modern neural retrieval blends dense embeddings with lexical BM25 scoring."
+      ],
+      "subject": [
+        "Information retrieval",
+        "Neural networks",
+        "Patent search"
+      ]
+    },
+    {
+      "key": "/works/OL99104W",
+      "title": "Intellectual Property Analytics",
+      "author_name": [
+        "Robert Lee"
+      ],
+      "publisher": [
+        "Oxford University Press"
+      ],
+      "publish_year": [2020, 2022],
+      "isbn": [
+        "9780198841234"
+      ],
+      "subject": [
+        "Patent law",
+        "Prior art analysis"
+      ]
+    }
+  ]
+}

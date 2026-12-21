@@ -1,0 +1,9 @@
+{
+  "packId": "patent-translator-en-ru",
+  "sourceLang": "en",
+  "targetLang": "ru",
+  "version": "0.1.0",
+  "sizeMb": 88,
+  "license": "CC-BY-4.0",
+  "note": "Optional offline EN -> RU translation pack descriptor. Install model weights on demand in Settings -> Offline Translation, or place extracted CTranslate2 int8 files and manifest.json in this folder."
+}

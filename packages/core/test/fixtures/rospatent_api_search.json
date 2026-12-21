@@ -1,0 +1,37 @@
+{
+  "total": 142,
+  "hits": [
+    {
+      "id": "RU2798412C1",
+      "common": {
+        "publication_date": "2023.06.21",
+        "document_number": "2798412",
+        "kind": "C1",
+        "publishing_office": "RU",
+        "status": "Действует",
+        "application": {
+          "filing_date": "2022.04.19"
+        },
+        "classification": {
+          "ipc": [
+            { "fullname": "G06N 3/08" }
+          ]
+        }
+      },
+      "biblio": {
+        "ru": {
+          "title": "Способ обучения сверточной нейронной сети",
+          "applicant": [
+            { "name": "ООО «Технологии анализа»" }
+          ],
+          "inventor": [
+            { "name": "Иванов И.И." }
+          ]
+        }
+      },
+      "snippet": {
+        "description": "Позволяет снизить вычислительную сложность при сохранении точности распознавания."
+      }
+    }
+  ]
+}

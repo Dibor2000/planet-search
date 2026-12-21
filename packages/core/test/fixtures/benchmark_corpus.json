@@ -1,0 +1,430 @@
+{
+  "patents": [
+    {
+      "id": "pat-01",
+      "source": "epo_ops",
+      "number": "EP3910531A1",
+      "country": "EP",
+      "title": "Solid electrolyte composition for lithium battery",
+      "abstract": "A sulfide solid electrolyte and composite electrode for a rechargeable lithium secondary battery.",
+      "claims": "1. A battery comprising a solid electrolyte layer disposed between an anode and a cathode electrode.",
+      "language": "en",
+      "ipc": ["H01M 10/0562", "H01M 10/052"]
+    },
+    {
+      "id": "pat-02",
+      "source": "uspto",
+      "number": "US11450892B2",
+      "country": "US",
+      "title": "High-capacity cathode electrode for secondary battery",
+      "abstract": "Nickel-rich layered oxide cathode electrode with polymer solid electrolyte coating for energy storage cell.",
+      "claims": "1. An electrode comprising active particles and a ceramic solid electrolyte.",
+      "language": "en",
+      "ipc": ["H01M 4/525", "H01M 10/052"]
+    },
+    {
+      "id": "pat-03",
+      "source": "rospatent_opendata",
+      "number": "RU2789101C1",
+      "country": "RU",
+      "title": "Твердый электролит и электрод для аккумуляторной батареи",
+      "abstract": "Изобретение относится к твердому электролиту и катодному электроду для литиевого химического источника тока.",
+      "claims": "1. Аккумуляторная батарея, содержащая анод, катод и слой твердого электролита.",
+      "language": "ru",
+      "ipc": ["H01M 10/056", "H01M 4/13"]
+    },
+    {
+      "id": "pat-04",
+      "source": "uspto",
+      "number": "US11611104B2",
+      "country": "US",
+      "title": "Separator membrane for electrochemical energy storage cell",
+      "abstract": "Porous polymer membrane coated with ceramic nanoparticles for lithium secondary cell thermal stability.",
+      "claims": "1. A separator membrane disposed between electrodes in a battery cell.",
+      "language": "en",
+      "ipc": ["H01M 50/409"]
+    },
+    {
+      "id": "pat-05",
+      "source": "uspto",
+      "number": "US11625641B2",
+      "country": "US",
+      "title": "Neural network system for medical image segmentation",
+      "abstract": "A deep convolutional neural network performing semantic image segmentation using multi-scale feature vectors.",
+      "claims": "1. A processor executing a neural network trained on a training dataset for image segmentation.",
+      "language": "en",
+      "ipc": ["G06N 3/08", "G06T 7/11"]
+    },
+    {
+      "id": "pat-06",
+      "source": "epo_ops",
+      "number": "EP4012567A1",
+      "country": "EP",
+      "title": "Transformer model inference for real-time image segmentation",
+      "abstract": "Low-latency model inference using an embedding feature vector and CNN backbone for pixel segmentation.",
+      "claims": "1. A computer-readable medium storing instructions for neural network image segmentation.",
+      "language": "en",
+      "ipc": ["G06N 3/04", "G06V 10/82"]
+    },
+    {
+      "id": "pat-07",
+      "source": "rospatent_opendata",
+      "number": "RU2790205C1",
+      "country": "RU",
+      "title": "Способ сегментации изображений с помощью нейронной сети",
+      "abstract": "Глубокая нейронная сеть формирует вектор признаков для автоматической сегментации изображений с минимальной задержкой.",
+      "claims": "1. Способ машинного обучения для выделения областей изображения на обучающей выборке.",
+      "language": "ru",
+      "ipc": ["G06N 3/08", "G06T 7/10"]
+    },
+    {
+      "id": "pat-08",
+      "source": "uspto",
+      "number": "US11521022B2",
+      "country": "US",
+      "title": "Machine learning inference accelerator with cache memory",
+      "abstract": "Hardware processor and non-volatile cache memory optimizing neural network inference latency.",
+      "claims": "1. A processing unit coupled to cache memory for matrix multiplication.",
+      "language": "en",
+      "ipc": ["G06F 15/78", "G06N 3/063"]
+    },
+    {
+      "id": "pat-09",
+      "source": "epo_ops",
+      "number": "EP3985412A1",
+      "country": "EP",
+      "title": "Lidar optical collimator and beam splitter assembly",
+      "abstract": "A pulsed laser rangefinder with collimating lens, beam splitter, and photodetector for autonomous vehicles.",
+      "claims": "1. A lidar apparatus comprising a laser source, collimator lens, and photodiode detector.",
+      "language": "en",
+      "ipc": ["G01S 17/08", "G02B 27/30"]
+    },
+    {
+      "id": "pat-10",
+      "source": "uspto",
+      "number": "US11391820B2",
+      "country": "US",
+      "title": "Optical waveguide lidar with diffraction grating",
+      "abstract": "Solid-state lidar using a planar optical waveguide, diffraction grating, and photodetector array.",
+      "claims": "1. A laser radar device including an optical waveguide and diffraction grating.",
+      "language": "en",
+      "ipc": ["G01S 7/481", "G02B 6/12"]
+    },
+    {
+      "id": "pat-11",
+      "source": "rospatent_opendata",
+      "number": "RU2775430C1",
+      "country": "RU",
+      "title": "Лазерный лидар с коллиматором и фотоприемником",
+      "abstract": "Оптический дальномер содержит лазер, коллимирующую линзу, светоделитель и фотодиод для регистрации отраженного пучка.",
+      "claims": "1. Лидар, включающий лазерный источник, коллиматор и фотоприемник.",
+      "language": "ru",
+      "ipc": ["G01S 17/08", "G02B 27/30"]
+    },
+    {
+      "id": "pat-12",
+      "source": "epo_ops",
+      "number": "EP3890110B1",
+      "country": "EP",
+      "title": "Optical interferometer spectrometer with polarizer",
+      "abstract": "High-resolution spectrometer combining a polarizing filter and optical interferometer across broad wavelength bands.",
+      "claims": "1. A spectrometer comprising a polarizer and interferometer.",
+      "language": "en",
+      "ipc": ["G01J 3/45", "G02B 5/30"]
+    },
+    {
+      "id": "pat-13",
+      "source": "epo_ops",
+      "number": "EP3950881A1",
+      "country": "EP",
+      "title": "Catalyst membrane for aqueous solution filtration",
+      "abstract": "Porous catalytic membrane and adsorbent bed for continuous ultrafiltration of contaminated aqueous solution.",
+      "claims": "1. A filtration apparatus comprising a semipermeable membrane coated with a metal catalyst.",
+      "language": "en",
+      "ipc": ["B01D 69/14", "B01J 23/40"]
+    },
+    {
+      "id": "pat-14",
+      "source": "uspto",
+      "number": "US11426699B2",
+      "country": "US",
+      "title": "Polymer membrane ultrafiltration module with adsorbent",
+      "abstract": "Cross-flow water filtration module combining a polymer membrane and porous sorbent layer.",
+      "claims": "1. A filtering unit having a semipermeable membrane and adsorbent.",
+      "language": "en",
+      "ipc": ["B01D 61/14", "B01J 20/26"]
+    },
+    {
+      "id": "pat-15",
+      "source": "rospatent_opendata",
+      "number": "RU2781234C1",
+      "country": "RU",
+      "title": "Мембранный модуль для фильтрации водного раствора с катализатором",
+      "abstract": "Полупроницаемая мембрана с нанесенным катализатором и адсорбентом обеспечивает тонкую фильтрацию водного раствора.",
+      "claims": "1. Устройство фильтрации, содержащее мембрану, катализатор и сорбент.",
+      "language": "ru",
+      "ipc": ["B01D 69/14", "B01J 23/00"]
+    },
+    {
+      "id": "pat-16",
+      "source": "uspto",
+      "number": "US11298670B2",
+      "country": "US",
+      "title": "Distillation column with surfactant anti-foam coating",
+      "abstract": "Fractional distillation apparatus utilizing an emulsifier surfactant and corrosion-resistant coating.",
+      "claims": "1. A distillation method adding a surface-active agent to a solvent mixture.",
+      "language": "en",
+      "ipc": ["B01D 3/14", "C09D 5/08"]
+    },
+    {
+      "id": "pat-17",
+      "source": "uspto",
+      "number": "US11572401B2",
+      "country": "US",
+      "title": "Monoclonal antibody targeting tumor antigen with nanoparticle carrier",
+      "abstract": "Pharmaceutical composition comprising a monoclonal antibody, excipient, and nanoparticle carrier binding an antigen.",
+      "claims": "1. A dosage form containing an immunoglobulin antibody and a pharmaceutically acceptable carrier.",
+      "language": "en",
+      "ipc": ["C07K 16/28", "A61K 39/395"]
+    },
+    {
+      "id": "pat-18",
+      "source": "epo_ops",
+      "number": "EP3999123A1",
+      "country": "EP",
+      "title": "Recombinant antibody peptide vaccine formulation",
+      "abstract": "Immunogenic vaccine composition pairing a synthetic peptide antigen and monoclonal antibody adjuvant.",
+      "claims": "1. A vaccine formulation comprising a polypeptide antigen and excipient.",
+      "language": "en",
+      "ipc": ["A61K 39/00", "C07K 16/00"]
+    },
+    {
+      "id": "pat-19",
+      "source": "rospatent_opendata",
+      "number": "RU2793112C1",
+      "country": "RU",
+      "title": "Моноклональное антитело и наночастица для связывания антигена",
+      "abstract": "Композиция содержит моноклональное антитело, пептид и наночастицу в качестве носителя для распознавания антигена.",
+      "claims": "1. Лекарственная форма, включающая антитело, вспомогательное вещество и наночастицу.",
+      "language": "ru",
+      "ipc": ["C07K 16/28", "A61K 47/68"]
+    },
+    {
+      "id": "pat-20",
+      "source": "epo_ops",
+      "number": "EP4021005A1",
+      "country": "EP",
+      "title": "CRISPR gene editing expression vector in host cell",
+      "abstract": "Recombinant plasmid expression vector encoding a gene editing enzyme in a transformed host cell.",
+      "claims": "1. A nucleic acid expression vector for genome engineering in a host cell.",
+      "language": "en",
+      "ipc": ["C12N 15/11", "C12N 15/85"]
+    },
+    {
+      "id": "pat-21",
+      "source": "uspto",
+      "number": "US11644812B2",
+      "country": "US",
+      "title": "Blockchain authentication using cryptographic hash function",
+      "abstract": "Distributed ledger identity verification system applying encryption and a hash function to network packets.",
+      "claims": "1. A server performing authentication with cryptographic hash digest verification on a blockchain.",
+      "language": "en",
+      "ipc": ["H04L 9/32", "H04L 9/06"]
+    },
+    {
+      "id": "pat-22",
+      "source": "epo_ops",
+      "number": "EP3965210A1",
+      "country": "EP",
+      "title": "Encrypted packet authentication protocol for low-latency server",
+      "abstract": "Cryptographic encoding and hash function authentication for network packet frames with reduced latency.",
+      "claims": "1. A method of identity verification using cryptographic hash encoding.",
+      "language": "en",
+      "ipc": ["H04L 9/40", "H04L 63/08"]
+    },
+    {
+      "id": "pat-23",
+      "source": "rospatent_opendata",
+      "number": "RU2788330C1",
+      "country": "RU",
+      "title": "Способ аутентификации и шифрования в блокчейн с хэш-функцией",
+      "abstract": "Распределенный реестр использует шифрование и криптографическую хэш-функцию для проверки подлинности пакетов данных.",
+      "claims": "1. Сервер аутентификации в системе блокчейн с применением хэш-функции.",
+      "language": "ru",
+      "ipc": ["H04L 9/32", "G06F 21/64"]
+    },
+    {
+      "id": "pat-24",
+      "source": "uspto",
+      "number": "US11495781B2",
+      "country": "US",
+      "title": "Antenna array transceiver with OFDM modulation",
+      "abstract": "RF transceiver and antenna array improving signal-to-noise ratio and bandwidth via OFDM modulation.",
+      "claims": "1. A transceiver coupled to an antenna array with adaptive modulation.",
+      "language": "en",
+      "ipc": ["H04B 7/04", "H04L 27/26"]
+    },
+    {
+      "id": "pat-25",
+      "source": "epo_ops",
+      "number": "EP3944120A1",
+      "country": "EP",
+      "title": "Power supply inverter with closed-loop feedback controller",
+      "abstract": "DC-AC inverter and voltage regulator power supply governed by a microcontroller feedback loop.",
+      "claims": "1. A power converter comprising an inverter, rectifier, and feedback controller.",
+      "language": "en",
+      "ipc": ["H02M 7/5387", "G05B 13/02"]
+    },
+    {
+      "id": "pat-26",
+      "source": "rospatent_opendata",
+      "number": "RU2779901C1",
+      "country": "RU",
+      "title": "Инвертор источника питания с контроллером обратной связи",
+      "abstract": "Преобразователь напряжения содержит выпрямитель, инвертор и контроллер с контуром обратной связи.",
+      "claims": "1. Источник питания с инвертором и блоком управления по обратной связи.",
+      "language": "ru",
+      "ipc": ["H02M 7/48", "G05B 11/36"]
+    },
+    {
+      "id": "pat-27",
+      "source": "uspto",
+      "number": "US11502311B2",
+      "country": "US",
+      "title": "Photodetector sensor with anti-reflective dielectric coating",
+      "abstract": "Semiconductor photodiode substrate coated with a dielectric anti-reflective layer for optical sensor sensitivity.",
+      "claims": "1. A photodetector formed on a semiconductor substrate with an AR coating.",
+      "language": "en",
+      "ipc": ["H01L 31/0216", "G02B 1/11"]
+    },
+    {
+      "id": "pat-28",
+      "source": "uspto",
+      "number": "US11590115B2",
+      "country": "US",
+      "title": "PCR primer assay for nucleic acid biomarker detection",
+      "abstract": "Diagnostic bioassay using oligonucleotide primers and polymerase chain reaction for nucleic acid biomarker analysis.",
+      "claims": "1. An assay method amplifying a DNA biomarker with a primer pair.",
+      "language": "en",
+      "ipc": ["C12Q 1/686", "G01N 33/53"]
+    },
+    {
+      "id": "pat-29",
+      "source": "rospatent_opendata",
+      "number": "RU2786440C1",
+      "country": "RU",
+      "title": "Праймер для анализа биомаркера нуклеиновой кислоты методом ПЦР",
+      "abstract": "Диагностическая тест-система для полимеразной цепной реакции с праймером для детекции ДНК биомаркера.",
+      "claims": "1. Способ анализа нуклеиновой кислоты методом ПЦР с использованием праймера.",
+      "language": "ru",
+      "ipc": ["C12Q 1/68", "G01N 33/50"]
+    },
+    {
+      "id": "pat-30",
+      "source": "epo_ops",
+      "number": "EP3977810A1",
+      "country": "EP",
+      "title": "Copolymer alloy protective coating with monomer synthesis",
+      "abstract": "Synthesis of a block copolymer and metal alloy protective coating resisting corrosion and solvent degradation.",
+      "claims": "1. A protective coating composition formed from a copolymer and solvent.",
+      "language": "en",
+      "ipc": ["C08F 293/00", "C09D 153/00"]
+    },
+    {
+      "id": "pat-31",
+      "source": "uspto",
+      "number": "US11408777B2",
+      "country": "US",
+      "title": "Database indexing and query latency reduction in virtual machine",
+      "abstract": "Compute server running a virtual machine with index generation and cache buffer to lower search query latency.",
+      "claims": "1. A database repository implementing multi-tier indexing on a host server.",
+      "language": "en",
+      "ipc": ["G06F 16/22", "G06F 9/455"]
+    },
+    {
+      "id": "pat-32",
+      "source": "rospatent_opendata",
+      "number": "RU2791550C1",
+      "country": "RU",
+      "title": "Приемопередатчик с антенной решеткой и модуляцией сигнала",
+      "abstract": "Антенная решетка и трансивер повышают отношение сигнал/шум и полосу пропускания при OFDM модуляции.",
+      "claims": "1. Приемопередатчик с антенной и блоком модуляции сигнала.",
+      "language": "ru",
+      "ipc": ["H04B 7/04", "H04L 27/26"]
+    }
+  ],
+  "queries": [
+    {
+      "id": "q-01",
+      "language": "en",
+      "query": "solid electrolyte battery electrode",
+      "relevantIds": ["pat-01", "pat-02", "pat-03"]
+    },
+    {
+      "id": "q-02",
+      "language": "ru",
+      "query": "твердый электролит аккумулятор электрод",
+      "relevantIds": ["pat-01", "pat-02", "pat-03"]
+    },
+    {
+      "id": "q-03",
+      "language": "en",
+      "query": "neural network image segmentation",
+      "relevantIds": ["pat-05", "pat-06", "pat-07"]
+    },
+    {
+      "id": "q-04",
+      "language": "ru",
+      "query": "нейронная сеть сегментация изображений",
+      "relevantIds": ["pat-05", "pat-06", "pat-07"]
+    },
+    {
+      "id": "q-05",
+      "language": "en",
+      "query": "lidar laser collimator photodetector",
+      "relevantIds": ["pat-09", "pat-10", "pat-11"]
+    },
+    {
+      "id": "q-06",
+      "language": "ru",
+      "query": "лидар лазер коллиматор фотоприемник",
+      "relevantIds": ["pat-09", "pat-10", "pat-11"]
+    },
+    {
+      "id": "q-07",
+      "language": "en",
+      "query": "catalyst membrane filtration aqueous solution",
+      "relevantIds": ["pat-13", "pat-14", "pat-15"]
+    },
+    {
+      "id": "q-08",
+      "language": "ru",
+      "query": "мембрана фильтрация катализатор водный раствор",
+      "relevantIds": ["pat-13", "pat-14", "pat-15"]
+    },
+    {
+      "id": "q-09",
+      "language": "en",
+      "query": "monoclonal antibody antigen nanoparticle",
+      "relevantIds": ["pat-17", "pat-18", "pat-19"]
+    },
+    {
+      "id": "q-10",
+      "language": "ru",
+      "query": "антитело антиген наночастица",
+      "relevantIds": ["pat-17", "pat-19"]
+    },
+    {
+      "id": "q-11",
+      "language": "en",
+      "query": "blockchain authentication hash function encryption",
+      "relevantIds": ["pat-21", "pat-22", "pat-23"]
+    },
+    {
+      "id": "q-12",
+      "language": "ru",
+      "query": "инвертор источник питания контроллер обратная связь",
+      "relevantIds": ["pat-25", "pat-26"]
+    }
+  ]
+}
