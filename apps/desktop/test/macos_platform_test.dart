@@ -1,10 +1,28 @@
+import 'dart:async';
 import 'dart:io';
 
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:patent_search_core/patent_search_core.dart';
+import 'package:patent_search_desktop/app/app.dart';
+import 'package:patent_search_desktop/app/auth_controller.dart';
+import 'package:patent_search_desktop/app/database_provider.dart';
+import 'package:patent_search_desktop/app/router.dart';
+import 'package:patent_search_desktop/app/search_providers.dart';
 import 'package:patent_search_desktop/app/secure_key_storage.dart';
+import 'package:patent_search_desktop/features/patent_detail/patent_detail_screen.dart';
 import 'package:patent_search_desktop/features/patent_detail/patent_detail_services.dart';
 import 'package:patent_search_desktop/features/settings/update_controller.dart';
 import 'package:path/path.dart' as p;
+
+class _SignedInAuthController extends AuthController {
+  @override
+  Future<AuthState> build() async => const AuthState(
+        isFirstRunCompleted: true,
+        isSessionEntered: true,
+      );
+}
 
 void main() {
   group('MacOsSecureKeyStorage', () {
@@ -99,5 +117,103 @@ void main() {
       );
       expect(await launcher.launch(missing), isFalse);
     });
+  });
+
+  group('parseSafeHttpUrl', () {
+    test('accepts standard HTTPS URL', () {
+      final uri = parseSafeHttpUrl('https://patents.google.com/patent/US123B2');
+      expect(uri, isNotNull);
+      expect(uri!.scheme, equals('https'));
+      expect(uri.host, equals('patents.google.com'));
+    });
+
+    test('tolerates Cyrillic, spaces, and lone percent signs', () {
+      final uri = parseSafeHttpUrl('https://ru.wikipedia.org/wiki/Тест 100%');
+      expect(uri, isNotNull);
+      expect(uri!.scheme, equals('https'));
+      expect(uri.host, equals('ru.wikipedia.org'));
+      expect(uri.toString(), contains('%25'));
+    });
+
+    test('rejects unsafe and invalid URLs', () {
+      expect(parseSafeHttpUrl('file:///etc/passwd'), isNull);
+      expect(parseSafeHttpUrl('javascript:alert(1)'), isNull);
+      expect(parseSafeHttpUrl(''), isNull);
+      expect(parseSafeHttpUrl('https://'), isNull);
+    });
+  });
+
+  group('buildPatentDetailLocation and routerProvider', () {
+    test('falls back cleanly when patent number is empty', () {
+      expect(
+        buildPatentDetailLocation('', fallbackId: 'fallback-42'),
+        equals('/patent/fallback-42'),
+      );
+      expect(
+        buildPatentDetailLocation('   ', fallbackId: '  '),
+        equals('/patent/item'),
+      );
+    });
+
+    testWidgets(
+      'navigates to patent numbers containing %, truncated escapes, /, and Unicode',
+      (tester) async {
+        final db = AppDatabase(NativeDatabase.memory());
+        addTearDown(db.close);
+
+        final container = ProviderContainer(
+          overrides: [
+            appDatabaseProvider.overrideWithValue(db),
+            authControllerProvider.overrideWith(_SignedInAuthController.new),
+            patentProvidersProvider.overrideWith(
+              (ref) async => const <PatentProvider>[],
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const PatentSearchApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final router = container.read(routerProvider);
+        final testNumbers = <String>[
+          'WEB-100%',
+          'SLUG-%D0%9F%D',
+          '10.1038/s41586-020-2649-2',
+          'Патент №123',
+        ];
+
+        for (final number in testNumbers) {
+          unawaited(router.push(buildPatentDetailLocation(number)));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: 'Failed for $number');
+          expect(
+            find.byType(PatentDetailScreen),
+            findsOneWidget,
+            reason: 'Expected PatentDetailScreen for $number',
+          );
+          expect(
+            find.textContaining('Illegal percent encoding'),
+            findsNothing,
+            reason: 'Unexpected URI error for $number',
+          );
+          router.pop();
+          await tester.pumpAndSettle();
+        }
+
+        unawaited(
+          router.push(buildPatentDetailLocation('', fallbackId: 'fallback-42')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.byType(PatentDetailScreen), findsOneWidget);
+        expect(find.textContaining('Illegal percent encoding'), findsNothing);
+      },
+    );
   });
 }

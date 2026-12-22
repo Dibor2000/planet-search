@@ -5,6 +5,29 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:patent_search_core/patent_search_core.dart';
 
+/// Parses and validates an external HTTP/HTTPS URL, tolerating unescaped
+/// lone `%` signs and non-ASCII/space characters while rejecting unsafe schemes.
+Uri? parseSafeHttpUrl(String rawUrl) {
+  final trimmed = rawUrl.trim();
+  if (trimmed.isEmpty) {
+    return null;
+  }
+  Uri? uri = Uri.tryParse(trimmed);
+  if (uri == null) {
+    final sanitized = trimmed.replaceAllMapped(
+      RegExp(r'%(?![0-9A-Fa-f]{2})'),
+      (_) => '%25',
+    );
+    uri = Uri.tryParse(sanitized) ?? Uri.tryParse(Uri.encodeFull(sanitized));
+  }
+  if (uri == null ||
+      !(uri.scheme == 'http' || uri.scheme == 'https') ||
+      uri.host.isEmpty) {
+    return null;
+  }
+  return uri;
+}
+
 /// Launches external HTTP/HTTPS URLs in the host OS browser.
 abstract interface class ExternalUrlLauncher {
   Future<bool> launch(String url);
@@ -16,10 +39,8 @@ class WindowsExternalUrlLauncher implements ExternalUrlLauncher {
 
   @override
   Future<bool> launch(String url) async {
-    final uri = Uri.tryParse(url.trim());
-    if (uri == null ||
-        !(uri.scheme == 'http' || uri.scheme == 'https') ||
-        uri.host.isEmpty) {
+    final uri = parseSafeHttpUrl(url);
+    if (uri == null) {
       return false;
     }
     try {
@@ -66,10 +87,8 @@ class HttpPdfDownloadService implements PdfDownloadService {
       throw const ProviderCancelledException('PDF download cancelled before start.');
     }
 
-    final uri = Uri.tryParse(url.trim());
-    if (uri == null ||
-        !(uri.scheme == 'http' || uri.scheme == 'https') ||
-        uri.host.isEmpty) {
+    final uri = parseSafeHttpUrl(url);
+    if (uri == null) {
       throw ArgumentError.value(url, 'url', 'Invalid HTTP/HTTPS PDF URL.');
     }
 
@@ -204,15 +223,15 @@ class MacOsExternalUrlLauncher implements ExternalUrlLauncher {
 
   @override
   Future<bool> launch(String url) async {
-    final uri = Uri.tryParse(url.trim());
-    if (uri == null ||
-        !(uri.scheme == 'http' || uri.scheme == 'https') ||
-        uri.host.isEmpty) {
+    final uri = parseSafeHttpUrl(url);
+    if (uri == null) {
       return false;
     }
     try {
+      final executable =
+          File('/usr/bin/open').existsSync() ? '/usr/bin/open' : 'open';
       final process = await Process.start(
-        'open',
+        executable,
         <String>[uri.toString()],
         runInShell: false,
       );

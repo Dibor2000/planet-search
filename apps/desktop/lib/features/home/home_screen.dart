@@ -8,6 +8,7 @@ import 'package:patent_search_core/patent_search_core.dart';
 
 import '../../app/appearance_controls.dart';
 import '../../app/database_provider.dart';
+import '../../app/router.dart';
 import '../../design_system/design_system.dart';
 import '../../l10n/app_localizations.dart';
 import '../modes/advanced_search_panel.dart';
@@ -1064,7 +1065,7 @@ class _SearchResultsSection extends ConsumerWidget {
                 result.preparedQuery,
               );
               context.push(
-                '/patent/${Uri.encodeComponent(patent.number)}',
+                buildPatentDetailLocation(patent.number, fallbackId: patent.id),
                 extra: PatentDetailRouteArgs(
                   patent: patent,
                   highlightTerms: highlightTerms,

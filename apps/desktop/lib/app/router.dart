@@ -17,6 +17,17 @@ class _RouterRefreshNotifier extends ChangeNotifier {
   void refresh() => notifyListeners();
 }
 
+/// Builds a safe `/patent/:number` GoRouter location for any patent number
+/// (including numbers with `/`, `%`, spaces, Unicode, or empty strings).
+String buildPatentDetailLocation(String patentNumber, {String? fallbackId}) {
+  final trimmedNumber = patentNumber.trim();
+  final trimmedFallback = fallbackId?.trim() ?? '';
+  final raw = trimmedNumber.isNotEmpty
+      ? trimmedNumber
+      : (trimmedFallback.isNotEmpty ? trimmedFallback : 'item');
+  return '/patent/${Uri.encodeComponent(raw)}';
+}
+
 CustomTransitionPage<T> _buildSlidePage<T>({
   required BuildContext context,
   required GoRouterState state,
@@ -131,9 +142,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/patent/:number',
         pageBuilder: (context, state) {
-          final number = Uri.decodeComponent(
-            state.pathParameters['number'] ?? '',
-          );
+          // GoRouter already percent-decodes `pathParameters`; calling
+          // `Uri.decodeComponent` again throws `Illegal percent encoding in URI`
+          // whenever the patent number contains `%`.
+          final number = state.pathParameters['number'] ?? '';
           final extra = state.extra;
           final args = switch (extra) {
             PatentDetailRouteArgs() => extra,

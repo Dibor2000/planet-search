@@ -55,8 +55,10 @@ class MacOsUpdateInstallerLauncher implements UpdateInstallerLauncher {
       return false;
     }
     try {
+      final executable =
+          File('/usr/bin/open').existsSync() ? '/usr/bin/open' : 'open';
       await Process.start(
-        'open',
+        executable,
         <String>[installerFile.path],
         mode: ProcessStartMode.detached,
       );

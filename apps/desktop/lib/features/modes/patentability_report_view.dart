@@ -9,6 +9,7 @@ import 'package:patent_search_core/patent_search_core.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../../app/router.dart';
 import '../../app/search_providers.dart';
 import '../../design_system/design_system.dart';
 import '../../l10n/app_localizations.dart';
@@ -412,7 +413,7 @@ class _PatentabilityReportViewState
 
   void _openPatent(Patent patent, List<String> highlightTerms) {
     context.push(
-      '/patent/${Uri.encodeComponent(patent.number)}',
+      buildPatentDetailLocation(patent.number, fallbackId: patent.id),
       extra: PatentDetailRouteArgs(
         patent: patent,
         highlightTerms: highlightTerms,

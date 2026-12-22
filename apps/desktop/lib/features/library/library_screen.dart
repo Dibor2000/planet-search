@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patent_search_core/patent_search_core.dart';
 
+import '../../app/router.dart';
 import '../../design_system/design_system.dart';
 import '../../l10n/app_localizations.dart';
 import '../home/home_controller.dart';
@@ -59,7 +60,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
       language: 'unknown',
     );
     context.push(
-      '/patent/${Uri.encodeComponent(item.patentNumber)}',
+      buildPatentDetailLocation(
+        item.patentNumber,
+        fallbackId: item.patentId,
+      ),
       extra: PatentDetailRouteArgs(patent: patent),
     );
   }
