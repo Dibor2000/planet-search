@@ -218,6 +218,7 @@ class PatentDetailController
 
     final favoritesRepo = ref.read(favoritesRepositoryProvider);
     final cacheRepo = ref.read(patentCacheRepositoryProvider);
+    final snapshotStore = ref.read(localSearchSnapshotStoreProvider);
 
     try {
       final fav = await favoritesRepo.isFavorite(state.patent.id);
@@ -230,6 +231,22 @@ class PatentDetailController
 
     if (_isDisposed) return;
     var enriched = state.patent;
+
+    // 0. Check non-expiring offline favorite copy first (works even without source/network).
+    try {
+      final savedFavorite = await snapshotStore.loadFavoritePatent(
+        patentId: enriched.id,
+        patentNumber: enriched.number,
+      );
+      if (savedFavorite != null) {
+        enriched = _mergePatent(enriched, savedFavorite);
+        if (!_isDisposed) {
+          state = state.copyWith(patent: enriched);
+        }
+      }
+    } catch (_) {}
+
+    if (_isDisposed) return;
 
     // 1. Check local cache first when source is known.
     if (enriched.source.isNotEmpty) {
@@ -335,6 +352,11 @@ class PatentDetailController
           );
         } catch (_) {}
       }
+      if (state.isFavorite) {
+        try {
+          await snapshotStore.saveFavoritePatent(enriched);
+        } catch (_) {}
+      }
     } catch (_) {
       // Keep initial patent if provider initialization fails.
     }
@@ -358,18 +380,24 @@ class PatentDetailController
     state = state.copyWith(isTogglingFavorite: true);
 
     final repo = ref.read(favoritesRepositoryProvider);
+    final snapshotStore = ref.read(localSearchSnapshotStoreProvider);
     final current = state.isFavorite;
     final patent = state.patent;
 
     try {
       if (current) {
         await repo.removeByPatentId(patent.id);
+        await snapshotStore.removeFavoritePatent(
+          patentId: patent.id,
+          patentNumber: patent.number,
+        );
       } else {
         await repo.addFavorite(
           patentId: patent.id,
           patentNumber: patent.number,
           title: patent.title,
         );
+        await snapshotStore.saveFavoritePatent(patent);
       }
       if (!_isDisposed) {
         state = state.copyWith(

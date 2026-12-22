@@ -635,4 +635,100 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'Shows intermediate results immediately with searching banner while slower provider is still running, then saves snapshot for instant offline history restore',
+    (tester) async {
+      await configureViewport(tester);
+      final db = await createReadyDb(tester);
+      final historyRepo = DriftSearchHistoryRepository(db);
+      final slowGate = Completer<SearchResult>();
+      var failAllProviders = false;
+
+      final fastProvider = _ControlledFakeProvider(
+        id: 'fast_mock',
+        onSearch: (_, __) async {
+          if (failAllProviders) {
+            throw StateError('offline');
+          }
+          return SearchResult(
+            items: [
+              _samplePatent(
+                id: 'fast:1',
+                number: 'US1111111B2',
+                country: 'US',
+                title: 'Fast battery electrolyte membrane',
+              ),
+            ],
+            totalCount: 1,
+          );
+        },
+      );
+      final slowProvider = _ControlledFakeProvider(
+        id: 'slow_mock',
+        onSearch: (_, __) {
+          if (failAllProviders) {
+            return Future<SearchResult>.error(StateError('offline'));
+          }
+          return slowGate.future;
+        },
+      );
+
+      await pumpApp(
+        tester,
+        db,
+        extraOverrides: [
+          patentProvidersProvider.overrideWith(
+            (ref) async => <PatentProvider>[fastProvider, slowProvider],
+          ),
+        ],
+      );
+
+      await enterAndSubmitQuery(tester, 'battery electrolyte');
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+
+      // Fast result must be visible with the in-progress intermediate banner!
+      expect(find.byKey(const Key('search_in_progress_results_banner')), findsOneWidget);
+      expect(find.text('US1111111B2'), findsOneWidget);
+      expect(find.byKey(const Key('search_results_cancel_button')), findsOneWidget);
+
+      // Complete the slow provider -> banner disappears and both results appear.
+      slowGate.complete(
+        SearchResult(
+          items: [
+            _samplePatent(
+              id: 'slow:2',
+              number: 'EP2222222A1',
+              country: 'EP',
+              title: 'Slow battery electrolyte composite',
+            ),
+          ],
+          totalCount: 1,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('search_in_progress_results_banner')), findsNothing);
+      expect(find.text('US1111111B2'), findsOneWidget);
+      expect(find.text('EP2222222A1'), findsOneWidget);
+
+      // Simulate going offline and restoring the query from history.
+      failAllProviders = true;
+      await tester.tap(find.byKey(const Key('home_reset_search_button')));
+      await tester.pumpAndSettle();
+      expect(find.byType(PatentResultCard), findsNothing);
+
+      final recent = await historyRepo.getRecent(limit: 5);
+      expect(recent, hasLength(1));
+      await tester.tap(find.byKey(Key('history_item_${recent.first.id}')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('search_cached_results_banner')), findsOneWidget);
+      expect(find.text('US1111111B2'), findsOneWidget);
+      expect(find.text('EP2222222A1'), findsOneWidget);
+      expect(find.byKey(const Key('search_refresh_cached_button')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

@@ -579,11 +579,13 @@ class SettingsController extends AsyncNotifier<AppSettingsState> {
         .setSetting(aiTaskSearchKey, value.toString());
   }
 
-  /// Removes all search history entries (including pinned queries) from SQLite.
+  /// Removes all search history entries (including pinned queries) and saved
+  /// recent search snapshots from SQLite (preserving favorites).
   Future<void> clearHistory() async {
     await ref
         .read(searchHistoryRepositoryProvider)
         .clearAll(keepPinned: false);
+    await ref.read(localSearchSnapshotStoreProvider).clearSearchSnapshots();
   }
 
   /// Clears cached translations and purges expired patent cache entries.

@@ -172,9 +172,27 @@ class LibraryController extends AutoDisposeNotifier<LibraryState> {
         .moveToCollection(favoriteId, collectionId);
   }
 
-  /// Soft-deletes a bookmarked patent by its [favoriteId].
-  Future<void> removeFavorite(String favoriteId) {
-    return ref.read(favoritesRepositoryProvider).removeById(favoriteId);
+  /// Soft-deletes a bookmarked patent by its [favoriteId] and removes its
+  /// local offline copy.
+  Future<void> removeFavorite(String favoriteId) async {
+    final favRepo = ref.read(favoritesRepositoryProvider);
+    final current = state.favorites.valueOrNull;
+    FavoriteItem? matched;
+    if (current != null) {
+      for (final item in current) {
+        if (item.id == favoriteId) {
+          matched = item;
+          break;
+        }
+      }
+    }
+    await favRepo.removeById(favoriteId);
+    if (matched != null) {
+      await ref.read(localSearchSnapshotStoreProvider).removeFavoritePatent(
+            patentId: matched.patentId,
+            patentNumber: matched.patentNumber,
+          );
+    }
   }
 
   /// Persists a named [SavedSearch] in SQLite.

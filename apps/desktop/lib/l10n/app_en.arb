@@ -328,6 +328,16 @@
       }
     }
   },
+  "searchIntermediateResultsBanner": "Searching… Showing intermediate results ({count})",
+  "@searchIntermediateResultsBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchCachedResultsBanner": "Showing locally saved search results",
+  "searchRefreshCachedButton": "Refresh",
   "searchEmptyTitle": "No patents found",
   "searchEmptyDescription": "No matching patents were found for \"{query}\". Try broadening keywords or checking active sources in Settings.",
   "@searchEmptyDescription": {

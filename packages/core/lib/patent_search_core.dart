@@ -62,6 +62,7 @@ export 'services/search/query_preparation_service.dart';
 export 'services/search/search_progress.dart';
 export 'services/search/stemmer.dart';
 export 'services/search/text_normalizer.dart';
+export 'services/storage/local_search_snapshot_store.dart';
 export 'services/transfer/patdata_crypto.dart';
 export 'services/transfer/patdata_exceptions.dart';
 export 'services/transfer/patdata_service.dart';

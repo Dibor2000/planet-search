@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import '../../data/ai/custom_ai_provider.dart';
@@ -297,13 +298,69 @@ class QueryPreparationService {
       final rawHits = <Patent>[];
       final succeededProviders = <String>{};
       final providerErrorMap = <String, ProviderFailure>{};
+      var lastPartialEmitMs = -1000;
+      var exactCancelled = false;
 
-      final exactExec = await _runProviderPlans(
+      ExecutedSearchResult buildPartialResult() {
+        final deduped = _deduplicator.deduplicate(rawHits);
+        final rankedPartial = _ranker.rank(deduped, prepared);
+        return ExecutedSearchResult(
+          preparedQuery: prepared,
+          items: rankedPartial,
+          totalRawHits: rawHits.length,
+          deduplicatedCount: deduped.length,
+          tiersExecuted: List<SearchTier>.unmodifiable(tiersExecuted),
+          queryPlans: List<ProviderQueryPlan>.unmodifiable(allPlans),
+          elapsed: stopwatch.elapsed,
+          succeededProviders:
+              List<String>.unmodifiable(succeededProviders.toList()),
+          providerErrors:
+              List<ProviderFailure>.unmodifiable(providerErrorMap.values),
+        );
+      }
+
+      await for (final update in _streamProviderPlans(
         providers: selectedProviders,
         plans: exactPlans,
         cancelToken: cancelToken,
-      );
-      if (exactExec.cancelled || checkCancelled()) {
+      )) {
+        if (update.cancelled || checkCancelled()) {
+          exactCancelled = true;
+          break;
+        }
+        rawHits.addAll(update.items);
+        if (update.succeededProviderId != null) {
+          succeededProviders.add(update.succeededProviderId!);
+          providerErrorMap.remove(update.succeededProviderId!);
+        }
+        if (update.error != null &&
+            !succeededProviders.contains(update.error!.providerId)) {
+          providerErrorMap[update.error!.providerId] = update.error!;
+        }
+
+        final fraction = update.totalPlans > 0
+            ? update.completedPlans / update.totalPlans
+            : 1.0;
+        final elapsedMs = stopwatch.elapsedMilliseconds;
+        final shouldEmitPartial = rawHits.isNotEmpty &&
+            (lastPartialEmitMs < 0 ||
+                elapsedMs - lastPartialEmitMs >= 150 ||
+                update.completedPlans == update.totalPlans);
+        if (shouldEmitPartial) {
+          lastPartialEmitMs = elapsedMs;
+          yield SearchProgress(
+            stage: SearchStage.searchingExact,
+            progress: 0.60 + 0.10 * fraction,
+            message:
+                'Searching (${update.completedPlans}/${update.totalPlans}) — ${rawHits.length} raw hit(s)',
+            preparedQuery: prepared,
+            activeTier: SearchTier.exact,
+            queryPlans: allPlans,
+            partialResult: buildPartialResult(),
+          );
+        }
+      }
+      if (exactCancelled || checkCancelled()) {
         yield SearchProgress(
           stage: SearchStage.cancelled,
           progress: 0.65,
@@ -313,14 +370,6 @@ class QueryPreparationService {
           queryPlans: allPlans,
         );
         return;
-      }
-
-      rawHits.addAll(exactExec.items);
-      succeededProviders.addAll(exactExec.succeeded);
-      for (final err in exactExec.errors) {
-        if (!succeededProviders.contains(err.providerId)) {
-          providerErrorMap[err.providerId] = err;
-        }
       }
 
       // Check deduplicated exact count against threshold for Tier 2 expansion.
@@ -366,14 +415,52 @@ class QueryPreparationService {
           preparedQuery: prepared,
           activeTier: SearchTier.expanded,
           queryPlans: expandedPlans,
+          partialResult: rawHits.isNotEmpty ? buildPartialResult() : null,
         );
 
-        final expandedExec = await _runProviderPlans(
+        var expandedCancelled = false;
+        await for (final update in _streamProviderPlans(
           providers: selectedProviders,
           plans: expandedPlans,
           cancelToken: cancelToken,
-        );
-        if (expandedExec.cancelled || checkCancelled()) {
+        )) {
+          if (update.cancelled || checkCancelled()) {
+            expandedCancelled = true;
+            break;
+          }
+          rawHits.addAll(update.items);
+          if (update.succeededProviderId != null) {
+            succeededProviders.add(update.succeededProviderId!);
+            providerErrorMap.remove(update.succeededProviderId!);
+          }
+          if (update.error != null &&
+              !succeededProviders.contains(update.error!.providerId)) {
+            providerErrorMap[update.error!.providerId] = update.error!;
+          }
+
+          final fraction = update.totalPlans > 0
+              ? update.completedPlans / update.totalPlans
+              : 1.0;
+          final elapsedMs = stopwatch.elapsedMilliseconds;
+          final shouldEmitPartial = rawHits.isNotEmpty &&
+              (lastPartialEmitMs < 0 ||
+                  elapsedMs - lastPartialEmitMs >= 150 ||
+                  update.completedPlans == update.totalPlans);
+          if (shouldEmitPartial) {
+            lastPartialEmitMs = elapsedMs;
+            yield SearchProgress(
+              stage: SearchStage.searchingExpanded,
+              progress: 0.75 + 0.08 * fraction,
+              message:
+                  'Expanded search (${update.completedPlans}/${update.totalPlans}) — ${rawHits.length} raw hit(s)',
+              preparedQuery: prepared,
+              activeTier: SearchTier.expanded,
+              queryPlans: allPlans,
+              partialResult: buildPartialResult(),
+            );
+          }
+        }
+        if (expandedCancelled || checkCancelled()) {
           yield SearchProgress(
             stage: SearchStage.cancelled,
             progress: 0.80,
@@ -383,17 +470,6 @@ class QueryPreparationService {
             queryPlans: allPlans,
           );
           return;
-        }
-
-        rawHits.addAll(expandedExec.items);
-        succeededProviders.addAll(expandedExec.succeeded);
-        for (final id in expandedExec.succeeded) {
-          providerErrorMap.remove(id);
-        }
-        for (final err in expandedExec.errors) {
-          if (!succeededProviders.contains(err.providerId)) {
-            providerErrorMap[err.providerId] = err;
-          }
         }
       }
 
@@ -922,75 +998,122 @@ class QueryPreparationService {
     );
   }
 
-  Future<
+  Stream<
       ({
         List<Patent> items,
-        List<String> succeeded,
-        List<ProviderFailure> errors,
+        String? succeededProviderId,
+        ProviderFailure? error,
+        int completedPlans,
+        int totalPlans,
         bool cancelled,
-      })> _runProviderPlans({
+      })> _streamProviderPlans({
     required List<PatentProvider> providers,
     required List<ProviderQueryPlan> plans,
     CancellationToken? cancelToken,
-  }) async {
+  }) {
+    final controller = StreamController<
+        ({
+          List<Patent> items,
+          String? succeededProviderId,
+          ProviderFailure? error,
+          int completedPlans,
+          int totalPlans,
+          bool cancelled,
+        })>();
+
     if (providers.isEmpty || plans.isEmpty) {
-      return (
-        items: const <Patent>[],
-        succeeded: const <String>[],
-        errors: const <ProviderFailure>[],
-        cancelled: false,
-      );
+      unawaited(controller.close());
+      return controller.stream;
     }
 
     final providerById = <String, PatentProvider>{
       for (final provider in providers) provider.id: provider,
     };
-    final items = <Patent>[];
-    final succeeded = <String>{};
-    final errors = <ProviderFailure>[];
-    var cancelled = false;
+    final total = plans.length;
+    var completed = 0;
 
-    await Future.wait(
-      plans.map((plan) async {
-        final provider = providerById[plan.providerId];
-        if (provider == null) return;
-        try {
-          if (cancelToken?.isCancelled == true) {
-            cancelled = true;
-            return;
+    final futures = plans.map((plan) async {
+      final provider = providerById[plan.providerId];
+      if (provider == null) {
+        completed++;
+        return;
+      }
+      try {
+        if (cancelToken?.isCancelled == true) {
+          completed++;
+          if (!controller.isClosed) {
+            controller.add((
+              items: const <Patent>[],
+              succeededProviderId: null,
+              error: null,
+              completedPlans: completed,
+              totalPlans: total,
+              cancelled: true,
+            ));
           }
-          final result = await provider.search(
-            plan.searchQuery,
-            cancelToken: cancelToken,
-          );
-          succeeded.add(provider.id);
-          items.addAll(result.items);
-        } on ProviderCancelledException {
-          cancelled = true;
-        } catch (error, stackTrace) {
-          _logger.warning(
-            'Search tier ${plan.tier.name} (${plan.language ?? 'default'}) '
-            'failed for ${provider.id}',
-            error,
-            stackTrace,
-          );
-          errors.add(
-            ProviderFailure(
+          return;
+        }
+        final result = await provider.search(
+          plan.searchQuery,
+          cancelToken: cancelToken,
+        );
+        completed++;
+        if (!controller.isClosed) {
+          controller.add((
+            items: result.items,
+            succeededProviderId: provider.id,
+            error: null,
+            completedPlans: completed,
+            totalPlans: total,
+            cancelled: cancelToken?.isCancelled == true,
+          ));
+        }
+      } on ProviderCancelledException {
+        completed++;
+        if (!controller.isClosed) {
+          controller.add((
+            items: const <Patent>[],
+            succeededProviderId: null,
+            error: null,
+            completedPlans: completed,
+            totalPlans: total,
+            cancelled: true,
+          ));
+        }
+      } catch (error, stackTrace) {
+        completed++;
+        _logger.warning(
+          'Search tier ${plan.tier.name} (${plan.language ?? 'default'}) '
+          'failed for ${provider.id}',
+          error,
+          stackTrace,
+        );
+        if (!controller.isClosed) {
+          controller.add((
+            items: const <Patent>[],
+            succeededProviderId: null,
+            error: ProviderFailure(
               providerId: provider.id,
               error: error,
               stackTrace: stackTrace,
             ),
-          );
+            completedPlans: completed,
+            totalPlans: total,
+            cancelled: cancelToken?.isCancelled == true,
+          ));
+        }
+      }
+    }).toList(growable: false);
+
+    unawaited(
+      Future.wait(futures).whenComplete(() {
+        if (!controller.isClosed) {
+          unawaited(controller.close());
         }
       }),
     );
 
-    return (
-      items: items,
-      succeeded: succeeded.toList(growable: false),
-      errors: errors,
-      cancelled: cancelled || cancelToken?.isCancelled == true,
-    );
+    return controller.stream;
   }
 
   static List<Patent> _blendRerankScores(

@@ -121,6 +121,7 @@ class SearchProgress {
     this.activeTier,
     this.queryPlans = const <ProviderQueryPlan>[],
     this.result,
+    this.partialResult,
     this.error,
   });
 
@@ -133,5 +134,6 @@ class SearchProgress {
   final SearchTier? activeTier;
   final List<ProviderQueryPlan> queryPlans;
   final ExecutedSearchResult? result;
+  final ExecutedSearchResult? partialResult;
   final Object? error;
 }

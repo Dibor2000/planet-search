@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patent_search_core/patent_search_core.dart';
 
+import '../../app/database_provider.dart';
 import '../../app/router.dart';
 import '../../design_system/design_system.dart';
 import '../../l10n/app_localizations.dart';
@@ -50,21 +51,29 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
         );
   }
 
-  void _openFavoritePatent(FavoriteItem item) {
-    final patent = Patent(
-      id: item.patentId,
-      source: '',
-      number: item.patentNumber,
-      country: '',
-      title: item.title,
-      language: 'unknown',
-    );
-    context.push(
-      buildPatentDetailLocation(
-        item.patentNumber,
-        fallbackId: item.patentId,
+  Future<void> _openFavoritePatent(FavoriteItem item) async {
+    final saved = await ref.read(localSearchSnapshotStoreProvider).loadFavoritePatent(
+          patentId: item.patentId,
+          patentNumber: item.patentNumber,
+        );
+    final patent = saved ??
+        Patent(
+          id: item.patentId,
+          source: '',
+          number: item.patentNumber,
+          country: '',
+          title: item.title,
+          language: 'unknown',
+        );
+    if (!mounted) return;
+    unawaited(
+      context.push(
+        buildPatentDetailLocation(
+          patent.number,
+          fallbackId: patent.id,
+        ),
+        extra: PatentDetailRouteArgs(patent: patent),
       ),
-      extra: PatentDetailRouteArgs(patent: patent),
     );
   }
 

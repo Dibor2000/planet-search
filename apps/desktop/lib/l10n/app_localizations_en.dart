@@ -989,6 +989,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String searchIntermediateResultsBanner(int count) {
+    return 'Searching… Showing intermediate results ($count)';
+  }
+
+  @override
+  String get searchCachedResultsBanner =>
+      'Showing locally saved search results';
+
+  @override
+  String get searchRefreshCachedButton => 'Refresh';
+
+  @override
   String get searchEmptyTitle => 'No patents found';
 
   @override

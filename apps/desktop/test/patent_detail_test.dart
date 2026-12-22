@@ -967,4 +967,79 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'Bookmarking saves full patent copy locally so reopening offline keeps abstract and claims',
+    (tester) async {
+      await _configureViewport(tester);
+      final db = await _createReadyDb(tester);
+      final richPatent = _buildRichPatent();
+
+      // 1. Bookmark while patent details are loaded.
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            appDatabaseProvider.overrideWithValue(db),
+            patentProvidersProvider.overrideWith(
+              (ref) async => <PatentProvider>[_FakePatentProvider(richPatent)],
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('en'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            theme: AppTheme.light(),
+            home: PatentDetailScreen(
+              args: PatentDetailRouteArgs(patent: richPatent),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('patent_favorite_button')));
+      await tester.pumpAndSettle();
+
+      // 2. Reopen offline from a minimal shell (no source, no providers).
+      final shell = Patent(
+        id: richPatent.id,
+        source: '',
+        number: richPatent.number,
+        country: '',
+        title: richPatent.title,
+        language: 'unknown',
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          key: const ValueKey<String>('offline_reopen'),
+          overrides: [
+            appDatabaseProvider.overrideWithValue(db),
+            patentProvidersProvider.overrideWith(
+              (ref) async => const <PatentProvider>[],
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('en'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            theme: AppTheme.light(),
+            home: PatentDetailScreen(
+              args: PatentDetailRouteArgs(patent: shell),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.textContaining('improves ion conductivity', findRichText: true),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('ceramic-polymer composite', findRichText: true),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

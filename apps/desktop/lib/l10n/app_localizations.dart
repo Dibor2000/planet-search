@@ -1859,6 +1859,24 @@ abstract class AppLocalizations {
   /// **'Некоторые источники вернули ошибку ({providers}), поэтому показаны не все результаты. Для получения полных результатов попробуйте включить VPN.'**
   String searchPartialErrorBanner(String providers);
 
+  /// No description provided for @searchIntermediateResultsBanner.
+  ///
+  /// In ru, this message translates to:
+  /// **'Идёт поиск… Показаны промежуточные результаты ({count})'**
+  String searchIntermediateResultsBanner(int count);
+
+  /// No description provided for @searchCachedResultsBanner.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показаны локально сохранённые результаты поиска'**
+  String get searchCachedResultsBanner;
+
+  /// No description provided for @searchRefreshCachedButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обновить'**
+  String get searchRefreshCachedButton;
+
   /// No description provided for @searchEmptyTitle.
   ///
   /// In ru, this message translates to:

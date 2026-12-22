@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -108,8 +109,15 @@ void main() {
         )
         .toList();
 
+    // Collapse consecutive duplicate stages emitted during progressive streaming.
+    final collapsedStages = <SearchStage>[];
+    for (final stage in events.map((e) => e.stage)) {
+      if (collapsedStages.isEmpty || collapsedStages.last != stage) {
+        collapsedStages.add(stage);
+      }
+    }
     expect(
-      events.map((e) => e.stage).toList(),
+      collapsedStages,
       <SearchStage>[
         SearchStage.preparing,
         SearchStage.translating,
@@ -568,6 +576,94 @@ void main() {
     expect(
       dispatchedByProvider['epo_ops']!.any((q) => q.contains('Elektrolyt')),
       isTrue,
+    );
+  });
+
+  test('streams partialResult from fast provider before slow provider completes', () async {
+    final dictionary = PatentDictionary.fromJsonStrings(
+      glossaryJson: '{}',
+      synonymsEnJson: '{}',
+      synonymsRuJson: '{}',
+      ipcCpcJson: '{}',
+    );
+    final slowGate = Completer<SearchResult>();
+
+    final fastProvider = _FakePatentProvider(
+      id: 'fast_provider',
+      onSearch: (_, __) async => const SearchResult(
+        items: <Patent>[
+          Patent(
+            id: 'fast:1',
+            source: 'fast_provider',
+            number: 'US1000001A1',
+            country: 'US',
+            title: 'Fast lithium battery separator',
+            language: 'en',
+          ),
+        ],
+        totalCount: 1,
+      ),
+    );
+    final slowProvider = _FakePatentProvider(
+      id: 'slow_provider',
+      onSearch: (_, __) => slowGate.future,
+    );
+
+    final service = QueryPreparationService(dictionary: dictionary);
+    final events = <SearchProgress>[];
+    final partialSeen = Completer<void>();
+
+    final sub = service
+        .executeSearch(
+          query: 'lithium battery',
+          providers: <PatentProvider>[fastProvider, slowProvider],
+          enableExpandedFallback: false,
+        )
+        .listen((event) {
+          events.add(event);
+          if (event.stage != SearchStage.completed &&
+              event.partialResult != null &&
+              event.partialResult!.items.isNotEmpty &&
+              !partialSeen.isCompleted) {
+            partialSeen.complete();
+          }
+        });
+
+    await partialSeen.future.timeout(const Duration(seconds: 5));
+    expect(
+      events.any(
+        (e) =>
+            e.stage == SearchStage.searchingExact &&
+            e.partialResult != null &&
+            e.partialResult!.items.any((p) => p.number == 'US1000001A1'),
+      ),
+      isTrue,
+    );
+    expect(events.any((e) => e.stage == SearchStage.completed), isFalse);
+
+    slowGate.complete(
+      const SearchResult(
+        items: <Patent>[
+          Patent(
+            id: 'slow:2',
+            source: 'slow_provider',
+            number: 'EP2000002A1',
+            country: 'EP',
+            title: 'Slow lithium battery cathode',
+            language: 'en',
+          ),
+        ],
+        totalCount: 1,
+      ),
+    );
+
+    await sub.asFuture<void>();
+    await sub.cancel();
+    final finalEvent = events.last;
+    expect(finalEvent.stage, SearchStage.completed);
+    expect(
+      finalEvent.result!.items.map((p) => p.number).toSet(),
+      <String>{'US1000001A1', 'EP2000002A1'},
     );
   });
 }

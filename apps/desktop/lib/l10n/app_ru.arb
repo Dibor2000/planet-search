@@ -727,6 +727,16 @@
       }
     }
   },
+  "searchIntermediateResultsBanner": "Идёт поиск… Показаны промежуточные результаты ({count})",
+  "@searchIntermediateResultsBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchCachedResultsBanner": "Показаны локально сохранённые результаты поиска",
+  "searchRefreshCachedButton": "Обновить",
   "searchEmptyTitle": "Патенты не найдены",
   "searchEmptyDescription": "По запросу «{query}» ничего не найдено. Попробуйте изменить ключевые слова или проверить активные источники в настройках.",
   "@searchEmptyDescription": {

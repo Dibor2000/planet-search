@@ -348,7 +348,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                                   )
                                                 : _SearchResultsSection(
                                                     key: ValueKey<String>(
-                                                      'stage_results_${homeState.activeMode.name}_${homeState.activeQuery}_${homeState.searchResult!.items.length}',
+                                                      'stage_results_${homeState.activeMode.name}_${homeState.activeQuery}',
                                                     ),
                                                     activeQuery:
                                                         homeState.activeQuery ??
@@ -357,6 +357,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                                         homeState.activeMode,
                                                     result:
                                                         homeState.searchResult!,
+                                                    isSearching:
+                                                        homeState.isSearching,
+                                                    currentProgress: homeState
+                                                        .currentProgress,
+                                                    isRestoredFromCache: homeState
+                                                        .isRestoredFromCache,
+                                                    onCancelSearch:
+                                                        controller.cancelSearch,
+                                                    onRefreshCachedSearch:
+                                                        controller.retrySearch,
                                                     onResetSearch: () {
                                                       controller
                                                           .clearActiveSearch();
@@ -919,6 +929,11 @@ class _SearchResultsSection extends ConsumerWidget {
     required this.activeMode,
     required this.result,
     required this.onResetSearch,
+    this.isSearching = false,
+    this.currentProgress,
+    this.isRestoredFromCache = false,
+    this.onCancelSearch,
+    this.onRefreshCachedSearch,
     super.key,
   });
 
@@ -926,6 +941,11 @@ class _SearchResultsSection extends ConsumerWidget {
   final SearchMode activeMode;
   final ExecutedSearchResult result;
   final VoidCallback onResetSearch;
+  final bool isSearching;
+  final SearchProgress? currentProgress;
+  final bool isRestoredFromCache;
+  final VoidCallback? onCancelSearch;
+  final VoidCallback? onRefreshCachedSearch;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -989,6 +1009,109 @@ class _SearchResultsSection extends ConsumerWidget {
             ),
           ],
         ),
+        if (isSearching) ...[
+          SizedBox(height: spacing.xs + 2),
+          Container(
+            key: const Key('search_in_progress_results_banner'),
+            padding: EdgeInsets.symmetric(
+              horizontal: spacing.md,
+              vertical: spacing.xs + 2,
+            ),
+            decoration: BoxDecoration(
+              color: colors.accentSubtle,
+              borderRadius: BorderRadius.circular(radii.md),
+              border: Border.all(color: colors.accent.withValues(alpha: 0.35)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 14,
+                      height: 14,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: colors.accent,
+                      ),
+                    ),
+                    SizedBox(width: spacing.sm),
+                    Expanded(
+                      child: Text(
+                        l10n.searchIntermediateResultsBanner(
+                          result.items.length,
+                        ),
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.textPrimary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    if (onCancelSearch != null)
+                      AppButton(
+                        key: const Key('search_results_cancel_button'),
+                        label: l10n.searchCancelButton,
+                        variant: AppButtonVariant.ghost,
+                        size: AppButtonSize.sm,
+                        onPressed: onCancelSearch,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(radii.pill),
+                  child: LinearProgressIndicator(
+                    value: currentProgress?.progress,
+                    minHeight: 3,
+                    backgroundColor: colors.surface,
+                    color: colors.accent,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ] else if (isRestoredFromCache) ...[
+          SizedBox(height: spacing.xs + 2),
+          Container(
+            key: const Key('search_cached_results_banner'),
+            padding: EdgeInsets.symmetric(
+              horizontal: spacing.md,
+              vertical: spacing.xs + 2,
+            ),
+            decoration: BoxDecoration(
+              color: colors.surfaceElevated,
+              borderRadius: BorderRadius.circular(radii.md),
+              border: Border.all(color: colors.border),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.offline_pin_outlined,
+                  size: 16,
+                  color: colors.textSecondary,
+                ),
+                SizedBox(width: spacing.sm),
+                Expanded(
+                  child: Text(
+                    l10n.searchCachedResultsBanner,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                ),
+                if (onRefreshCachedSearch != null)
+                  AppButton(
+                    key: const Key('search_refresh_cached_button'),
+                    label: l10n.searchRefreshCachedButton,
+                    variant: AppButtonVariant.ghost,
+                    size: AppButtonSize.sm,
+                    icon: Icons.refresh_rounded,
+                    onPressed: onRefreshCachedSearch,
+                  ),
+              ],
+            ),
+          ),
+        ],
         if (result.preparedQuery.predictedIpcs.isNotEmpty) ...[
           SizedBox(height: spacing.xs + 2),
           Wrap(

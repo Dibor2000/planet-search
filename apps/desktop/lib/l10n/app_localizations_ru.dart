@@ -991,6 +991,18 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String searchIntermediateResultsBanner(int count) {
+    return 'Идёт поиск… Показаны промежуточные результаты ($count)';
+  }
+
+  @override
+  String get searchCachedResultsBanner =>
+      'Показаны локально сохранённые результаты поиска';
+
+  @override
+  String get searchRefreshCachedButton => 'Обновить';
+
+  @override
   String get searchEmptyTitle => 'Патенты не найдены';
 
   @override

@@ -210,6 +210,8 @@ class HomeState {
     this.showAdvancedForm = true,
     this.currentSessionId = '',
     this.currentSessionStartedAt,
+    this.isRestoredFromCache = false,
+    this.cachedResultSavedAt,
   });
 
   final bool isSearching;
@@ -228,13 +230,14 @@ class HomeState {
   final bool showAdvancedForm;
   final String currentSessionId;
   final DateTime? currentSessionStartedAt;
+  final bool isRestoredFromCache;
+  final DateTime? cachedResultSavedAt;
 
   bool get isSidebarCollapsed => sidebarCollapsed;
 
   bool get hasActiveSearch => activeQuery != null && activeQuery!.isNotEmpty;
 
   bool get hasPatentResults =>
-      !isSearching &&
       searchError == null &&
       !wasCancelled &&
       activeMode != SearchMode.copyright &&
@@ -278,6 +281,9 @@ class HomeState {
     bool? showAdvancedForm,
     String? currentSessionId,
     DateTime? currentSessionStartedAt,
+    bool? isRestoredFromCache,
+    DateTime? cachedResultSavedAt,
+    bool clearCachedResultSavedAt = false,
   }) {
     return HomeState(
       isSearching: isSearching ?? this.isSearching,
@@ -302,6 +308,10 @@ class HomeState {
       currentSessionId: currentSessionId ?? this.currentSessionId,
       currentSessionStartedAt:
           currentSessionStartedAt ?? this.currentSessionStartedAt,
+      isRestoredFromCache: isRestoredFromCache ?? this.isRestoredFromCache,
+      cachedResultSavedAt: clearCachedResultSavedAt
+          ? null
+          : (cachedResultSavedAt ?? this.cachedResultSavedAt),
     );
   }
 }
@@ -448,6 +458,8 @@ class HomeController extends Notifier<HomeState> {
       clearCopyrightResult: true,
       clearSearchError: true,
       wasCancelled: false,
+      isRestoredFromCache: false,
+      clearCachedResultSavedAt: true,
       resultsFilter: const ResultsFilterState(),
     );
 
@@ -532,9 +544,40 @@ class HomeController extends Notifier<HomeState> {
             case SearchStage.searchingExpanded:
             case SearchStage.deduplicating:
             case SearchStage.ranking:
+              ExecutedSearchResult? partial = progress.partialResult;
+              if (partial != null && partial.items.isNotEmpty) {
+                if (mode == SearchMode.advanced) {
+                  final filtered = _filterAdvancedResults(
+                    partial.items,
+                    adv,
+                    partial.preparedQuery,
+                    hasTextQuery: trimmed.isNotEmpty,
+                  );
+                  if (filtered.isEmpty) {
+                    partial = null;
+                  } else {
+                    partial = ExecutedSearchResult(
+                      preparedQuery: partial.preparedQuery,
+                      items: filtered,
+                      totalRawHits: partial.totalRawHits,
+                      deduplicatedCount: filtered.length,
+                      tiersExecuted: partial.tiersExecuted,
+                      queryPlans: partial.queryPlans,
+                      elapsed: partial.elapsed,
+                      succeededProviders: partial.succeededProviders,
+                      providerErrors: partial.providerErrors,
+                    );
+                  }
+                }
+              }
               state = state.copyWith(
                 isSearching: true,
                 currentProgress: progress,
+                searchResult: (partial != null && partial.items.isNotEmpty)
+                    ? partial
+                    : null,
+                isRestoredFromCache: false,
+                clearCachedResultSavedAt: true,
                 clearSearchError: true,
                 wasCancelled: false,
               );
@@ -605,21 +648,40 @@ class HomeController extends Notifier<HomeState> {
                   isSearching: false,
                   currentProgress: progress,
                   searchResult: result,
+                  isRestoredFromCache: false,
+                  clearCachedResultSavedAt: true,
                   clearSearchError: true,
                   wasCancelled: false,
                   showAdvancedForm: mode == SearchMode.advanced
                       ? (result?.items.isEmpty ?? true)
                       : false,
                 );
-                pendingSave = ref.read(searchHistoryRepositoryProvider).addEntry(
-                      query: displayQuery,
-                      mode: mode.storageKey,
-                      filtersJson: _buildHistoryFiltersJson(
-                        mode: mode,
-                        adv: adv,
-                      ),
-                      resultCount: result?.items.length ?? 0,
-                    );
+                final historyFiltersJson = _buildHistoryFiltersJson(
+                  mode: mode,
+                  adv: adv,
+                );
+                final historyFuture =
+                    ref.read(searchHistoryRepositoryProvider).addEntry(
+                          query: displayQuery,
+                          mode: mode.storageKey,
+                          filtersJson: historyFiltersJson,
+                          resultCount: result?.items.length ?? 0,
+                        );
+                final snapshotFuture =
+                    (result != null && result.items.isNotEmpty)
+                        ? ref
+                            .read(localSearchSnapshotStoreProvider)
+                            .saveSearchSnapshot(
+                              query: displayQuery,
+                              mode: mode.storageKey,
+                              filtersJson: historyFiltersJson,
+                              result: result,
+                            )
+                        : Future<void>.value();
+                pendingSave = Future.wait<void>(<Future<void>>[
+                  historyFuture.then((_) {}),
+                  snapshotFuture,
+                ]);
               }
             case SearchStage.cancelled:
               state = state.copyWith(
@@ -818,20 +880,80 @@ class HomeController extends Notifier<HomeState> {
     await submitSearch(query);
   }
 
-  /// Selects a saved history entry and executes a fresh search with its mode.
+  /// Selects a saved history entry, restoring its locally saved result snapshot
+  /// immediately if available (otherwise running a fresh search).
   Future<void> selectHistoryItem(SearchHistoryItem item) async {
     final parsedMode = SearchMode.fromStorageKey(item.mode);
     final effectiveMode =
         parsedMode.isEnabled ? parsedMode : state.selectedMode;
+    if (effectiveMode != SearchMode.copyright &&
+        effectiveMode != SearchMode.patentability) {
+      final snapshot = await ref
+          .read(localSearchSnapshotStoreProvider)
+          .loadSearchSnapshot(
+            query: item.query,
+            mode: effectiveMode.storageKey,
+            filtersJson: item.filtersJson,
+          );
+      if (snapshot != null && snapshot.items.isNotEmpty && !_isDisposed) {
+        _cancelInFlightSearch();
+        state = state.copyWith(
+          isSearching: false,
+          selectedMode: effectiveMode,
+          activeMode: effectiveMode,
+          activeQuery: item.query,
+          searchResult: snapshot.toExecutedSearchResult(),
+          isRestoredFromCache: true,
+          cachedResultSavedAt: snapshot.savedAt,
+          clearCopyrightResult: true,
+          clearSearchError: true,
+          clearCurrentProgress: true,
+          wasCancelled: false,
+          resultsFilter: const ResultsFilterState(),
+          showAdvancedForm: false,
+        );
+        return;
+      }
+    }
     state = state.copyWith(selectedMode: effectiveMode);
     await submitSearch(item.query);
   }
 
-  /// Executes a [SavedSearch], restoring its search mode and running its query.
+  /// Executes a [SavedSearch], restoring its locally saved snapshot if present
+  /// (otherwise running a fresh search).
   Future<void> runSavedSearch(SavedSearch savedSearch) async {
     final parsedMode = SearchMode.fromStorageKey(savedSearch.mode);
     final effectiveMode =
         parsedMode.isEnabled ? parsedMode : state.selectedMode;
+    if (effectiveMode != SearchMode.copyright &&
+        effectiveMode != SearchMode.patentability) {
+      final snapshot = await ref
+          .read(localSearchSnapshotStoreProvider)
+          .loadSearchSnapshot(
+            query: savedSearch.query,
+            mode: effectiveMode.storageKey,
+            filtersJson: savedSearch.filtersJson,
+          );
+      if (snapshot != null && snapshot.items.isNotEmpty && !_isDisposed) {
+        _cancelInFlightSearch();
+        state = state.copyWith(
+          isSearching: false,
+          selectedMode: effectiveMode,
+          activeMode: effectiveMode,
+          activeQuery: savedSearch.query,
+          searchResult: snapshot.toExecutedSearchResult(),
+          isRestoredFromCache: true,
+          cachedResultSavedAt: snapshot.savedAt,
+          clearCopyrightResult: true,
+          clearSearchError: true,
+          clearCurrentProgress: true,
+          wasCancelled: false,
+          resultsFilter: const ResultsFilterState(),
+          showAdvancedForm: false,
+        );
+        return;
+      }
+    }
     state = state.copyWith(selectedMode: effectiveMode);
     await submitSearch(savedSearch.query);
   }
@@ -847,6 +969,8 @@ class HomeController extends Notifier<HomeState> {
       clearCopyrightResult: true,
       clearSearchError: true,
       wasCancelled: false,
+      isRestoredFromCache: false,
+      clearCachedResultSavedAt: true,
       resultsFilter: const ResultsFilterState(),
       showAdvancedForm: state.selectedMode == SearchMode.advanced,
     );
@@ -986,17 +1110,34 @@ class HomeController extends Notifier<HomeState> {
         .setPinned(item.id, !item.pinned);
   }
 
-  /// Soft-deletes a search history entry from SQLite.
+  /// Soft-deletes a search history entry from SQLite and removes its local snapshot.
   Future<void> deleteHistoryItem(String id) async {
-    await ref.read(searchHistoryRepositoryProvider).delete(id);
+    final repo = ref.read(searchHistoryRepositoryProvider);
+    final existing = await repo.getById(id);
+    await repo.delete(id);
+    if (existing != null) {
+      await ref.read(localSearchSnapshotStoreProvider).deleteSearchSnapshot(
+            query: existing.query,
+            mode: existing.mode,
+          );
+    }
   }
 
-  /// Soft-deletes all non-pinned history entries belonging to a session.
+  /// Soft-deletes all non-pinned history entries belonging to a session and
+  /// removes their local snapshots.
   Future<void> deleteSession(List<String> itemIds) async {
     if (itemIds.isEmpty) return;
     final repo = ref.read(searchHistoryRepositoryProvider);
+    final snapshotStore = ref.read(localSearchSnapshotStoreProvider);
     for (final id in itemIds) {
+      final existing = await repo.getById(id);
       await repo.delete(id);
+      if (existing != null) {
+        await snapshotStore.deleteSearchSnapshot(
+          query: existing.query,
+          mode: existing.mode,
+        );
+      }
     }
   }
 

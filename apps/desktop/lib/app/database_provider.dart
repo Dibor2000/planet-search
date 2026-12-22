@@ -94,3 +94,13 @@ final translationCacheRepositoryProvider =
 final patentCacheRepositoryProvider = Provider<PatentCacheRepository>((ref) {
   return DriftPatentCacheRepository(ref.watch(appDatabaseProvider));
 });
+
+/// Provides the local snapshot store for offline favorite patents and recent
+/// search result snapshots.
+final localSearchSnapshotStoreProvider =
+    Provider<LocalSearchSnapshotStore>((ref) {
+  return LocalSearchSnapshotStore(
+    cacheRepository: ref.watch(patentCacheRepositoryProvider),
+    settingsRepository: ref.watch(settingsRepositoryProvider),
+  );
+});
