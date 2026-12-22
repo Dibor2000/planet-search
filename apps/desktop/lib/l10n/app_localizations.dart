@@ -1499,6 +1499,48 @@ abstract class AppLocalizations {
   /// **'например, gpt-4o-mini, deepseek-chat, claude-3-5-haiku-latest'**
   String get settingsAiModelPlaceholder;
 
+  /// No description provided for @settingsAiFetchModelsButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Найти модели'**
+  String get settingsAiFetchModelsButton;
+
+  /// No description provided for @settingsAiFetchingModels.
+  ///
+  /// In ru, this message translates to:
+  /// **'Анализ моделей провайдера...'**
+  String get settingsAiFetchingModels;
+
+  /// No description provided for @settingsAiModelsFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Найдено моделей: {count}'**
+  String settingsAiModelsFound(int count);
+
+  /// No description provided for @settingsAiModelsSelectLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите найденную модель'**
+  String get settingsAiModelsSelectLabel;
+
+  /// No description provided for @settingsAiModelsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Провайдер не вернул подходящих текстовых моделей. Вы можете указать модель вручную ниже.'**
+  String get settingsAiModelsEmpty;
+
+  /// No description provided for @settingsAiModelsNeedCredentials.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сначала укажите корректную ссылку провайдера и API-ключ, чтобы найти доступные модели.'**
+  String get settingsAiModelsNeedCredentials;
+
+  /// No description provided for @settingsAiModelsError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось получить список моделей от провайдера ({error}). Вы можете указать модель вручную.'**
+  String settingsAiModelsError(String error);
+
   /// No description provided for @settingsAiProviderSaveButton.
   ///
   /// In ru, this message translates to:

@@ -331,5 +331,151 @@ void main() {
         isNull,
       );
     });
+
+    test('resolveModelsUri resolves endpoints across all supported protocols', () {
+      expect(
+        CustomAiProvider.resolveModelsUri(
+          Uri.parse('https://api.openai.com/v1'),
+          protocol: AiApiProtocol.openAiCompatible,
+          apiKey: 'k',
+        ).toString(),
+        'https://api.openai.com/v1/models',
+      );
+      expect(
+        CustomAiProvider.resolveModelsUri(
+          Uri.parse('https://api.openai.com/v1/chat/completions'),
+          protocol: AiApiProtocol.openAiCompatible,
+          apiKey: 'k',
+        ).toString(),
+        'https://api.openai.com/v1/models',
+      );
+      expect(
+        CustomAiProvider.resolveModelsUri(
+          Uri.parse('https://api.deepseek.com'),
+          protocol: AiApiProtocol.openAiCompatible,
+          apiKey: 'k',
+        ).toString(),
+        'https://api.deepseek.com/v1/models',
+      );
+      expect(
+        CustomAiProvider.resolveModelsUri(
+          Uri.parse('https://openrouter.ai/api/v1'),
+          protocol: AiApiProtocol.openAiCompatible,
+          apiKey: 'k',
+        ).toString(),
+        'https://openrouter.ai/api/v1/models',
+      );
+      expect(
+        CustomAiProvider.resolveModelsUri(
+          Uri.parse('https://api.anthropic.com/v1/messages'),
+          protocol: AiApiProtocol.anthropic,
+          apiKey: 'k',
+        ).toString(),
+        'https://api.anthropic.com/v1/models',
+      );
+      expect(
+        CustomAiProvider.resolveModelsUri(
+          Uri.parse('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent'),
+          protocol: AiApiProtocol.googleGenerateContent,
+          apiKey: 'g-key',
+        ).toString(),
+        'https://generativelanguage.googleapis.com/v1beta/models?key=g-key',
+      );
+    });
+
+    test('listModels parses OpenAI, Anthropic, and generateContent responses and filters non-chat models', () async {
+      final requests = <http.Request>[];
+      final mockHttp = MockClient((request) async {
+        requests.add(request);
+        if (request.url.host.contains('anthropic.com')) {
+          return http.Response(
+            jsonEncode(<String, Object?>{
+              'data': <Map<String, String>>[
+                <String, String>{
+                  'id': 'claude-3-5-haiku-latest',
+                  'display_name': 'Claude 3.5 Haiku',
+                },
+              ],
+            }),
+            200,
+          );
+        }
+        if (request.url.host.contains('generativelanguage.googleapis.com')) {
+          return http.Response(
+            jsonEncode(<String, Object?>{
+              'models': <Map<String, Object?>>[
+                <String, Object?>{
+                  'name': 'models/gemini-2.5-flash',
+                  'displayName': 'Gemini 2.5 Flash',
+                  'supportedGenerationMethods': <String>['generateContent'],
+                },
+                <String, Object?>{
+                  'name': 'models/text-embedding-004',
+                  'displayName': 'Embedding 004',
+                  'supportedGenerationMethods': <String>['embedContent'],
+                },
+              ],
+            }),
+            200,
+          );
+        }
+        if (request.headers['Authorization'] == 'Bearer bad-key') {
+          return http.Response('unauthorized', 401);
+        }
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'data': <Map<String, String>>[
+              <String, String>{'id': 'whisper-1', 'owned_by': 'openai'},
+              <String, String>{'id': 'text-embedding-3-small', 'owned_by': 'openai'},
+              <String, String>{'id': 'dall-e-3', 'owned_by': 'openai'},
+              <String, String>{'id': 'gpt-4o-mini', 'owned_by': 'openai'},
+              <String, String>{'id': 'gpt-4.1', 'owned_by': 'openai'},
+              <String, String>{'id': 'GPT-4O-MINI', 'owned_by': 'openai'},
+            ],
+          }),
+          200,
+        );
+      });
+
+      final client = ResilientHttpClient(client: mockHttp, maxRetries: 0);
+
+      final openAi = CustomAiProvider(
+        baseUrl: 'https://api.openai.com/v1',
+        apiKey: 'ok-key',
+        httpClient: client,
+      );
+      final openAiModels = await openAi.listModels();
+      expect(openAiModels.map((m) => m.id).toList(), <String>['gpt-4.1', 'gpt-4o-mini']);
+      expect(requests.last.headers['Authorization'], 'Bearer ok-key');
+
+      final anthropic = CustomAiProvider(
+        baseUrl: 'https://api.anthropic.com',
+        apiKey: 'ant-key',
+        httpClient: client,
+      );
+      final antModels = await anthropic.listModels();
+      expect(antModels.single.id, 'claude-3-5-haiku-latest');
+      expect(antModels.single.label, 'Claude 3.5 Haiku (claude-3-5-haiku-latest)');
+      expect(requests.last.headers['x-api-key'], 'ant-key');
+      expect(requests.last.headers['anthropic-version'], '2023-06-01');
+
+      final gen = CustomAiProvider(
+        baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+        apiKey: 'g-key',
+        httpClient: client,
+      );
+      final genModels = await gen.listModels();
+      expect(genModels.map((m) => m.id).toList(), <String>['gemini-2.5-flash']);
+
+      final failing = CustomAiProvider(
+        baseUrl: 'https://api.openai.com/v1',
+        apiKey: 'bad-key',
+        httpClient: client,
+      );
+      expect(
+        () => failing.listModels(),
+        throwsA(isA<ProviderException>().having((e) => e.statusCode, 'statusCode', 401)),
+      );
+    });
   });
 }

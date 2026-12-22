@@ -782,6 +782,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'e.g. gpt-4o-mini, deepseek-chat, claude-3-5-haiku-latest';
 
   @override
+  String get settingsAiFetchModelsButton => 'Detect models';
+
+  @override
+  String get settingsAiFetchingModels => 'Checking provider models...';
+
+  @override
+  String settingsAiModelsFound(int count) {
+    return 'Available models: $count';
+  }
+
+  @override
+  String get settingsAiModelsSelectLabel => 'Select a detected model';
+
+  @override
+  String get settingsAiModelsEmpty =>
+      'The provider returned no compatible chat models. You can enter a model name manually below.';
+
+  @override
+  String get settingsAiModelsNeedCredentials =>
+      'Enter a valid provider URL and API key first to detect available models.';
+
+  @override
+  String settingsAiModelsError(String error) {
+    return 'Could not fetch models from provider ($error). You can still enter a model name manually.';
+  }
+
+  @override
   String get settingsAiProviderSaveButton => 'Save';
 
   @override

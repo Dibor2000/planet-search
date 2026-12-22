@@ -234,6 +234,27 @@
   "settingsAiApiKeyLabel": "API Key",
   "settingsAiModelLabel": "Model (optional)",
   "settingsAiModelPlaceholder": "e.g. gpt-4o-mini, deepseek-chat, claude-3-5-haiku-latest",
+  "settingsAiFetchModelsButton": "Detect models",
+  "settingsAiFetchingModels": "Checking provider models...",
+  "settingsAiModelsFound": "Available models: {count}",
+  "@settingsAiModelsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsAiModelsSelectLabel": "Select a detected model",
+  "settingsAiModelsEmpty": "The provider returned no compatible chat models. You can enter a model name manually below.",
+  "settingsAiModelsNeedCredentials": "Enter a valid provider URL and API key first to detect available models.",
+  "settingsAiModelsError": "Could not fetch models from provider ({error}). You can still enter a model name manually.",
+  "@settingsAiModelsError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "settingsAiProviderSaveButton": "Save",
   "settingsAiProviderSavedMessage": "AI provider settings saved and active for search.",
   "settingsAiTasksTitle": "AI-assisted tasks",

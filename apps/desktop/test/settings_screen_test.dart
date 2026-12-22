@@ -385,6 +385,102 @@ void main() {
   );
 
   testWidgets(
+    'Custom AI model discovery fetches available models, allows selecting a model, persists selection, and handles errors cleanly',
+    (tester) async {
+      await configureViewport(tester, const Size(1280, 900));
+      final db = await createReadyDb(tester);
+
+      String? capturedUrl;
+      String? capturedKey;
+      var shouldFail = false;
+
+      await openSettings(
+        tester,
+        db,
+        switchToEnglish: true,
+        extraOverrides: [
+          aiModelsFetcherProvider.overrideWithValue(
+            ({required String providerUrl, required String apiKey}) async {
+              capturedUrl = providerUrl;
+              capturedKey = apiKey;
+              if (shouldFail) {
+                throw const ProviderException(
+                  'AI provider returned HTTP 401',
+                  providerId: CustomAiProvider.providerId,
+                  statusCode: 401,
+                );
+              }
+              return const <AiProviderModelInfo>[
+                AiProviderModelInfo(id: 'deepseek-chat', displayName: 'DeepSeek Chat'),
+                AiProviderModelInfo(id: 'deepseek-reasoner', displayName: 'DeepSeek Reasoner'),
+              ];
+            },
+          ),
+        ],
+      );
+
+      final byokChip = find.byKey(const Key('settings_ai_mode_byok'));
+      await tapWithScroll(tester, byokChip);
+
+      final urlField = find.byKey(const Key('settings_ai_provider_url_field'));
+      final apiKeyField = find.byKey(const Key('settings_ai_api_key_field'));
+      final modelField = find.byKey(const Key('settings_ai_model_field'));
+      final detectButton =
+          find.byKey(const Key('settings_fetch_ai_models_button'));
+
+      await tester.enterText(urlField, 'https://api.deepseek.com/v1');
+      await tester.enterText(apiKeyField, 'sk-ds-test-999');
+
+      // 1. Detect models succeeds, auto-selects default model, and shows dropdown.
+      await tapWithScroll(tester, detectButton);
+      expect(capturedUrl, 'https://api.deepseek.com/v1');
+      expect(capturedKey, 'sk-ds-test-999');
+      expect(find.byKey(const Key('settings_ai_models_count_text')), findsOneWidget);
+      expect(tester.widget<TextField>(modelField).controller!.text, 'deepseek-chat');
+
+      final dropdown = find.byType(DropdownButtonFormField<String>);
+      expect(dropdown, findsOneWidget);
+      await tester.ensureVisible(dropdown);
+      await tester.pumpAndSettle();
+      await tester.tap(dropdown);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('DeepSeek Reasoner (deepseek-reasoner)').last);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<TextField>(modelField).controller!.text,
+        'deepseek-reasoner',
+      );
+
+      await tapWithScroll(
+        tester,
+        find.byKey(const Key('settings_save_ai_provider_button')),
+      );
+      expect(
+        find.byKey(const Key('settings_ai_provider_saved_banner')),
+        findsOneWidget,
+      );
+
+      final container = ProviderContainer(
+        overrides: [appDatabaseProvider.overrideWithValue(db)],
+      );
+      addTearDown(container.dispose);
+      final persisted = await container.read(settingsControllerProvider.future);
+      expect(persisted.aiProviderModel, 'deepseek-reasoner');
+
+      // 2. Fetch failure shows clean banner without crashing.
+      shouldFail = true;
+      await tapWithScroll(tester, detectButton);
+      expect(
+        find.byKey(const Key('settings_ai_models_error_banner')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('HTTP 401'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'Clear History and Clear Cache require confirmation and clear SQLite repositories',
     (tester) async {
       await configureViewport(tester, const Size(1280, 900));

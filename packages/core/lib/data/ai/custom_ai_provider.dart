@@ -40,6 +40,27 @@ class AiRerankScore {
   final String explanation;
 }
 
+/// Model metadata returned when querying a provider's model list endpoint.
+@immutable
+class AiProviderModelInfo {
+  const AiProviderModelInfo({
+    required this.id,
+    this.displayName,
+    this.ownedBy,
+  });
+
+  final String id;
+  final String? displayName;
+  final String? ownedBy;
+
+  String get label =>
+      (displayName != null &&
+              displayName!.trim().isNotEmpty &&
+              displayName!.trim() != id)
+          ? '${displayName!.trim()} ($id)'
+          : id;
+}
+
 /// Wire protocol family detected for a user-supplied AI endpoint URL.
 enum AiApiProtocol {
   openAiCompatible,
@@ -202,6 +223,195 @@ class CustomAiProvider implements SearchAiProvider {
         params['key'] = apiKey.trim();
         return base.replace(path: targetPath, queryParameters: params);
     }
+  }
+
+  /// Resolves the provider's model-discovery (`GET /models`) endpoint [Uri].
+  static Uri resolveModelsUri(
+    Uri base, {
+    required AiApiProtocol protocol,
+    required String apiKey,
+  }) {
+    final cleanPath = _stripTrailingSlash(base.path);
+    final lowerPath = cleanPath.toLowerCase();
+    switch (protocol) {
+      case AiApiProtocol.openAiCompatible:
+      case AiApiProtocol.openAiResponses:
+        var prefix = cleanPath;
+        if (lowerPath.endsWith('/chat/completions')) {
+          prefix = cleanPath.substring(
+            0,
+            cleanPath.length - '/chat/completions'.length,
+          );
+        } else if (lowerPath.endsWith('/responses')) {
+          prefix = cleanPath.substring(
+            0,
+            cleanPath.length - '/responses'.length,
+          );
+        }
+        prefix = _stripTrailingSlash(prefix);
+        final String targetPath;
+        if (prefix.toLowerCase().endsWith('/models')) {
+          targetPath = prefix;
+        } else if (prefix.isEmpty) {
+          targetPath = '/v1/models';
+        } else {
+          targetPath = '$prefix/models';
+        }
+        return base.replace(path: targetPath);
+      case AiApiProtocol.anthropic:
+        var prefix = cleanPath;
+        if (lowerPath.endsWith('/messages')) {
+          prefix = cleanPath.substring(
+            0,
+            cleanPath.length - '/messages'.length,
+          );
+        }
+        prefix = _stripTrailingSlash(prefix);
+        final String targetPath;
+        if (prefix.toLowerCase().endsWith('/models')) {
+          targetPath = prefix;
+        } else if (prefix.toLowerCase().endsWith('/v1')) {
+          targetPath = '$prefix/models';
+        } else {
+          targetPath = '$prefix/v1/models';
+        }
+        return base.replace(path: targetPath);
+      case AiApiProtocol.googleGenerateContent:
+        var prefix = cleanPath;
+        final modelsIdx = lowerPath.indexOf('/models/');
+        if (modelsIdx != -1) {
+          prefix = cleanPath.substring(0, modelsIdx);
+        }
+        prefix = _stripTrailingSlash(prefix);
+        final String targetPath;
+        if (prefix.isEmpty) {
+          targetPath = '/v1beta/models';
+        } else if (prefix.toLowerCase().endsWith('/models')) {
+          targetPath = prefix;
+        } else {
+          targetPath = '$prefix/models';
+        }
+        final params = Map<String, String>.from(base.queryParameters);
+        params['key'] = apiKey.trim();
+        return base.replace(path: targetPath, queryParameters: params);
+    }
+  }
+
+  static final RegExp _nonChatModelPattern = RegExp(
+    r'(whisper|tts|dall-e|embedding|moderation|imagen|veo|sora|realtime|transcribe|audio|rerank|babbage-002|davinci-002)',
+    caseSensitive: false,
+  );
+
+  /// Queries the configured provider for available models and returns a sorted,
+  /// deduplicated list of chat/text-capable [AiProviderModelInfo] entries.
+  Future<List<AiProviderModelInfo>> listModels({
+    CancellationToken? cancelToken,
+  }) async {
+    final trimmedUrl = baseUrl.trim();
+    final trimmedKey = apiKey.trim();
+    if (!isValidProviderUrl(trimmedUrl)) {
+      throw const ProviderAuthException(
+        'AI provider URL is not configured or invalid',
+        providerId: providerId,
+      );
+    }
+    if (trimmedKey.isEmpty) {
+      throw const ProviderAuthException(
+        'AI provider API key is not configured',
+        providerId: providerId,
+      );
+    }
+
+    final baseUri = Uri.parse(trimmedUrl);
+    final protocol = detectProtocol(baseUri);
+    final modelsUri = resolveModelsUri(
+      baseUri,
+      protocol: protocol,
+      apiKey: trimmedKey,
+    );
+
+    final headers = <String, String>{
+      'Accept': 'application/json',
+      if (protocol == AiApiProtocol.openAiCompatible ||
+          protocol == AiApiProtocol.openAiResponses)
+        'Authorization': 'Bearer $trimmedKey',
+      if (protocol == AiApiProtocol.anthropic) ...<String, String>{
+        'x-api-key': trimmedKey,
+        'anthropic-version': '2023-06-01',
+      },
+    };
+
+    final response = await _http.get(
+      modelsUri,
+      headers: headers,
+      cancelToken: cancelToken,
+    );
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw ProviderException(
+        'AI provider returned HTTP ${response.statusCode}',
+        providerId: providerId,
+        statusCode: response.statusCode,
+      );
+    }
+
+    final decoded = jsonDecode(
+      utf8.decode(response.bodyBytes, allowMalformed: true),
+    );
+    List<dynamic>? rawList;
+    if (decoded is List) {
+      rawList = decoded;
+    } else if (decoded is Map) {
+      if (decoded['data'] is List) {
+        rawList = decoded['data'] as List<dynamic>;
+      } else if (decoded['models'] is List) {
+        rawList = decoded['models'] as List<dynamic>;
+      }
+    }
+    if (rawList == null || rawList.isEmpty) {
+      return const <AiProviderModelInfo>[];
+    }
+
+    final seen = <String>{};
+    final allModels = <AiProviderModelInfo>[];
+    for (final entry in rawList) {
+      if (entry is! Map) continue;
+      if (protocol == AiApiProtocol.googleGenerateContent) {
+        final methods = entry['supportedGenerationMethods'];
+        if (methods is List && !methods.contains('generateContent')) {
+          continue;
+        }
+      }
+      var id = (entry['id'] ?? entry['name'] ?? '').toString().trim();
+      if (id.isEmpty) continue;
+      if (id.startsWith('models/')) {
+        id = id.substring('models/'.length);
+      }
+      if (!seen.add(id.toLowerCase())) continue;
+
+      final rawDisplay =
+          (entry['display_name'] ?? entry['displayName'])?.toString().trim();
+      final rawOwnedBy =
+          (entry['owned_by'] ?? entry['ownedBy'])?.toString().trim();
+
+      allModels.add(
+        AiProviderModelInfo(
+          id: id,
+          displayName:
+              (rawDisplay != null && rawDisplay.isNotEmpty) ? rawDisplay : null,
+          ownedBy:
+              (rawOwnedBy != null && rawOwnedBy.isNotEmpty) ? rawOwnedBy : null,
+        ),
+      );
+    }
+
+    final chatModels = allModels
+        .where((m) => !_nonChatModelPattern.hasMatch(m.id))
+        .toList(growable: false);
+    final result = (chatModels.isNotEmpty ? chatModels : allModels)
+        .toList(growable: true)
+      ..sort((a, b) => a.id.toLowerCase().compareTo(b.id.toLowerCase()));
+    return List<AiProviderModelInfo>.unmodifiable(result);
   }
 
   @override

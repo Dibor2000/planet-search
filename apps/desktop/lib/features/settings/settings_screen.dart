@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:patent_search_core/patent_search_core.dart';
 
 import '../../app/auth_controller.dart';
+import '../../app/search_providers.dart';
 import '../../app/theme_controller.dart';
 import '../../design_system/design_system.dart';
 import '../../l10n/app_localizations.dart';
@@ -199,6 +200,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                 onSelectMode: settingsController.setAiMode,
                                 onSaveAiProviderConfig:
                                     settingsController.saveAiProviderConfig,
+                                onFetchModels:
+                                    ref.read(aiModelsFetcherProvider),
                                 onTaskTranslationChanged:
                                     settingsController.setAiTaskTranslation,
                                 onTaskSearchChanged:
@@ -1422,6 +1425,7 @@ class _AiSectionContent extends StatefulWidget {
     required this.settings,
     required this.onSelectMode,
     required this.onSaveAiProviderConfig,
+    required this.onFetchModels,
     required this.onTaskTranslationChanged,
     required this.onTaskSearchChanged,
   });
@@ -1433,6 +1437,7 @@ class _AiSectionContent extends StatefulWidget {
     required String apiKey,
     String model,
   }) onSaveAiProviderConfig;
+  final AiModelsFetcher onFetchModels;
   final ValueChanged<bool> onTaskTranslationChanged;
   final ValueChanged<bool> onTaskSearchChanged;
 
@@ -1447,6 +1452,10 @@ class _AiSectionContentState extends State<_AiSectionContent> {
   String? _urlError;
   bool _isSaving = false;
   bool _showSavedBanner = false;
+  List<AiProviderModelInfo> _discoveredModels = const <AiProviderModelInfo>[];
+  bool _isFetchingModels = false;
+  String? _modelsError;
+  bool _modelsFetchedOnce = false;
 
   @override
   void initState() {
@@ -1517,6 +1526,71 @@ class _AiSectionContentState extends State<_AiSectionContent> {
     } finally {
       if (mounted) {
         setState(() => _isSaving = false);
+      }
+    }
+  }
+
+  Future<void> _handleFetchModels(AppLocalizations l10n) async {
+    if (_isFetchingModels) return;
+    final trimmedUrl = _providerUrlController.text.trim();
+    final trimmedKey = _apiKeyController.text.trim();
+    if (!CustomAiProvider.isValidProviderUrl(trimmedUrl)) {
+      setState(() {
+        _urlError = l10n.settingsAiProviderUrlInvalid;
+        _modelsError = null;
+        _modelsFetchedOnce = false;
+      });
+      return;
+    }
+    if (trimmedKey.isEmpty) {
+      setState(() {
+        _urlError = null;
+        _modelsError = l10n.settingsAiModelsNeedCredentials;
+        _modelsFetchedOnce = false;
+      });
+      return;
+    }
+
+    setState(() {
+      _urlError = null;
+      _modelsError = null;
+      _isFetchingModels = true;
+      _showSavedBanner = false;
+    });
+
+    try {
+      final models = await widget.onFetchModels(
+        providerUrl: trimmedUrl,
+        apiKey: trimmedKey,
+      );
+      if (!mounted) return;
+      final currentModel = _modelController.text.trim();
+      if (models.isNotEmpty && currentModel.isEmpty) {
+        final preferred = CustomAiProvider.resolveDefaultModel(
+          Uri.parse(trimmedUrl),
+        );
+        final match = models.where((m) => m.id == preferred);
+        _modelController.text =
+            match.isNotEmpty ? match.first.id : models.first.id;
+      }
+      setState(() {
+        _discoveredModels = models;
+        _modelsFetchedOnce = true;
+        _modelsError = models.isEmpty ? l10n.settingsAiModelsEmpty : null;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      final details = error is ProviderException
+          ? error.message
+          : error.toString().replaceFirst('Exception: ', '');
+      setState(() {
+        _discoveredModels = const <AiProviderModelInfo>[];
+        _modelsFetchedOnce = true;
+        _modelsError = l10n.settingsAiModelsError(details);
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _isFetchingModels = false);
       }
     }
   }
@@ -1622,8 +1696,17 @@ class _AiSectionContentState extends State<_AiSectionContent> {
                             autocorrect: false,
                             enableSuggestions: false,
                             onChanged: (_) {
-                              if (_urlError != null) {
-                                setState(() => _urlError = null);
+                              if (_urlError != null ||
+                                  _discoveredModels.isNotEmpty ||
+                                  _modelsFetchedOnce ||
+                                  _modelsError != null) {
+                                setState(() {
+                                  _urlError = null;
+                                  _discoveredModels =
+                                      const <AiProviderModelInfo>[];
+                                  _modelsFetchedOnce = false;
+                                  _modelsError = null;
+                                });
                               }
                             },
                             decoration: InputDecoration(
@@ -1646,11 +1729,128 @@ class _AiSectionContentState extends State<_AiSectionContent> {
                             ),
                           ),
                           SizedBox(height: spacing.sm),
+                          Wrap(
+                            spacing: spacing.sm,
+                            runSpacing: spacing.xs,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              AppButton(
+                                key: const Key(
+                                  'settings_fetch_ai_models_button',
+                                ),
+                                label: _isFetchingModels
+                                    ? l10n.settingsAiFetchingModels
+                                    : l10n.settingsAiFetchModelsButton,
+                                variant: AppButtonVariant.secondary,
+                                size: AppButtonSize.sm,
+                                icon: Icons.manage_search_rounded,
+                                isLoading: _isFetchingModels,
+                                onPressed: _isFetchingModels
+                                    ? null
+                                    : () => _handleFetchModels(l10n),
+                              ),
+                              if (_modelsFetchedOnce &&
+                                  _discoveredModels.isNotEmpty)
+                                Text(
+                                  l10n.settingsAiModelsFound(
+                                    _discoveredModels.length,
+                                  ),
+                                  key: const Key(
+                                    'settings_ai_models_count_text',
+                                  ),
+                                  style: textTheme.bodySmall?.copyWith(
+                                    color: colors.statusActive,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                            ],
+                          ),
+                          if (_modelsError != null) ...[
+                            SizedBox(height: spacing.sm),
+                            Container(
+                              key: const Key(
+                                'settings_ai_models_error_banner',
+                              ),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: spacing.md,
+                                vertical: spacing.sm,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.surface,
+                                borderRadius: BorderRadius.circular(radii.md),
+                                border: Border.all(color: colors.border),
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.info_outline_rounded,
+                                    size: 16,
+                                    color: colors.textSecondary,
+                                  ),
+                                  SizedBox(width: spacing.sm),
+                                  Expanded(
+                                    child: Text(
+                                      _modelsError!,
+                                      style: textTheme.bodySmall?.copyWith(
+                                        color: colors.textSecondary,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                          if (_discoveredModels.isNotEmpty) ...[
+                            SizedBox(height: spacing.sm),
+                            Builder(
+                              builder: (context) {
+                                final currentModel =
+                                    _modelController.text.trim();
+                                final selectedValue = _discoveredModels
+                                        .any((m) => m.id == currentModel)
+                                    ? currentModel
+                                    : null;
+                                return DropdownButtonFormField<String>(
+                                  key: ValueKey<String>(
+                                    'settings_ai_model_dropdown_${selectedValue ?? ''}_${_discoveredModels.length}',
+                                  ),
+                                  initialValue: selectedValue,
+                                  isExpanded: true,
+                                  decoration: InputDecoration(
+                                    labelText: l10n.settingsAiModelsSelectLabel,
+                                    isDense: true,
+                                  ),
+                                  items: _discoveredModels
+                                      .map(
+                                        (m) => DropdownMenuItem<String>(
+                                          value: m.id,
+                                          child: Text(
+                                            m.label,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      )
+                                      .toList(growable: false),
+                                  onChanged: (value) {
+                                    if (value == null) return;
+                                    setState(() {
+                                      _modelController.text = value;
+                                      _showSavedBanner = false;
+                                    });
+                                  },
+                                );
+                              },
+                            ),
+                          ],
+                          SizedBox(height: spacing.sm),
                           TextField(
                             key: const Key('settings_ai_model_field'),
                             controller: _modelController,
                             autocorrect: false,
                             enableSuggestions: false,
+                            onChanged: (_) => setState(() {
+                              _showSavedBanner = false;
+                            }),
                             decoration: InputDecoration(
                               labelText: l10n.settingsAiModelLabel,
                               hintText: l10n.settingsAiModelPlaceholder,

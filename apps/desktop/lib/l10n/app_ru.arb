@@ -633,6 +633,27 @@
   "settingsAiApiKeyLabel": "API-ключ",
   "settingsAiModelLabel": "Модель (необязательно)",
   "settingsAiModelPlaceholder": "например, gpt-4o-mini, deepseek-chat, claude-3-5-haiku-latest",
+  "settingsAiFetchModelsButton": "Найти модели",
+  "settingsAiFetchingModels": "Анализ моделей провайдера...",
+  "settingsAiModelsFound": "Найдено моделей: {count}",
+  "@settingsAiModelsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsAiModelsSelectLabel": "Выберите найденную модель",
+  "settingsAiModelsEmpty": "Провайдер не вернул подходящих текстовых моделей. Вы можете указать модель вручную ниже.",
+  "settingsAiModelsNeedCredentials": "Сначала укажите корректную ссылку провайдера и API-ключ, чтобы найти доступные модели.",
+  "settingsAiModelsError": "Не удалось получить список моделей от провайдера ({error}). Вы можете указать модель вручную.",
+  "@settingsAiModelsError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "settingsAiProviderSaveButton": "Сохранить",
   "settingsAiProviderSavedMessage": "Настройки ИИ-провайдера сохранены и активны для поиска.",
   "settingsAiTasksTitle": "Задачи ИИ",

@@ -782,6 +782,33 @@ class AppLocalizationsRu extends AppLocalizations {
       'например, gpt-4o-mini, deepseek-chat, claude-3-5-haiku-latest';
 
   @override
+  String get settingsAiFetchModelsButton => 'Найти модели';
+
+  @override
+  String get settingsAiFetchingModels => 'Анализ моделей провайдера...';
+
+  @override
+  String settingsAiModelsFound(int count) {
+    return 'Найдено моделей: $count';
+  }
+
+  @override
+  String get settingsAiModelsSelectLabel => 'Выберите найденную модель';
+
+  @override
+  String get settingsAiModelsEmpty =>
+      'Провайдер не вернул подходящих текстовых моделей. Вы можете указать модель вручную ниже.';
+
+  @override
+  String get settingsAiModelsNeedCredentials =>
+      'Сначала укажите корректную ссылку провайдера и API-ключ, чтобы найти доступные модели.';
+
+  @override
+  String settingsAiModelsError(String error) {
+    return 'Не удалось получить список моделей от провайдера ($error). Вы можете указать модель вручную.';
+  }
+
+  @override
   String get settingsAiProviderSaveButton => 'Сохранить';
 
   @override

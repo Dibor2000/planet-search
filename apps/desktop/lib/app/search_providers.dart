@@ -67,6 +67,24 @@ final patentDictionaryProvider = FutureProvider<PatentDictionary>((ref) async {
   );
 });
 
+/// Callback signature for querying available models from a user-supplied AI provider.
+typedef AiModelsFetcher = Future<List<AiProviderModelInfo>> Function({
+  required String providerUrl,
+  required String apiKey,
+});
+
+/// Provides the injectable [AiModelsFetcher] backed by [CustomAiProvider.listModels].
+final aiModelsFetcherProvider = Provider<AiModelsFetcher>((ref) {
+  return ({required String providerUrl, required String apiKey}) async {
+    final provider = CustomAiProvider(baseUrl: providerUrl, apiKey: apiKey);
+    try {
+      return await provider.listModels();
+    } finally {
+      provider.close();
+    }
+  };
+});
+
 /// Provides the local query analysis, translation, classification, and ranking service,
 /// optionally enhanced with a user-configured AI provider (BYOK) when enabled in Settings.
 final queryPreparationServiceProvider =
