@@ -2267,6 +2267,12 @@ abstract class AppLocalizations {
   /// **'Перевести на RU'**
   String get patentDetailTranslateToRu;
 
+  /// No description provided for @patentDetailAiTranslate.
+  ///
+  /// In ru, this message translates to:
+  /// **'ИИ-перевод'**
+  String get patentDetailAiTranslate;
+
   /// No description provided for @patentDetailShowOriginal.
   ///
   /// In ru, this message translates to:
@@ -2278,6 +2284,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Машинный перевод'**
   String get patentDetailMachineTranslationBadge;
+
+  /// No description provided for @patentDetailAiTranslationBadge.
+  ///
+  /// In ru, this message translates to:
+  /// **'ИИ-перевод'**
+  String get patentDetailAiTranslationBadge;
+
+  /// No description provided for @patentDetailAiNotConfigured.
+  ///
+  /// In ru, this message translates to:
+  /// **'Чтобы использовать ИИ-перевод, укажите ссылку провайдера и API-ключ в разделе «Настройки → ИИ → Свой API-ключ».'**
+  String get patentDetailAiNotConfigured;
+
+  /// No description provided for @patentDetailOpenSettingsAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки'**
+  String get patentDetailOpenSettingsAction;
 
   /// No description provided for @patentDetailTranslatingBlock.
   ///

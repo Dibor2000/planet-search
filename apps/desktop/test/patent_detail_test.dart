@@ -794,4 +794,177 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'AI Translate button prompts to configure Settings when no AI provider is set',
+    (tester) async {
+      await _configureViewport(tester);
+      final db = await _createReadyDb(tester);
+      final richPatent = _buildRichPatent();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            appDatabaseProvider.overrideWithValue(db),
+            patentProvidersProvider.overrideWith(
+              (ref) async => <PatentProvider>[_FakePatentProvider(richPatent)],
+            ),
+            aiPatentTranslatorProvider.overrideWithValue(null),
+          ],
+          child: MaterialApp(
+            locale: const Locale('en'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            theme: AppTheme.light(),
+            home: PatentDetailScreen(
+              args: PatentDetailRouteArgs(patent: richPatent),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('patent_ai_translate_button')));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.textContaining('Settings -> AI -> Own API key'),
+        findsOneWidget,
+      );
+      expect(find.text('Settings'), findsOneWidget);
+      expect(
+        find.byKey(const Key('patent_machine_translation_badge')),
+        findsNothing,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'AI Translate translates blocks progressively, caches per mode, and switches between Machine and AI cleanly even when language metadata is mislabeled',
+    (tester) async {
+      await _configureViewport(tester);
+      final db = await _createReadyDb(tester);
+
+      // Mislabeled as 'ru' despite English title/abstract.
+      const mislabeledPatent = Patent(
+        id: 'fake:MISLABELED-1',
+        source: 'fake_patent_provider',
+        number: 'US9999999B2',
+        country: 'US',
+        title: 'Solid-state battery cathode',
+        abstract: 'High-capacity lithium cathode material for electric vehicles.',
+        claims: '1. A cathode comprising nickel and cobalt.',
+        language: 'ru',
+        status: PatentStatus.active,
+      );
+
+      final aiCalls = <String>[];
+      final fakeMachineBackend = _ControlledTranslationBackend(
+        onTranslate: (texts) async =>
+            texts.map((t) => 'MT:$t').toList(growable: false),
+      );
+      final machineService = OfflineTranslatorService(
+        primaryBackend: fakeMachineBackend,
+        fallbackTranslator: GlossaryTranslator(
+          dictionary: PatentDictionary.fromJsonStrings(
+            glossaryJson: '{}',
+            synonymsEnJson: '{}',
+            synonymsRuJson: '{}',
+            ipcCpcJson: '{}',
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            appDatabaseProvider.overrideWithValue(db),
+            patentProvidersProvider.overrideWith(
+              (ref) async => <PatentProvider>[
+                _FakePatentProvider(mislabeledPatent),
+              ],
+            ),
+            offlineTranslatorProvider.overrideWith((ref) async {
+              ref.onDispose(() => unawaited(machineService.dispose()));
+              return machineService;
+            }),
+            aiPatentTranslatorProvider.overrideWithValue(
+              ({
+                required String text,
+                required String sourceLang,
+                required String targetLang,
+                required String sectionName,
+                CancellationToken? cancelToken,
+              }) async {
+                aiCalls.add('$sourceLang->$targetLang:$sectionName');
+                return 'AI[$sectionName]: $text';
+              },
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('en'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            theme: AppTheme.light(),
+            home: const PatentDetailScreen(
+              args: PatentDetailRouteArgs(patent: mislabeledPatent),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // 1. Trigger AI translation.
+      await tester.tap(find.byKey(const Key('patent_ai_translate_button')));
+      await _pumpUntilFound(
+        tester,
+        find.text('AI[title]: Solid-state battery cathode', findRichText: true),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('AI translation'), findsOneWidget);
+      expect(
+        find.textContaining('AI[abstract]: High-capacity', findRichText: true),
+        findsOneWidget,
+      );
+      expect(aiCalls, contains('en->ru:title'));
+      expect(aiCalls, contains('en->ru:abstract'));
+      expect(aiCalls, contains('en->ru:claims'));
+
+      final callsAfterFirstAi = aiCalls.length;
+
+      // 2. Switch to Machine translation -> shows Machine translation badge and MT text.
+      await tester.tap(find.byKey(const Key('patent_translate_toggle')));
+      await _pumpUntilFound(
+        tester,
+        find.text('MT:Solid-state battery cathode', findRichText: true),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Machine translation'), findsOneWidget);
+
+      // 3. Switch back to AI translation -> served from in-memory AI map without re-calling AI.
+      await tester.tap(find.byKey(const Key('patent_ai_translate_button')));
+      await tester.pumpAndSettle();
+      expect(find.text('AI translation'), findsOneWidget);
+      expect(
+        find.text('AI[title]: Solid-state battery cathode', findRichText: true),
+        findsOneWidget,
+      );
+      expect(aiCalls.length, callsAfterFirstAi);
+
+      // 4. Toggle AI button again -> returns to original text.
+      await tester.tap(find.byKey(const Key('patent_ai_translate_button')));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('patent_machine_translation_badge')),
+        findsNothing,
+      );
+      expect(
+        find.text('Solid-state battery cathode', findRichText: true),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

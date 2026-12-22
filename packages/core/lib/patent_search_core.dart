@@ -69,6 +69,7 @@ export 'services/translation/ctranslate2_ffi_backend.dart';
 export 'services/translation/language_pack.dart';
 export 'services/translation/language_pack_manager.dart';
 export 'services/translation/offline_translator_service.dart';
+export 'services/translation/online_translation_backend.dart';
 export 'services/translation/text_protection.dart';
 export 'services/translation/translation_backend.dart';
 export 'services/updates/update_service.dart';

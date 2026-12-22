@@ -1227,10 +1227,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get patentDetailTranslateToRu => 'Translate to RU';
 
   @override
+  String get patentDetailAiTranslate => 'AI Translate';
+
+  @override
   String get patentDetailShowOriginal => 'Original';
 
   @override
   String get patentDetailMachineTranslationBadge => 'Machine translation';
+
+  @override
+  String get patentDetailAiTranslationBadge => 'AI translation';
+
+  @override
+  String get patentDetailAiNotConfigured =>
+      'Configure your AI provider URL and API key in Settings -> AI -> Own API key to use AI translation.';
+
+  @override
+  String get patentDetailOpenSettingsAction => 'Settings';
 
   @override
   String get patentDetailTranslatingBlock => 'Translating...';

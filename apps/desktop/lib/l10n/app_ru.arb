@@ -912,8 +912,12 @@
     }
   },
   "patentDetailTranslateToRu": "Перевести на RU",
+  "patentDetailAiTranslate": "ИИ-перевод",
   "patentDetailShowOriginal": "Оригинал",
   "patentDetailMachineTranslationBadge": "Машинный перевод",
+  "patentDetailAiTranslationBadge": "ИИ-перевод",
+  "patentDetailAiNotConfigured": "Чтобы использовать ИИ-перевод, укажите ссылку провайдера и API-ключ в разделе «Настройки → ИИ → Свой API-ключ».",
+  "patentDetailOpenSettingsAction": "Настройки",
   "patentDetailTranslatingBlock": "Перевод...",
   "patentDetailTranslationError": "Ошибка перевода: {message}",
   "@patentDetailTranslationError": {

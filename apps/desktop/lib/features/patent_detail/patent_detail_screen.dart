@@ -104,6 +104,24 @@ class _PatentDetailScreenState extends ConsumerState<PatentDetailScreen> {
     }
   }
 
+  Future<void> _handleToggleAiTranslation(
+    PatentDetailController controller,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final started = await controller.toggleAiTranslation();
+    if (!started && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.patentDetailAiNotConfigured),
+          action: SnackBarAction(
+            label: l10n.patentDetailOpenSettingsAction,
+            onPressed: () => context.go('/settings'),
+          ),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -139,8 +157,10 @@ class _PatentDetailScreenState extends ConsumerState<PatentDetailScreen> {
               onOpenSource: () => _handleOpenSource(controller),
               onDownloadPdf: () => _handleDownloadPdf(detailState, controller),
               onToggleTranslation: () => controller.setTranslationEnabled(
-                !detailState.isTranslationEnabled,
+                !detailState.isMachineTranslationActive,
               ),
+              onToggleAiTranslation: () =>
+                  _handleToggleAiTranslation(controller),
             ),
             if (detailState.isLoadingDetails)
               const LinearProgressIndicator(
@@ -198,6 +218,7 @@ class _PatentDetailScreenState extends ConsumerState<PatentDetailScreen> {
                               children: <Widget>[
                                 _MachineTranslationBadge(
                                   isTranslating: detailState.isTranslating,
+                                  isAi: detailState.isAiTranslationActive,
                                 ),
                                 if (detailState.translationError != null)
                                   Text(
@@ -357,6 +378,7 @@ class _PatentDetailTopBar extends StatelessWidget {
     required this.onOpenSource,
     required this.onDownloadPdf,
     required this.onToggleTranslation,
+    required this.onToggleAiTranslation,
   });
 
   final Patent patent;
@@ -367,6 +389,7 @@ class _PatentDetailTopBar extends StatelessWidget {
   final VoidCallback onOpenSource;
   final VoidCallback onDownloadPdf;
   final VoidCallback onToggleTranslation;
+  final VoidCallback onToggleAiTranslation;
 
   @override
   Widget build(BuildContext context) {
@@ -506,15 +529,27 @@ class _PatentDetailTopBar extends StatelessWidget {
               ),
               AppButton(
                 key: const Key('patent_translate_toggle'),
-                label: detailState.isTranslationEnabled
+                label: detailState.isMachineTranslationActive
                     ? l10n.patentDetailShowOriginal
                     : l10n.patentDetailTranslateToRu,
-                variant: detailState.isTranslationEnabled
+                variant: detailState.isMachineTranslationActive
                     ? AppButtonVariant.primary
                     : AppButtonVariant.secondary,
                 size: AppButtonSize.sm,
                 icon: Icons.translate_rounded,
                 onPressed: onToggleTranslation,
+              ),
+              AppButton(
+                key: const Key('patent_ai_translate_button'),
+                label: detailState.isAiTranslationActive
+                    ? l10n.patentDetailShowOriginal
+                    : l10n.patentDetailAiTranslate,
+                variant: detailState.isAiTranslationActive
+                    ? AppButtonVariant.primary
+                    : AppButtonVariant.secondary,
+                size: AppButtonSize.sm,
+                icon: Icons.auto_awesome_rounded,
+                onPressed: onToggleAiTranslation,
               ),
             ],
           ),
@@ -827,9 +862,13 @@ class _DocumentSection extends StatelessWidget {
 }
 
 class _MachineTranslationBadge extends StatelessWidget {
-  const _MachineTranslationBadge({required this.isTranslating});
+  const _MachineTranslationBadge({
+    required this.isTranslating,
+    this.isAi = false,
+  });
 
   final bool isTranslating;
+  final bool isAi;
 
   @override
   Widget build(BuildContext context) {
@@ -854,13 +893,15 @@ class _MachineTranslationBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Icon(
-            Icons.translate_rounded,
+            isAi ? Icons.auto_awesome_rounded : Icons.translate_rounded,
             size: 14,
             color: colors.accent,
           ),
           SizedBox(width: spacing.xs + 2),
           Text(
-            l10n.patentDetailMachineTranslationBadge,
+            isAi
+                ? l10n.patentDetailAiTranslationBadge
+                : l10n.patentDetailMachineTranslationBadge,
             style: textTheme.labelMedium?.copyWith(
               color: colors.accent,
               fontWeight: FontWeight.w600,

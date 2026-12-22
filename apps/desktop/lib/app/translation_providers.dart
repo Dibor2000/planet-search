@@ -7,6 +7,7 @@ import 'package:patent_search_core/patent_search_core.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../features/settings/settings_controller.dart';
 import 'database_provider.dart';
 import 'search_providers.dart';
 
@@ -40,8 +41,9 @@ final languagePackManagerProvider =
   return manager;
 });
 
-/// Provides the [OfflineTranslatorService] wired with [CTranslate2FfiBackend],
-/// [GlossaryTranslator] fallback, [TranslationCacheRepository], and
+/// Provides the [OfflineTranslatorService] wired with a hybrid primary backend
+/// ([CTranslate2FfiBackend] -> [OnlineMachineTranslationBackend]),
+/// [GlossaryTranslator] offline fallback, [TranslationCacheRepository], and
 /// [PatentDictionary].
 final offlineTranslatorProvider =
     FutureProvider<OfflineTranslatorService>((ref) async {
@@ -49,7 +51,11 @@ final offlineTranslatorProvider =
   final dictionary = await ref.watch(patentDictionaryProvider.future);
   final cacheRepository = ref.watch(translationCacheRepositoryProvider);
 
-  final primaryBackend = CTranslate2FfiBackend(packManager: packManager);
+  final offlineNmt = CTranslate2FfiBackend(packManager: packManager);
+  final onlineMt = OnlineMachineTranslationBackend();
+  final primaryBackend = CompositeTranslationBackend(
+    backends: <TranslationBackend>[offlineNmt, onlineMt],
+  );
   final fallbackTranslator = GlossaryTranslator(dictionary: dictionary);
 
   final service = OfflineTranslatorService(
@@ -63,4 +69,79 @@ final offlineTranslatorProvider =
     unawaited(service.dispose());
   });
   return service;
+});
+
+/// Callback signature for AI-assisted patent document block translation.
+typedef AiPatentBlockTranslator = Future<String> Function({
+  required String text,
+  required String sourceLang,
+  required String targetLang,
+  required String sectionName,
+  CancellationToken? cancelToken,
+});
+
+/// Provides an optional cached [AiPatentBlockTranslator] backed by the user's
+/// configured custom AI provider (`Settings -> AI -> Own API key`), or `null`
+/// when BYOK AI credentials are not configured.
+final aiPatentTranslatorProvider = Provider<AiPatentBlockTranslator?>((ref) {
+  final settings = ref.watch(settingsControllerProvider).valueOrNull;
+  if (settings == null || settings.aiMode != AiMode.byok) {
+    return null;
+  }
+
+  final aiUrl = settings.aiProviderUrl.trim();
+  final aiKey = settings.aiProviderApiKey.trim();
+  if (!CustomAiProvider.isValidProviderUrl(aiUrl) || aiKey.isEmpty) {
+    return null;
+  }
+
+  final aiModel = settings.aiProviderModel.trim();
+  final provider = CustomAiProvider(
+    baseUrl: aiUrl,
+    apiKey: aiKey,
+    model: aiModel,
+  );
+  ref.onDispose(provider.close);
+
+  final effectiveModel = aiModel.isNotEmpty
+      ? aiModel
+      : CustomAiProvider.resolveDefaultModel(Uri.parse(aiUrl));
+  final engineKey = 'custom_ai_translator:$effectiveModel';
+  final cacheRepo = ref.watch(translationCacheRepositoryProvider);
+
+  return ({
+    required String text,
+    required String sourceLang,
+    required String targetLang,
+    required String sectionName,
+    CancellationToken? cancelToken,
+  }) async {
+    final sourceHash = OfflineTranslatorService.computeSourceHash(text);
+    final cached = await cacheRepo.lookup(
+      sourceHash: sourceHash,
+      sourceLang: sourceLang,
+      targetLang: targetLang,
+      engine: engineKey,
+    );
+    if (cached != null) {
+      return cached.translatedText;
+    }
+
+    final translated = await provider.translatePatentText(
+      text: text,
+      sourceLang: sourceLang,
+      targetLang: targetLang,
+      sectionName: sectionName,
+      cancelToken: cancelToken,
+    );
+    await cacheRepo.put(
+      sourceHash: sourceHash,
+      sourceLang: sourceLang,
+      targetLang: targetLang,
+      sourceText: text,
+      translatedText: translated,
+      engine: engineKey,
+    );
+    return translated;
+  };
 });

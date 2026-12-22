@@ -41,6 +41,12 @@ enum PatentTranslationBlock {
   description,
 }
 
+/// Translation engine mode displayed in the patent detail view.
+enum PatentTranslationMode {
+  machine,
+  ai,
+}
+
 /// Immutable view state for [PatentDetailController].
 @immutable
 class PatentDetailState {
@@ -51,7 +57,9 @@ class PatentDetailState {
     this.isFavorite = false,
     this.isTogglingFavorite = false,
     this.isTranslationEnabled = false,
-    this.translatedBlocks = const <PatentTranslationBlock, String>{},
+    this.translationMode = PatentTranslationMode.machine,
+    this.machineTranslatedBlocks = const <PatentTranslationBlock, String>{},
+    this.aiTranslatedBlocks = const <PatentTranslationBlock, String>{},
     this.activeTranslatingBlock,
     this.translationError,
     this.isDownloadingPdf = false,
@@ -66,7 +74,9 @@ class PatentDetailState {
   final bool isFavorite;
   final bool isTogglingFavorite;
   final bool isTranslationEnabled;
-  final Map<PatentTranslationBlock, String> translatedBlocks;
+  final PatentTranslationMode translationMode;
+  final Map<PatentTranslationBlock, String> machineTranslatedBlocks;
+  final Map<PatentTranslationBlock, String> aiTranslatedBlocks;
   final PatentTranslationBlock? activeTranslatingBlock;
   final String? translationError;
   final bool isDownloadingPdf;
@@ -74,7 +84,16 @@ class PatentDetailState {
   final String? savedPdfPath;
   final String? pdfError;
 
+  Map<PatentTranslationBlock, String> get translatedBlocks =>
+      translationMode == PatentTranslationMode.ai
+          ? aiTranslatedBlocks
+          : machineTranslatedBlocks;
+
   bool get showMachineTranslationBadge => isTranslationEnabled;
+  bool get isAiTranslationActive =>
+      isTranslationEnabled && translationMode == PatentTranslationMode.ai;
+  bool get isMachineTranslationActive =>
+      isTranslationEnabled && translationMode == PatentTranslationMode.machine;
   bool get isTranslating => activeTranslatingBlock != null;
 
   bool isBlockTranslating(PatentTranslationBlock block) =>
@@ -117,7 +136,9 @@ class PatentDetailState {
     bool? isFavorite,
     bool? isTogglingFavorite,
     bool? isTranslationEnabled,
-    Map<PatentTranslationBlock, String>? translatedBlocks,
+    PatentTranslationMode? translationMode,
+    Map<PatentTranslationBlock, String>? machineTranslatedBlocks,
+    Map<PatentTranslationBlock, String>? aiTranslatedBlocks,
     PatentTranslationBlock? activeTranslatingBlock,
     bool clearActiveTranslatingBlock = false,
     String? translationError,
@@ -136,7 +157,10 @@ class PatentDetailState {
       isFavorite: isFavorite ?? this.isFavorite,
       isTogglingFavorite: isTogglingFavorite ?? this.isTogglingFavorite,
       isTranslationEnabled: isTranslationEnabled ?? this.isTranslationEnabled,
-      translatedBlocks: translatedBlocks ?? this.translatedBlocks,
+      translationMode: translationMode ?? this.translationMode,
+      machineTranslatedBlocks:
+          machineTranslatedBlocks ?? this.machineTranslatedBlocks,
+      aiTranslatedBlocks: aiTranslatedBlocks ?? this.aiTranslatedBlocks,
       activeTranslatingBlock: clearActiveTranslatingBlock
           ? null
           : (activeTranslatingBlock ?? this.activeTranslatingBlock),
@@ -360,10 +384,15 @@ class PatentDetailController
     }
   }
 
-  /// Instantly switches the UI between original text and Russian translation,
-  /// translating uncached blocks progressively in the background when enabled.
+  /// Returns `true` when an AI provider URL and key are configured for AI translation.
+  bool get canUseAiTranslation => ref.read(aiPatentTranslatorProvider) != null;
+
+  /// Instantly switches the UI between original text and Russian machine
+  /// translation, translating uncached blocks progressively in the background.
   void setTranslationEnabled(bool enabled) {
-    if (_isDisposed || state.isTranslationEnabled == enabled) return;
+    if (_isDisposed) return;
+    if (enabled && state.isMachineTranslationActive) return;
+    if (!enabled && !state.isTranslationEnabled) return;
 
     _translationGeneration++;
     _translationCancelToken?.cancel();
@@ -371,6 +400,8 @@ class PatentDetailController
 
     state = state.copyWith(
       isTranslationEnabled: enabled,
+      translationMode:
+          enabled ? PatentTranslationMode.machine : state.translationMode,
       clearActiveTranslatingBlock: true,
       clearTranslationError: true,
     );
@@ -380,6 +411,35 @@ class PatentDetailController
     }
   }
 
+  /// Toggles Russian translation powered by the user's configured AI provider.
+  /// Returns `false` when no AI provider URL/API key is configured in Settings.
+  Future<bool> toggleAiTranslation() async {
+    if (_isDisposed) return false;
+    if (state.isAiTranslationActive) {
+      setTranslationEnabled(false);
+      return true;
+    }
+
+    final aiTranslator = ref.read(aiPatentTranslatorProvider);
+    if (aiTranslator == null) {
+      return false;
+    }
+
+    _translationGeneration++;
+    _translationCancelToken?.cancel();
+    _translationCancelToken = null;
+
+    state = state.copyWith(
+      isTranslationEnabled: true,
+      translationMode: PatentTranslationMode.ai,
+      clearActiveTranslatingBlock: true,
+      clearTranslationError: true,
+    );
+
+    unawaited(_translateRemainingBlocks(_translationGeneration));
+    return true;
+  }
+
   Future<void> _translateRemainingBlocks(int generation) async {
     if (_isDisposed ||
         generation != _translationGeneration ||
@@ -387,6 +447,7 @@ class PatentDetailController
       return;
     }
 
+    final mode = state.translationMode;
     final token = CancellationToken();
     _translationCancelToken = token;
 
@@ -395,7 +456,9 @@ class PatentDetailController
       final sourceLang = _resolveSourceLanguage(patent);
       if (sourceLang == 'ru') {
         final identityMap = Map<PatentTranslationBlock, String>.from(
-          state.translatedBlocks,
+          mode == PatentTranslationMode.ai
+              ? state.aiTranslatedBlocks
+              : state.machineTranslatedBlocks,
         );
         for (final block in _blockOrder) {
           final text = _blockSourceText(patent, block);
@@ -404,12 +467,77 @@ class PatentDetailController
           }
         }
         if (!_isDisposed && generation == _translationGeneration) {
+          final immutable =
+              Map<PatentTranslationBlock, String>.unmodifiable(identityMap);
+          state = mode == PatentTranslationMode.ai
+              ? state.copyWith(
+                  aiTranslatedBlocks: immutable,
+                  clearActiveTranslatingBlock: true,
+                )
+              : state.copyWith(
+                  machineTranslatedBlocks: immutable,
+                  clearActiveTranslatingBlock: true,
+                );
+        }
+        return;
+      }
+
+      if (mode == PatentTranslationMode.ai) {
+        final aiTranslator = ref.read(aiPatentTranslatorProvider);
+        if (aiTranslator == null) {
+          if (!_isDisposed && generation == _translationGeneration) {
+            state = state.copyWith(clearActiveTranslatingBlock: true);
+          }
+          return;
+        }
+
+        for (final block in _blockOrder) {
+          if (_isDisposed ||
+              generation != _translationGeneration ||
+              !state.isTranslationEnabled ||
+              token.isCancelled) {
+            return;
+          }
+
+          final sourceText = _blockSourceText(state.patent, block);
+          if (sourceText == null || sourceText.trim().isEmpty) {
+            continue;
+          }
+          if (state.aiTranslatedBlocks.containsKey(block)) {
+            continue;
+          }
+
           state = state.copyWith(
-            translatedBlocks: Map<PatentTranslationBlock, String>.unmodifiable(
-              identityMap,
-            ),
-            clearActiveTranslatingBlock: true,
+            activeTranslatingBlock: block,
+            clearTranslationError: true,
           );
+
+          final translated = await aiTranslator(
+            text: sourceText,
+            sourceLang: sourceLang,
+            targetLang: 'ru',
+            sectionName: block.name,
+            cancelToken: token,
+          );
+
+          if (_isDisposed ||
+              generation != _translationGeneration ||
+              !state.isTranslationEnabled ||
+              token.isCancelled) {
+            return;
+          }
+
+          final updated = Map<PatentTranslationBlock, String>.from(
+            state.aiTranslatedBlocks,
+          )..[block] = translated;
+          state = state.copyWith(
+            aiTranslatedBlocks:
+                Map<PatentTranslationBlock, String>.unmodifiable(updated),
+          );
+        }
+
+        if (!_isDisposed && generation == _translationGeneration) {
+          state = state.copyWith(clearActiveTranslatingBlock: true);
         }
         return;
       }
@@ -434,7 +562,7 @@ class PatentDetailController
         if (sourceText == null || sourceText.trim().isEmpty) {
           continue;
         }
-        if (state.translatedBlocks.containsKey(block)) {
+        if (state.machineTranslatedBlocks.containsKey(block)) {
           continue;
         }
 
@@ -458,10 +586,10 @@ class PatentDetailController
         }
 
         final updated = Map<PatentTranslationBlock, String>.from(
-          state.translatedBlocks,
+          state.machineTranslatedBlocks,
         )..[block] = translated;
         state = state.copyWith(
-          translatedBlocks:
+          machineTranslatedBlocks:
               Map<PatentTranslationBlock, String>.unmodifiable(updated),
         );
       }
@@ -591,11 +719,34 @@ class PatentDetailController
   }
 
   static String _resolveSourceLanguage(Patent patent) {
-    final raw = patent.language.trim().toLowerCase();
-    if (raw.isNotEmpty && raw != 'unknown' && raw != 'und') {
-      return raw;
+    final normalized = _normalizeLangCode(patent.language);
+    final sample = '${patent.title} ${patent.abstract ?? ''}'.trim();
+    final detected = sample.isNotEmpty
+        ? const LanguageDetector().detectPrimary(sample, fallback: 'en')
+        : 'en';
+
+    if (normalized.isEmpty ||
+        normalized == 'unknown' ||
+        normalized == 'und' ||
+        normalized == 'mixed') {
+      return detected;
     }
-    return const LanguageDetector().detectPrimary(patent.title, fallback: 'en');
+
+    // Some sources tag foreign-language titles/abstracts as 'ru' (e.g. Russian
+    // metadata wrapper around an English paper). Trust script detection there.
+    if (normalized == 'ru' && detected != 'ru') {
+      return detected;
+    }
+
+    return normalized;
+  }
+
+  static String _normalizeLangCode(String raw) {
+    final lower = raw.trim().toLowerCase().replaceAll('_', '-');
+    if (lower.isEmpty) return '';
+    if (lower.startsWith('zh')) return 'zh';
+    final dash = lower.indexOf('-');
+    return dash > 0 ? lower.substring(0, dash) : lower;
   }
 
   static String? _blockSourceText(Patent patent, PatentTranslationBlock block) {

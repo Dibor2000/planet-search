@@ -1231,10 +1231,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get patentDetailTranslateToRu => 'Перевести на RU';
 
   @override
+  String get patentDetailAiTranslate => 'ИИ-перевод';
+
+  @override
   String get patentDetailShowOriginal => 'Оригинал';
 
   @override
   String get patentDetailMachineTranslationBadge => 'Машинный перевод';
+
+  @override
+  String get patentDetailAiTranslationBadge => 'ИИ-перевод';
+
+  @override
+  String get patentDetailAiNotConfigured =>
+      'Чтобы использовать ИИ-перевод, укажите ссылку провайдера и API-ключ в разделе «Настройки → ИИ → Свой API-ключ».';
+
+  @override
+  String get patentDetailOpenSettingsAction => 'Настройки';
 
   @override
   String get patentDetailTranslatingBlock => 'Перевод...';

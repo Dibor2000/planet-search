@@ -513,8 +513,12 @@
     }
   },
   "patentDetailTranslateToRu": "Translate to RU",
+  "patentDetailAiTranslate": "AI Translate",
   "patentDetailShowOriginal": "Original",
   "patentDetailMachineTranslationBadge": "Machine translation",
+  "patentDetailAiTranslationBadge": "AI translation",
+  "patentDetailAiNotConfigured": "Configure your AI provider URL and API key in Settings -> AI -> Own API key to use AI translation.",
+  "patentDetailOpenSettingsAction": "Settings",
   "patentDetailTranslatingBlock": "Translating...",
   "patentDetailTranslationError": "Translation error: {message}",
   "@patentDetailTranslationError": {

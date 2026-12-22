@@ -43,6 +43,9 @@ class OfflineTranslatorService implements Translator {
 
   static const String serviceEngineId = 'offline_patent_translator';
 
+  /// Computes the SHA-256 hex cache key for a source text block.
+  static String computeSourceHash(String text) => _sha256Hex(text);
+
   final TranslationBackend _primaryBackend;
   final GlossaryTranslator _fallbackTranslator;
   final TranslationCacheRepository? _cacheRepository;

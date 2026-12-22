@@ -477,5 +477,48 @@ void main() {
         throwsA(isA<ProviderException>().having((e) => e.statusCode, 'statusCode', 401)),
       );
     });
+
+    test('translatePatentText chunks long sections and strips markdown fences', () async {
+      final calls = <http.Request>[];
+      final mockHttp = MockClient((request) async {
+        calls.add(request);
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'choices': <Map<String, Object?>>[
+              <String, Object?>{
+                'message': <String, String>{
+                  'content': '```\nПереведённый фрагмент ${calls.length}\n```',
+                },
+              },
+            ],
+          }),
+          200,
+          headers: const <String, String>{
+            'content-type': 'application/json; charset=utf-8',
+          },
+        );
+      });
+
+      final provider = CustomAiProvider(
+        baseUrl: 'https://api.openai.com/v1',
+        apiKey: 'sk-test-tr',
+        httpClient: ResilientHttpClient(client: mockHttp, maxRetries: 0),
+      );
+      final source = '${'Paragraph one. ' * 20}\n\n${'Paragraph two. ' * 20}';
+      final translated = await provider.translatePatentText(
+        text: source,
+        sourceLang: 'en',
+        targetLang: 'ru',
+        sectionName: 'abstract',
+        maxChunkChars: 320,
+      );
+      expect(calls.length, 2);
+      expect(translated, 'Переведённый фрагмент 1\n\nПереведённый фрагмент 2');
+      final body = jsonDecode(calls.first.body) as Map<String, dynamic>;
+      final prompt =
+          ((body['messages'] as List).first as Map)['content'] as String;
+      expect(prompt, contains('abstract'));
+      expect(prompt, contains('from "en" to "ru"'));
+    });
   });
 }

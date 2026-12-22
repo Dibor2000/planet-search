@@ -463,6 +463,124 @@ class CustomAiProvider implements SearchAiProvider {
     );
   }
 
+  /// Translates a patent document section into [targetLang] using the configured
+  /// AI provider, preserving patent numbers, claim numbering, figure references,
+  /// and formulas. Long sections are chunked along paragraph/line boundaries.
+  Future<String> translatePatentText({
+    required String text,
+    required String sourceLang,
+    required String targetLang,
+    String? sectionName,
+    CancellationToken? cancelToken,
+    int maxChunkChars = 3500,
+  }) async {
+    final trimmedUrl = baseUrl.trim();
+    final trimmedKey = apiKey.trim();
+    if (!isValidProviderUrl(trimmedUrl)) {
+      throw const ProviderAuthException(
+        'AI provider URL is not configured or invalid',
+        providerId: providerId,
+      );
+    }
+    if (trimmedKey.isEmpty) {
+      throw const ProviderAuthException(
+        'AI provider API key is not configured',
+        providerId: providerId,
+      );
+    }
+
+    final normalized = text.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
+    if (normalized.trim().isEmpty) {
+      return text;
+    }
+
+    final baseUri = Uri.parse(trimmedUrl);
+    final protocol = detectProtocol(baseUri);
+    final chunks = _splitTranslationChunks(normalized, maxChunkChars);
+    final sectionLabel = (sectionName != null && sectionName.trim().isNotEmpty)
+        ? ' (${sectionName.trim()})'
+        : '';
+    final translatedParts = <String>[];
+
+    for (final chunk in chunks) {
+      if (cancelToken?.isCancelled == true) {
+        throw const ProviderCancelledException('AI translation cancelled.');
+      }
+      if (chunk.trim().isEmpty) {
+        translatedParts.add(chunk);
+        continue;
+      }
+
+      final prompt = '''
+You are a professional technical patent translator.
+Translate the following patent text$sectionLabel from "$sourceLang" to "$targetLang".
+Preserve all patent numbers, claim numbering, figure references, chemical/mathematical formulas, and line breaks.
+Return ONLY the translated text without commentary, introductions, or markdown fences.
+
+Text:
+$chunk''';
+
+      final response = await _postPrompt(
+        baseUri: baseUri,
+        protocol: protocol,
+        prompt: prompt,
+        expectJson: false,
+        temperature: 0.1,
+        cancelToken: cancelToken,
+      );
+      final rawText = _extractText(response, protocol);
+      if (rawText == null || rawText.trim().isEmpty) {
+        throw const ProviderException(
+          'AI provider returned an empty or blocked translation',
+          providerId: providerId,
+        );
+      }
+      translatedParts.add(_stripJsonFences(rawText).trim());
+    }
+
+    return translatedParts.join('\n\n');
+  }
+
+  static List<String> _splitTranslationChunks(String text, int maxLen) {
+    if (text.length <= maxLen) {
+      return <String>[text];
+    }
+    final paragraphs = text.split('\n\n');
+    final chunks = <String>[];
+    final current = StringBuffer();
+
+    void flush() {
+      final value = current.toString().trim();
+      if (value.isNotEmpty) {
+        chunks.add(value);
+      }
+      current.clear();
+    }
+
+    for (final para in paragraphs) {
+      if (para.length > maxLen) {
+        flush();
+        final lines = para.split('\n');
+        for (final line in lines) {
+          if (current.length + line.length + 1 > maxLen && current.isNotEmpty) {
+            flush();
+          }
+          if (current.isNotEmpty) current.write('\n');
+          current.write(line);
+        }
+        flush();
+        continue;
+      }
+      if (current.length + para.length + 2 > maxLen && current.isNotEmpty) {
+        flush();
+      }
+      if (current.isNotEmpty) current.write('\n\n');
+      current.write(para);
+    }
+    flush();
+    return chunks.isEmpty ? <String>[text] : chunks;
+  }
+
   @override
   Future<AiQueryRefinement?> refineAndTranslateQuery(
     String rawQuery, {
