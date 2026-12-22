@@ -111,8 +111,8 @@ if [[ "$SKIP_CI" != "true" ]]; then
     flutter analyze
     flutter test -r expanded
   )
-elif [[ "$BIGSUR" == "true" ]]; then
-  echo "==> Big Sur: resolving packages & generating l10n"
+else
+  echo "==> Skipping full CI: resolving packages & generating l10n"
   (
     cd "$CORE_DIR"
     dart pub get

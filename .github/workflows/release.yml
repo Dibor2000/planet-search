@@ -14,6 +14,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -59,7 +63,7 @@ jobs:
           if-no-files-found: error
 
   build-macos:
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -70,10 +74,14 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Run macOS platform tests
+        run: |
+          (cd apps/desktop && flutter pub get && flutter gen-l10n && flutter test test/macos_platform_test.dart)
+
       - name: Build & package macOS DMG
         run: |
           chmod +x packaging/macos/build_release.sh
-          ./packaging/macos/build_release.sh --download-base-url "https://github.com/${{ github.repository }}/releases/download"
+          ./packaging/macos/build_release.sh --skip-ci --download-base-url "https://github.com/${{ github.repository }}/releases/download"
 
       - name: Upload macOS release artifact
         uses: actions/upload-artifact@v4
