@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:meta/meta.dart';
 
 import '../../domain/interfaces/ai_provider.dart';
 import '../../domain/interfaces/patent_provider.dart';
@@ -9,36 +8,13 @@ import '../../domain/models/patent.dart';
 import '../../logging/app_logger.dart';
 import '../providers/provider_exceptions.dart';
 import '../providers/resilient_http_client.dart';
+import 'custom_ai_provider.dart';
 
 /// Structured query refinement and multilingual translation returned by Gemini.
-@immutable
-class GeminiQueryRefinement {
-  const GeminiQueryRefinement({
-    this.exactPhrase,
-    this.translations = const <String, String>{},
-    this.ipcCodes = const <String>[],
-    this.synonyms = const <String>[],
-  });
-
-  final String? exactPhrase;
-  final Map<String, String> translations;
-  final List<String> ipcCodes;
-  final List<String> synonyms;
-}
+typedef GeminiQueryRefinement = AiQueryRefinement;
 
 /// Candidate patent relevance score and explanation returned by Gemini reranking.
-@immutable
-class GeminiRerankScore {
-  const GeminiRerankScore({
-    required this.patentId,
-    required this.score,
-    required this.explanation,
-  });
-
-  final String patentId;
-  final double score;
-  final String explanation;
-}
+typedef GeminiRerankScore = AiRerankScore;
 
 /// Google Gemini BYOK AI provider using the `generateContent` REST endpoint
 /// over [ResilientHttpClient].
@@ -46,7 +22,7 @@ class GeminiRerankScore {
 /// Search-time helper methods ([refineAndTranslateQuery], [rerankPatents])
 /// never throw on HTTP, network, safety-block, or JSON errors and instead return
 /// `null` so search cleanly falls back to local intelligence.
-class GeminiAiProvider implements AiProvider {
+class GeminiAiProvider implements SearchAiProvider {
   GeminiAiProvider({
     required this.apiKey,
     this.model = defaultModel,
@@ -132,6 +108,7 @@ class GeminiAiProvider implements AiProvider {
   /// Refines [rawQuery] into an optional canonical `exactPhrase`, native
   /// translations across [targetLanguages], predicted `ipcCodes`, and technical
   /// `synonyms`. Returns `null` cleanly on any failure or blocked response.
+  @override
   Future<GeminiQueryRefinement?> refineAndTranslateQuery(
     String rawQuery, {
     required List<String> targetLanguages,
@@ -228,6 +205,7 @@ Return a single JSON object with exactly these keys:
   /// Reranks up to 15 [candidates] for relevance against [rawQuery], returning
   /// scores in `0..100` with concise explanations in [responseLang].
   /// Returns `null` cleanly on any failure or blocked response.
+  @override
   Future<Map<String, GeminiRerankScore>?> rerankPatents(
     String rawQuery,
     List<Patent> candidates, {

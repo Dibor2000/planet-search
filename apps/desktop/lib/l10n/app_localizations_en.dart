@@ -739,7 +739,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAiModeDescription =>
-      'Local execution runs offline on your device. Own API key adds free cloud query expansion and semantic reranking; Cloud Subscription will arrive later.';
+      'Local execution runs offline on your device. Own API key lets you connect any compatible AI provider via URL and API key for query expansion and semantic reranking; Cloud Subscription will arrive later.';
 
   @override
   String get settingsAiModeLocal => 'Local';
@@ -755,21 +755,38 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cloud Subscription AI mode will be available in a future release';
 
   @override
-  String get settingsGeminiApiKeyTitle => 'AI Search API key';
+  String get settingsAiProviderTitle => 'Custom AI provider';
 
   @override
-  String get settingsGeminiApiKeyLabel => 'API Key';
+  String get settingsAiProviderHint =>
+      'Enter the API endpoint URL of any compatible AI provider (OpenAI-compatible API, OpenRouter, DeepSeek, Anthropic, local Ollama/LM Studio, etc.) and your API key. Your key is stored locally and excluded from .patdata exports.';
 
   @override
-  String get settingsGeminiApiKeyHint =>
-      'Get a free API key at aistudio.google.com/apikey. Stored locally and excluded from .patdata exports.';
+  String get settingsAiProviderUrlLabel => 'Provider URL';
 
   @override
-  String get settingsGeminiApiKeySaveButton => 'Save key';
+  String get settingsAiProviderUrlPlaceholder => 'https://api.openai.com/v1';
 
   @override
-  String get settingsGeminiApiKeySavedMessage =>
-      'API key saved and active for AI search.';
+  String get settingsAiProviderUrlInvalid =>
+      'Enter a valid http:// or https:// provider URL.';
+
+  @override
+  String get settingsAiApiKeyLabel => 'API Key';
+
+  @override
+  String get settingsAiModelLabel => 'Model (optional)';
+
+  @override
+  String get settingsAiModelPlaceholder =>
+      'e.g. gpt-4o-mini, deepseek-chat, claude-3-5-haiku-latest';
+
+  @override
+  String get settingsAiProviderSaveButton => 'Save';
+
+  @override
+  String get settingsAiProviderSavedMessage =>
+      'AI provider settings saved and active for search.';
 
   @override
   String get settingsAiTasksTitle => 'AI-assisted tasks';
@@ -1992,7 +2009,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsApiKeysGuideBody =>
-      'Most built-in sources work without API keys. Keys are only needed for official specialized registries and optional AI expansion:\n\n1. EPO OPS (European Patent Office — Consumer Key & Secret):\n• Sign up at developers.epo.org.\n• Open \"My Apps\" -> \"Add a new app\", enable OPS access.\n• Copy Consumer Key and Consumer Secret into the fields below.\n\n2. USPTO PatentsView:\n• Request a free API key at patentsview.org/apis/keyrequest.\n• Confirm your email and paste the issued key.\n\n3. USPTO ODP (Open Data Portal):\n• Register at data.uspto.gov (MyUSPTO account).\n• Generate an API key in your account developer/API settings.\n\n4. Rospatent / FIPS API:\n• Register on searchplatform.rospatent.gov.ru (or open API portal).\n• Copy your Bearer access token from your account cabinet.\n• Note: basic search also works without a token.\n\n5. AI search API key (optional, free tier):\n• Open aistudio.google.com/apikey, sign in, click \"Create API key\", and paste it under Settings -> AI -> Own API key.\n\nAll keys are stored strictly locally and excluded from .patdata exports.';
+      'Most built-in sources work without API keys. Keys are only needed for official specialized registries and optional AI expansion:\n\n1. EPO OPS (European Patent Office — Consumer Key & Secret):\n• Sign up at developers.epo.org.\n• Open \"My Apps\" -> \"Add a new app\", enable OPS access.\n• Copy Consumer Key and Consumer Secret into the fields below.\n\n2. USPTO PatentsView:\n• Request a free API key at patentsview.org/apis/keyrequest.\n• Confirm your email and paste the issued key.\n\n3. USPTO ODP (Open Data Portal):\n• Register at data.uspto.gov (MyUSPTO account).\n• Generate an API key in your account developer/API settings.\n\n4. Rospatent / FIPS API:\n• Register on searchplatform.rospatent.gov.ru (or open API portal).\n• Copy your Bearer access token from your account cabinet.\n• Note: basic search also works without a token.\n\n5. AI search provider (optional):\n• Under Settings -> AI -> Own API key, enter the API endpoint URL of any compatible provider (e.g., OpenAI-compatible API, OpenRouter, DeepSeek, Anthropic, or local Ollama/LM Studio), your API key, and optionally a model name.\n\nAll keys are stored strictly locally and excluded from .patdata exports.';
 
   @override
   String get settingsTermsOfUseButton => 'Terms of Use';

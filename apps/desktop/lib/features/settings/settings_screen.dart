@@ -197,8 +197,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                               child: _AiSectionContent(
                                 settings: settings,
                                 onSelectMode: settingsController.setAiMode,
-                                onSaveGeminiApiKey:
-                                    settingsController.saveGeminiApiKey,
+                                onSaveAiProviderConfig:
+                                    settingsController.saveAiProviderConfig,
                                 onTaskTranslationChanged:
                                     settingsController.setAiTaskTranslation,
                                 onTaskSearchChanged:
@@ -1421,14 +1421,18 @@ class _AiSectionContent extends StatefulWidget {
   const _AiSectionContent({
     required this.settings,
     required this.onSelectMode,
-    required this.onSaveGeminiApiKey,
+    required this.onSaveAiProviderConfig,
     required this.onTaskTranslationChanged,
     required this.onTaskSearchChanged,
   });
 
   final AppSettingsState settings;
   final ValueChanged<AiMode> onSelectMode;
-  final Future<void> Function(String key) onSaveGeminiApiKey;
+  final Future<void> Function({
+    required String providerUrl,
+    required String apiKey,
+    String model,
+  }) onSaveAiProviderConfig;
   final ValueChanged<bool> onTaskTranslationChanged;
   final ValueChanged<bool> onTaskSearchChanged;
 
@@ -1437,48 +1441,82 @@ class _AiSectionContent extends StatefulWidget {
 }
 
 class _AiSectionContentState extends State<_AiSectionContent> {
-  late final TextEditingController _geminiKeyController;
-  bool _isSavingGeminiKey = false;
-  bool _showGeminiSavedBanner = false;
+  late final TextEditingController _providerUrlController;
+  late final TextEditingController _apiKeyController;
+  late final TextEditingController _modelController;
+  String? _urlError;
+  bool _isSaving = false;
+  bool _showSavedBanner = false;
 
   @override
   void initState() {
     super.initState();
-    _geminiKeyController = TextEditingController(
-      text: widget.settings.geminiApiKey,
+    _providerUrlController = TextEditingController(
+      text: widget.settings.aiProviderUrl,
+    );
+    _apiKeyController = TextEditingController(
+      text: widget.settings.aiProviderApiKey,
+    );
+    _modelController = TextEditingController(
+      text: widget.settings.aiProviderModel,
     );
   }
 
   @override
   void didUpdateWidget(covariant _AiSectionContent oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.settings.geminiApiKey != widget.settings.geminiApiKey &&
-        _geminiKeyController.text != widget.settings.geminiApiKey) {
-      _geminiKeyController.text = widget.settings.geminiApiKey;
+    if (oldWidget.settings.aiProviderUrl != widget.settings.aiProviderUrl &&
+        _providerUrlController.text != widget.settings.aiProviderUrl) {
+      _providerUrlController.text = widget.settings.aiProviderUrl;
+    }
+    if (oldWidget.settings.aiProviderApiKey !=
+            widget.settings.aiProviderApiKey &&
+        _apiKeyController.text != widget.settings.aiProviderApiKey) {
+      _apiKeyController.text = widget.settings.aiProviderApiKey;
+    }
+    if (oldWidget.settings.aiProviderModel != widget.settings.aiProviderModel &&
+        _modelController.text != widget.settings.aiProviderModel) {
+      _modelController.text = widget.settings.aiProviderModel;
     }
   }
 
   @override
   void dispose() {
-    _geminiKeyController.dispose();
+    _providerUrlController.dispose();
+    _apiKeyController.dispose();
+    _modelController.dispose();
     super.dispose();
   }
 
-  Future<void> _handleSaveGeminiKey() async {
-    if (_isSavingGeminiKey) return;
+  Future<void> _handleSaveProviderConfig(AppLocalizations l10n) async {
+    if (_isSaving) return;
+    final trimmedUrl = _providerUrlController.text.trim();
+    if (trimmedUrl.isNotEmpty &&
+        !CustomAiProvider.isValidProviderUrl(trimmedUrl)) {
+      setState(() {
+        _urlError = l10n.settingsAiProviderUrlInvalid;
+        _showSavedBanner = false;
+      });
+      return;
+    }
     setState(() {
-      _isSavingGeminiKey = true;
-      _showGeminiSavedBanner = false;
+      _urlError = null;
+      _isSaving = true;
+      _showSavedBanner = false;
     });
     try {
-      await widget.onSaveGeminiApiKey(_geminiKeyController.text);
+      await widget.onSaveAiProviderConfig(
+        providerUrl: trimmedUrl,
+        apiKey: _apiKeyController.text,
+        model: _modelController.text,
+      );
       if (!mounted) return;
       setState(() {
-        _showGeminiSavedBanner = true;
+        _showSavedBanner = true;
       });
     } finally {
       if (mounted) {
-        setState(() => _isSavingGeminiKey = false);
+        setState(() => _isSaving = false);
       }
     }
   }
@@ -1551,7 +1589,7 @@ class _AiSectionContentState extends State<_AiSectionContent> {
             switchOutCurve: Curves.easeIn,
             child: settings.aiMode == AiMode.byok
                 ? Padding(
-                    key: const ValueKey<String>('settings_gemini_byok_card'),
+                    key: const ValueKey<String>('settings_ai_byok_card'),
                     padding: EdgeInsets.only(top: spacing.md),
                     child: Container(
                       padding: EdgeInsets.all(spacing.md),
@@ -1564,27 +1602,58 @@ class _AiSectionContentState extends State<_AiSectionContent> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Text(
-                            l10n.settingsGeminiApiKeyTitle,
+                            l10n.settingsAiProviderTitle,
                             style: textTheme.labelLarge?.copyWith(
                               color: colors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            l10n.settingsGeminiApiKeyHint,
+                            l10n.settingsAiProviderHint,
                             style: textTheme.bodySmall?.copyWith(
                               color: colors.textSecondary,
                             ),
                           ),
                           SizedBox(height: spacing.sm),
                           TextField(
-                            key: const Key('settings_gemini_api_key_field'),
-                            controller: _geminiKeyController,
+                            key: const Key('settings_ai_provider_url_field'),
+                            controller: _providerUrlController,
+                            keyboardType: TextInputType.url,
+                            autocorrect: false,
+                            enableSuggestions: false,
+                            onChanged: (_) {
+                              if (_urlError != null) {
+                                setState(() => _urlError = null);
+                              }
+                            },
+                            decoration: InputDecoration(
+                              labelText: l10n.settingsAiProviderUrlLabel,
+                              hintText: l10n.settingsAiProviderUrlPlaceholder,
+                              errorText: _urlError,
+                              isDense: true,
+                            ),
+                          ),
+                          SizedBox(height: spacing.sm),
+                          TextField(
+                            key: const Key('settings_ai_api_key_field'),
+                            controller: _apiKeyController,
                             obscureText: true,
                             enableSuggestions: false,
                             autocorrect: false,
                             decoration: InputDecoration(
-                              labelText: l10n.settingsGeminiApiKeyLabel,
+                              labelText: l10n.settingsAiApiKeyLabel,
+                              isDense: true,
+                            ),
+                          ),
+                          SizedBox(height: spacing.sm),
+                          TextField(
+                            key: const Key('settings_ai_model_field'),
+                            controller: _modelController,
+                            autocorrect: false,
+                            enableSuggestions: false,
+                            decoration: InputDecoration(
+                              labelText: l10n.settingsAiModelLabel,
+                              hintText: l10n.settingsAiModelPlaceholder,
                               isDense: true,
                             ),
                           ),
@@ -1593,23 +1662,23 @@ class _AiSectionContentState extends State<_AiSectionContent> {
                             alignment: Alignment.centerLeft,
                             child: AppButton(
                               key: const Key(
-                                'settings_save_gemini_api_key_button',
+                                'settings_save_ai_provider_button',
                               ),
-                              label: l10n.settingsGeminiApiKeySaveButton,
+                              label: l10n.settingsAiProviderSaveButton,
                               variant: AppButtonVariant.primary,
                               size: AppButtonSize.sm,
                               icon: Icons.key_rounded,
-                              isLoading: _isSavingGeminiKey,
-                              onPressed: _isSavingGeminiKey
+                              isLoading: _isSaving,
+                              onPressed: _isSaving
                                   ? null
-                                  : _handleSaveGeminiKey,
+                                  : () => _handleSaveProviderConfig(l10n),
                             ),
                           ),
-                          if (_showGeminiSavedBanner) ...[
+                          if (_showSavedBanner) ...[
                             SizedBox(height: spacing.sm),
                             Container(
                               key: const Key(
-                                'settings_gemini_api_key_saved_banner',
+                                'settings_ai_provider_saved_banner',
                               ),
                               padding: EdgeInsets.symmetric(
                                 horizontal: spacing.md,
@@ -1633,7 +1702,7 @@ class _AiSectionContentState extends State<_AiSectionContent> {
                                   SizedBox(width: spacing.sm),
                                   Expanded(
                                     child: Text(
-                                      l10n.settingsGeminiApiKeySavedMessage,
+                                      l10n.settingsAiProviderSavedMessage,
                                       style: textTheme.bodySmall?.copyWith(
                                         color: colors.statusActive,
                                         fontWeight: FontWeight.w500,
@@ -1649,7 +1718,7 @@ class _AiSectionContentState extends State<_AiSectionContent> {
                     ),
                   )
                 : const SizedBox.shrink(
-                    key: ValueKey<String>('settings_gemini_byok_hidden'),
+                    key: ValueKey<String>('settings_ai_byok_hidden'),
                   ),
           ),
         ),

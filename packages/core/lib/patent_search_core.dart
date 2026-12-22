@@ -1,6 +1,7 @@
 export 'package:drift/drift.dart' show LazyDatabase, QueryExecutor;
 export 'package:logging/logging.dart' show Level;
 
+export 'data/ai/custom_ai_provider.dart';
 export 'data/ai/gemini_ai_provider.dart';
 export 'data/db/app_database.dart';
 export 'data/providers/arxiv_patent_provider.dart';

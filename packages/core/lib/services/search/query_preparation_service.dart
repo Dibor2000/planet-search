@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import '../../data/ai/gemini_ai_provider.dart';
+import '../../data/ai/custom_ai_provider.dart';
 import '../../data/providers/federated_patent_search.dart';
 import '../../data/providers/provider_exceptions.dart';
 import '../../domain/interfaces/patent_provider.dart';
@@ -19,7 +19,7 @@ import 'search_progress.dart';
 import 'stemmer.dart';
 import 'text_normalizer.dart';
 
-/// Orchestrates the local search intelligence pipeline, optional Gemini AI
+/// Orchestrates the local search intelligence pipeline, optional BYOK AI
 /// refinement/reranking, and progressive multi-tier concurrent execution
 /// across [PatentProvider]s.
 class QueryPreparationService {
@@ -33,7 +33,7 @@ class QueryPreparationService {
     ProviderQueryBuilder queryBuilder = const ProviderQueryBuilder(),
     FamilyDeduplicator deduplicator = const FamilyDeduplicator(),
     PatentRanker? ranker,
-    GeminiAiProvider? aiProvider,
+    SearchAiProvider? aiProvider,
     FreeQueryTranslator? freeTranslator,
     List<String> targetLanguages = defaultTargetLanguages,
     MultilingualPatentTerms multilingualTerms = const MultilingualPatentTerms(),
@@ -94,14 +94,14 @@ class QueryPreparationService {
   final ProviderQueryBuilder _queryBuilder;
   final FamilyDeduplicator _deduplicator;
   final PatentRanker _ranker;
-  final GeminiAiProvider? _aiProvider;
+  final SearchAiProvider? _aiProvider;
   final FreeQueryTranslator? _freeTranslator;
   final List<String> _targetLanguages;
   final MultilingualPatentTerms _multilingualTerms;
   final AppLogger _logger;
 
   /// Runs language detection, normalization, lemmatization, multilingual
-  /// translation (via [GeminiAiProvider] when available, with [GlossaryTranslator]
+  /// translation (via [SearchAiProvider] when available, with [GlossaryTranslator]
   /// + built-in multilingual terms fallback), synonym extraction, and IPC/CPC
   /// classification on [rawQuery].
   Future<PreparedQuery> prepare(
@@ -530,7 +530,7 @@ class QueryPreparationService {
   }) async {
     final local = _translateAnalyzed(analyzed);
 
-    GeminiQueryRefinement? aiRefinement;
+    AiQueryRefinement? aiRefinement;
     if (_aiProvider != null &&
         analyzed.normalized.extractedPatentNumber == null &&
         cancelToken?.isCancelled != true) {
@@ -995,7 +995,7 @@ class QueryPreparationService {
 
   static List<Patent> _blendRerankScores(
     List<Patent> ranked,
-    Map<String, GeminiRerankScore> rerankScores,
+    Map<String, AiRerankScore> rerankScores,
   ) {
     final blended = ranked.map((patent) {
       final aiScore = rerankScores[patent.id] ?? rerankScores[patent.number];

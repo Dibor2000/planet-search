@@ -260,7 +260,7 @@ void main() {
   );
 
   testWidgets(
-    'AI modes: Local and Google Gemini BYOK are active while Subscription is disabled with Soon; Gemini key persists and is excluded from .patdata',
+    'AI modes: Local and Custom BYOK provider (URL + API key + optional model) work while Subscription is disabled; key persists and is excluded from .patdata with no Gemini mentions',
     (tester) async {
       await configureViewport(tester, const Size(1280, 900));
       final db = await createReadyDb(tester);
@@ -283,12 +283,17 @@ void main() {
         tester.widget<ModeChip>(byokChip).label,
         'Own API key',
       );
-      expect(find.textContaining('Google Gemini'), findsNothing);
+      expect(find.textContaining('Gemini'), findsNothing);
+      expect(find.textContaining('aistudio'), findsNothing);
       expect(tester.widget<ModeChip>(subChip).enabled, isFalse);
       expect(tester.widget<ModeChip>(subChip).selected, isFalse);
       expect(tester.widget<ModeChip>(subChip).soonLabel, 'Soon');
       expect(
-        find.byKey(const Key('settings_gemini_api_key_field')),
+        find.byKey(const Key('settings_ai_provider_url_field')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const Key('settings_ai_api_key_field')),
         findsNothing,
       );
 
@@ -297,24 +302,41 @@ void main() {
       expect(tester.widget<ModeChip>(localChip).selected, isTrue);
       expect(tester.widget<ModeChip>(subChip).selected, isFalse);
 
-      // Tapping BYOK selects AiMode.byok and reveals the Gemini API key card.
+      // Tapping BYOK selects AiMode.byok and reveals the custom provider card.
       await tapWithScroll(tester, byokChip);
       expect(tester.widget<ModeChip>(byokChip).selected, isTrue);
       expect(tester.widget<ModeChip>(localChip).selected, isFalse);
 
-      final geminiField =
-          find.byKey(const Key('settings_gemini_api_key_field'));
-      expect(geminiField, findsOneWidget);
-      expect(tester.widget<TextField>(geminiField).obscureText, isTrue);
-      expect(find.textContaining('aistudio.google.com/apikey'), findsOneWidget);
+      final urlField = find.byKey(const Key('settings_ai_provider_url_field'));
+      final apiKeyField = find.byKey(const Key('settings_ai_api_key_field'));
+      final modelField = find.byKey(const Key('settings_ai_model_field'));
+      final saveButton = find.byKey(const Key('settings_save_ai_provider_button'));
+      expect(urlField, findsOneWidget);
+      expect(apiKeyField, findsOneWidget);
+      expect(modelField, findsOneWidget);
+      expect(tester.widget<TextField>(apiKeyField).obscureText, isTrue);
+      expect(find.textContaining('Gemini'), findsNothing);
+      expect(find.textContaining('aistudio'), findsNothing);
 
-      await tester.enterText(geminiField, 'AIzaSyTestGeminiKey123');
-      await tapWithScroll(
-        tester,
-        find.byKey(const Key('settings_save_gemini_api_key_button')),
+      // Invalid provider URL displays validation error and does not save.
+      await tester.enterText(urlField, 'not-a-valid-url');
+      await tapWithScroll(tester, saveButton);
+      expect(
+        find.text('Enter a valid http:// or https:// provider URL.'),
+        findsOneWidget,
       );
       expect(
-        find.byKey(const Key('settings_gemini_api_key_saved_banner')),
+        find.byKey(const Key('settings_ai_provider_saved_banner')),
+        findsNothing,
+      );
+
+      // Valid custom provider config saves and persists.
+      await tester.enterText(urlField, 'https://api.deepseek.com/v1');
+      await tester.enterText(apiKeyField, 'sk-custom-test-key-123');
+      await tester.enterText(modelField, 'deepseek-chat');
+      await tapWithScroll(tester, saveButton);
+      expect(
+        find.byKey(const Key('settings_ai_provider_saved_banner')),
         findsOneWidget,
       );
 
@@ -327,11 +349,13 @@ void main() {
       final persisted =
           await container.read(settingsControllerProvider.future);
       expect(persisted.aiMode, AiMode.byok);
-      expect(persisted.geminiApiKey, 'AIzaSyTestGeminiKey123');
+      expect(persisted.aiProviderUrl, 'https://api.deepseek.com/v1');
+      expect(persisted.aiProviderApiKey, 'sk-custom-test-key-123');
+      expect(persisted.aiProviderModel, 'deepseek-chat');
 
-      final rawGemini =
-          await DriftSettingsRepository(db).getSetting('api_key_gemini');
-      expect(rawGemini, 'AIzaSyTestGeminiKey123');
+      final rawKey =
+          await DriftSettingsRepository(db).getSetting('api_key_ai_provider');
+      expect(rawKey, 'sk-custom-test-key-123');
 
       final exportBytes = await tester.runAsync(
         () => PatdataService(db).exportArchive(password: 'test-pass-123'),
@@ -346,15 +370,16 @@ void main() {
       );
       final importedSettings =
           await DriftSettingsRepository(targetDb).getAllSettings();
-      expect(importedSettings.containsKey('api_key_gemini'), isFalse);
+      expect(importedSettings.containsKey('api_key_ai_provider'), isFalse);
 
-      // Verify RU label for BYOK mode.
+      // Verify RU label for BYOK mode and absence of Gemini / aistudio strings.
       await tapWithScroll(tester, find.text('RU'));
       expect(
         tester.widget<ModeChip>(byokChip).label,
         'Свой API-ключ',
       );
-      expect(find.textContaining('Google Gemini'), findsNothing);
+      expect(find.textContaining('Gemini'), findsNothing);
+      expect(find.textContaining('aistudio'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );

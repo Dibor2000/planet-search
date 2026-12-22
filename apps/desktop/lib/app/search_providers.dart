@@ -68,14 +68,27 @@ final patentDictionaryProvider = FutureProvider<PatentDictionary>((ref) async {
 });
 
 /// Provides the local query analysis, translation, classification, and ranking service,
-/// optionally enhanced with Google Gemini BYOK when enabled in Settings.
+/// optionally enhanced with a user-configured AI provider (BYOK) when enabled in Settings.
 final queryPreparationServiceProvider =
     FutureProvider<QueryPreparationService>((ref) async {
   final dictionary = await ref.watch(patentDictionaryProvider.future);
   final settings = await ref.watch(settingsControllerProvider.future);
-  final useGemini = settings.aiMode == AiMode.byok &&
-      settings.geminiApiKey.trim().isNotEmpty &&
+  final aiUrl = settings.aiProviderUrl.trim();
+  final aiKey = settings.aiProviderApiKey.trim();
+  final aiModel = settings.aiProviderModel.trim();
+  final useCustomAi = settings.aiMode == AiMode.byok &&
+      CustomAiProvider.isValidProviderUrl(aiUrl) &&
+      aiKey.isNotEmpty &&
       settings.aiTaskSearch;
+  CustomAiProvider? aiProvider;
+  if (useCustomAi) {
+    aiProvider = CustomAiProvider(
+      baseUrl: aiUrl,
+      apiKey: aiKey,
+      model: aiModel,
+    );
+    ref.onDispose(aiProvider.close);
+  }
   final targetLanguages = settings.searchLanguages.isEmpty
       ? QueryPreparationService.defaultTargetLanguages
       : settings.searchLanguages.toList(growable: false);
@@ -83,9 +96,7 @@ final queryPreparationServiceProvider =
   ref.onDispose(freeTranslator.close);
   return QueryPreparationService(
     dictionary: dictionary,
-    aiProvider: useGemini
-        ? GeminiAiProvider(apiKey: settings.geminiApiKey.trim())
-        : null,
+    aiProvider: aiProvider,
     freeTranslator: freeTranslator,
     targetLanguages: targetLanguages,
   );

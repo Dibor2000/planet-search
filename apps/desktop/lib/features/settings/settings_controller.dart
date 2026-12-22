@@ -66,7 +66,9 @@ class AppSettingsState {
     this.usptoPatentsViewApiKey = '',
     this.usptoOdpApiKey = '',
     this.rospatentApiToken = '',
-    this.geminiApiKey = '',
+    this.aiProviderUrl = '',
+    this.aiProviderApiKey = '',
+    this.aiProviderModel = '',
     this.customSites = const <CustomSiteSource>[],
   });
 
@@ -136,7 +138,9 @@ class AppSettingsState {
   final String usptoPatentsViewApiKey;
   final String usptoOdpApiKey;
   final String rospatentApiToken;
-  final String geminiApiKey;
+  final String aiProviderUrl;
+  final String aiProviderApiKey;
+  final String aiProviderModel;
   final List<CustomSiteSource> customSites;
 
   /// Returns whether VPN/partial-result banners should currently be shown.
@@ -174,7 +178,9 @@ class AppSettingsState {
     String? usptoPatentsViewApiKey,
     String? usptoOdpApiKey,
     String? rospatentApiToken,
-    String? geminiApiKey,
+    String? aiProviderUrl,
+    String? aiProviderApiKey,
+    String? aiProviderModel,
     List<CustomSiteSource>? customSites,
   }) {
     return AppSettingsState(
@@ -201,7 +207,9 @@ class AppSettingsState {
           usptoPatentsViewApiKey ?? this.usptoPatentsViewApiKey,
       usptoOdpApiKey: usptoOdpApiKey ?? this.usptoOdpApiKey,
       rospatentApiToken: rospatentApiToken ?? this.rospatentApiToken,
-      geminiApiKey: geminiApiKey ?? this.geminiApiKey,
+      aiProviderUrl: aiProviderUrl ?? this.aiProviderUrl,
+      aiProviderApiKey: aiProviderApiKey ?? this.aiProviderApiKey,
+      aiProviderModel: aiProviderModel ?? this.aiProviderModel,
       customSites: customSites != null
           ? List<CustomSiteSource>.unmodifiable(customSites)
           : this.customSites,
@@ -226,7 +234,9 @@ class AppSettingsState {
         other.usptoPatentsViewApiKey == usptoPatentsViewApiKey &&
         other.usptoOdpApiKey == usptoOdpApiKey &&
         other.rospatentApiToken == rospatentApiToken &&
-        other.geminiApiKey == geminiApiKey &&
+        other.aiProviderUrl == aiProviderUrl &&
+        other.aiProviderApiKey == aiProviderApiKey &&
+        other.aiProviderModel == aiProviderModel &&
         _listEquals(other.customSites, customSites);
   }
 
@@ -246,7 +256,9 @@ class AppSettingsState {
         usptoPatentsViewApiKey,
         usptoOdpApiKey,
         rospatentApiToken,
-        geminiApiKey,
+        aiProviderUrl,
+        aiProviderApiKey,
+        aiProviderModel,
         Object.hashAll(customSites),
       );
 
@@ -286,7 +298,10 @@ class SettingsController extends AsyncNotifier<AppSettingsState> {
       'api_key_uspto_patentsview';
   static const String usptoOdpApiKeySetting = 'api_key_uspto_odp';
   static const String rospatentApiTokenSetting = 'api_key_rospatent_token';
-  static const String geminiApiKeySetting = 'api_key_gemini';
+  static const String aiProviderUrlSetting = 'ai_provider_url';
+  static const String aiProviderApiKeySetting = 'api_key_ai_provider';
+  static const String aiProviderModelSetting = 'ai_provider_model';
+  static const String legacyGeminiApiKeySetting = 'api_key_gemini';
 
   @override
   Future<AppSettingsState> build() async {
@@ -345,7 +360,11 @@ class SettingsController extends AsyncNotifier<AppSettingsState> {
       usptoPatentsViewApiKey: (raw[usptoPatentsViewApiKeySetting] ?? '').trim(),
       usptoOdpApiKey: (raw[usptoOdpApiKeySetting] ?? '').trim(),
       rospatentApiToken: (raw[rospatentApiTokenSetting] ?? '').trim(),
-      geminiApiKey: (raw[geminiApiKeySetting] ?? '').trim(),
+      aiProviderUrl: (raw[aiProviderUrlSetting] ?? '').trim(),
+      aiProviderApiKey: (raw[aiProviderApiKeySetting] ?? '').trim().isNotEmpty
+          ? (raw[aiProviderApiKeySetting] ?? '').trim()
+          : (raw[legacyGeminiApiKeySetting] ?? '').trim(),
+      aiProviderModel: (raw[aiProviderModelSetting] ?? '').trim(),
       customSites: List<CustomSiteSource>.unmodifiable(
         _decodeCustomSites(raw[customSitesKey]),
       ),
@@ -503,14 +522,31 @@ class SettingsController extends AsyncNotifier<AppSettingsState> {
     ]);
   }
 
-  /// Saves the optional Google Gemini API key (excluded from `.patdata` exports).
-  Future<void> saveGeminiApiKey(String key) async {
-    final trimmed = key.trim();
+  /// Saves the custom AI provider endpoint URL, API key (excluded from
+  /// `.patdata` exports), and optional model identifier.
+  Future<void> saveAiProviderConfig({
+    required String providerUrl,
+    required String apiKey,
+    String model = '',
+  }) async {
+    final trimmedUrl = providerUrl.trim();
+    final trimmedKey = apiKey.trim();
+    final trimmedModel = model.trim();
     final current = state.valueOrNull ?? const AppSettingsState();
-    state = AsyncData(current.copyWith(geminiApiKey: trimmed));
-    await ref
-        .read(settingsRepositoryProvider)
-        .setSetting(geminiApiKeySetting, trimmed);
+    state = AsyncData(
+      current.copyWith(
+        aiProviderUrl: trimmedUrl,
+        aiProviderApiKey: trimmedKey,
+        aiProviderModel: trimmedModel,
+      ),
+    );
+    final repo = ref.read(settingsRepositoryProvider);
+    await Future.wait<void>(<Future<void>>[
+      repo.setSetting(aiProviderUrlSetting, trimmedUrl),
+      repo.setSetting(aiProviderApiKeySetting, trimmedKey),
+      repo.setSetting(aiProviderModelSetting, trimmedModel),
+      repo.setSetting(legacyGeminiApiKeySetting, ''),
+    ]);
   }
 
   /// Updates the active [AiMode] ([AiMode.local] and [AiMode.byok] are supported).

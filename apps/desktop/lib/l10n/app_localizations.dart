@@ -1424,7 +1424,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAiModeDescription.
   ///
   /// In ru, this message translates to:
-  /// **'Локальный режим работает офлайн на устройстве. Свой API-ключ добавляет бесплатное облачное расширение запросов и переранжирование; облачная подписка появится позже.'**
+  /// **'Локальный режим работает офлайн на устройстве. Свой API-ключ позволяет подключить любого совместимого ИИ-провайдера по ссылке и ключу для расширения запросов и переранжирования; облачная подписка появится позже.'**
   String get settingsAiModeDescription;
 
   /// No description provided for @settingsAiModeLocal.
@@ -1451,35 +1451,65 @@ abstract class AppLocalizations {
   /// **'Облачная подписка ИИ появится в следующих версиях'**
   String get settingsAiModeSoonTooltip;
 
-  /// No description provided for @settingsGeminiApiKeyTitle.
+  /// No description provided for @settingsAiProviderTitle.
   ///
   /// In ru, this message translates to:
-  /// **'API-ключ для ИИ-поиска'**
-  String get settingsGeminiApiKeyTitle;
+  /// **'Свой ИИ-провайдер'**
+  String get settingsAiProviderTitle;
 
-  /// No description provided for @settingsGeminiApiKeyLabel.
+  /// No description provided for @settingsAiProviderHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Укажите ссылку API любого совместимого ИИ-провайдера (OpenAI-совместимый API, OpenRouter, DeepSeek, Anthropic, локальный Ollama/LM Studio и др.) и свой API-ключ. Ключ хранится локально и не включается в экспорт .patdata.'**
+  String get settingsAiProviderHint;
+
+  /// No description provided for @settingsAiProviderUrlLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ссылка провайдера (URL)'**
+  String get settingsAiProviderUrlLabel;
+
+  /// No description provided for @settingsAiProviderUrlPlaceholder.
+  ///
+  /// In ru, this message translates to:
+  /// **'https://api.openai.com/v1'**
+  String get settingsAiProviderUrlPlaceholder;
+
+  /// No description provided for @settingsAiProviderUrlInvalid.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите корректную ссылку провайдера с http:// или https://.'**
+  String get settingsAiProviderUrlInvalid;
+
+  /// No description provided for @settingsAiApiKeyLabel.
   ///
   /// In ru, this message translates to:
   /// **'API-ключ'**
-  String get settingsGeminiApiKeyLabel;
+  String get settingsAiApiKeyLabel;
 
-  /// No description provided for @settingsGeminiApiKeyHint.
+  /// No description provided for @settingsAiModelLabel.
   ///
   /// In ru, this message translates to:
-  /// **'Получите бесплатный ключ на aistudio.google.com/apikey. Хранится локально и не включается в экспорт .patdata.'**
-  String get settingsGeminiApiKeyHint;
+  /// **'Модель (необязательно)'**
+  String get settingsAiModelLabel;
 
-  /// No description provided for @settingsGeminiApiKeySaveButton.
+  /// No description provided for @settingsAiModelPlaceholder.
   ///
   /// In ru, this message translates to:
-  /// **'Сохранить ключ'**
-  String get settingsGeminiApiKeySaveButton;
+  /// **'например, gpt-4o-mini, deepseek-chat, claude-3-5-haiku-latest'**
+  String get settingsAiModelPlaceholder;
 
-  /// No description provided for @settingsGeminiApiKeySavedMessage.
+  /// No description provided for @settingsAiProviderSaveButton.
   ///
   /// In ru, this message translates to:
-  /// **'API-ключ сохранён и активен для ИИ-поиска.'**
-  String get settingsGeminiApiKeySavedMessage;
+  /// **'Сохранить'**
+  String get settingsAiProviderSaveButton;
+
+  /// No description provided for @settingsAiProviderSavedMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки ИИ-провайдера сохранены и активны для поиска.'**
+  String get settingsAiProviderSavedMessage;
 
   /// No description provided for @settingsAiTasksTitle.
   ///
@@ -3646,7 +3676,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsApiKeysGuideBody.
   ///
   /// In ru, this message translates to:
-  /// **'Большинство встроенных источников работает без API-ключей. Ключи нужны только для официальных спецреестров и опционального ИИ-расширения:\n\n1. EPO OPS (Европейское патентное ведомство — Consumer Key и Secret):\n• Зарегистрируйтесь на developers.epo.org.\n• Перейдите в «My Apps» → «Add a new app» и подключите доступ к OPS.\n• Скопируйте Consumer Key и Consumer Secret в поля ниже.\n\n2. USPTO PatentsView:\n• Запросите бесплатный ключ на patentsview.org/apis/keyrequest.\n• Подтвердите email и вставьте полученный ключ.\n\n3. USPTO ODP (Open Data Portal):\n• Зарегистрируйтесь на data.uspto.gov (аккаунт MyUSPTO).\n• Создайте API-ключ в разделе настроек API личного кабинета.\n\n4. Роспатент / ФИПС API:\n• Зарегистрируйтесь на searchplatform.rospatent.gov.ru.\n• Скопируйте Bearer-токен доступа из личного кабинета.\n• Примечание: базовый поиск работает и без токена.\n\n5. API-ключ для ИИ-поиска (опционально, бесплатно):\n• Откройте aistudio.google.com/apikey, войдите, нажмите «Create API key» и вставьте ключ в разделе «Настройки → ИИ → Свой API-ключ».\n\nВсе ключи хранятся строго локально и исключаются из экспорта .patdata.'**
+  /// **'Большинство встроенных источников работает без API-ключей. Ключи нужны только для официальных спецреестров и опционального ИИ-расширения:\n\n1. EPO OPS (Европейское патентное ведомство — Consumer Key и Secret):\n• Зарегистрируйтесь на developers.epo.org.\n• Перейдите в «My Apps» → «Add a new app» и подключите доступ к OPS.\n• Скопируйте Consumer Key и Consumer Secret в поля ниже.\n\n2. USPTO PatentsView:\n• Запросите бесплатный ключ на patentsview.org/apis/keyrequest.\n• Подтвердите email и вставьте полученный ключ.\n\n3. USPTO ODP (Open Data Portal):\n• Зарегистрируйтесь на data.uspto.gov (аккаунт MyUSPTO).\n• Создайте API-ключ в разделе настроек API личного кабинета.\n\n4. Роспатент / ФИПС API:\n• Зарегистрируйтесь на searchplatform.rospatent.gov.ru.\n• Скопируйте Bearer-токен доступа из личного кабинета.\n• Примечание: базовый поиск работает и без токена.\n\n5. Провайдер для ИИ-поиска (опционально):\n• В разделе «Настройки → ИИ → Свой API-ключ» укажите ссылку API любого совместимого провайдера (OpenAI-совместимый API, OpenRouter, DeepSeek, Anthropic или локальный Ollama/LM Studio), свой API-ключ и при желании название модели.\n\nВсе ключи хранятся строго локально и исключаются из экспорта .patdata.'**
   String get settingsApiKeysGuideBody;
 
   /// No description provided for @settingsTermsOfUseButton.
