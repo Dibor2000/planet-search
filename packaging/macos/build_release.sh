@@ -60,6 +60,7 @@ OUT_DMG="$OUT_DIR/$DMG_FILENAME"
 MANIFEST="$OUT_DIR/$MANIFEST_FILENAME"
 
 STAGING=""
+RELINK_DIR=""
 PBXPROJ_BACKUP=""
 PODFILE_BACKUP=""
 
@@ -74,6 +75,9 @@ cleanup() {
   fi
   if [[ -n "$STAGING" && -d "$STAGING" ]]; then
     rm -rf "$STAGING"
+  fi
+  if [[ -n "$RELINK_DIR" && -d "$RELINK_DIR" ]]; then
+    rm -rf "$RELINK_DIR"
   fi
 }
 trap cleanup EXIT
@@ -134,6 +138,132 @@ echo "==> Building Flutter macOS Release (target: ${TARGET_DEPLOYMENT})"
 if [[ ! -d "$APP_BUNDLE" ]]; then
   echo "ERROR: Expected app bundle not found at: $APP_BUNDLE" >&2
   exit 1
+fi
+
+if [[ "$BIGSUR" == "true" ]]; then
+  echo "==> Relinking App.framework via app-aot-assembly + Apple clang for macOS 11 Big Sur dyld compatibility"
+  APP_DYLIB="$APP_BUNDLE/Contents/Frameworks/App.framework/Versions/A/App"
+  if [[ ! -f "$APP_DYLIB" ]]; then
+    APP_DYLIB="$APP_BUNDLE/Contents/Frameworks/App.framework/App"
+  fi
+  if [[ ! -f "$APP_DYLIB" ]]; then
+    echo "ERROR: App.framework binary not found in $APP_BUNDLE" >&2
+    exit 1
+  fi
+
+  ORIG_INSTALL_NAME="$(otool -D "$APP_DYLIB" | awk 'NR==2{print $1}')"
+  if [[ -z "$ORIG_INSTALL_NAME" ]]; then
+    ORIG_INSTALL_NAME="@rpath/App.framework/App"
+  fi
+  ORIG_ARCHS="$(lipo -archs "$APP_DYLIB" 2>/dev/null || true)"
+  echo "    Original App.framework archs: ${ORIG_ARCHS:-unknown}, install_name: $ORIG_INSTALL_NAME"
+
+  FLUTTER_BIN="$(command -v flutter)"
+  FLUTTER_REAL="$(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$FLUTTER_BIN" 2>/dev/null || readlink -f "$FLUTTER_BIN" 2>/dev/null || echo "$FLUTTER_BIN")"
+  FLUTTER_ROOT="$(cd "$(dirname "$FLUTTER_REAL")/.." && pwd)"
+  echo "    FLUTTER_ROOT: $FLUTTER_ROOT"
+
+  APP_DILL="$(find "$DESKTOP_DIR/.dart_tool/flutter_build" -name 'app.dill' -type f -exec ls -t {} + 2>/dev/null | head -n 1 || true)"
+  if [[ -z "$APP_DILL" || ! -f "$APP_DILL" ]]; then
+    echo "ERROR: Could not locate compiled app.dill under $DESKTOP_DIR/.dart_tool/flutter_build" >&2
+    exit 1
+  fi
+  echo "    Using app.dill: $APP_DILL"
+
+  ENGINE_CACHE="$FLUTTER_ROOT/bin/cache/artifacts/engine"
+  GEN_SNAPSHOT_X64="$(find "$ENGINE_CACHE" -path '*darwin*release*' -name 'gen_snapshot_x64' -type f -print -quit 2>/dev/null || true)"
+  GEN_SNAPSHOT_ARM64="$(find "$ENGINE_CACHE" -path '*darwin*release*' -name 'gen_snapshot_arm64' -type f -print -quit 2>/dev/null || true)"
+  if [[ -z "$GEN_SNAPSHOT_X64" ]]; then
+    echo "ERROR: Could not locate gen_snapshot_x64 under $ENGINE_CACHE" >&2
+    exit 1
+  fi
+  echo "    gen_snapshot_x64:   $GEN_SNAPSHOT_X64"
+  echo "    gen_snapshot_arm64: ${GEN_SNAPSHOT_ARM64:-not found}"
+
+  RELINK_DIR="$(mktemp -d)"
+  LIPO_INPUTS=()
+
+  echo "    Generating x86_64 AOT assembly snapshot..."
+  "$GEN_SNAPSHOT_X64" \
+    --deterministic \
+    --snapshot_kind=app-aot-assembly \
+    --assembly="$RELINK_DIR/snapshot_x64.S" \
+    "$APP_DILL"
+  echo "    Linking x86_64 App.framework slice (mmacosx-version-min=10.15)..."
+  xcrun clang -arch x86_64 -mmacosx-version-min=10.15 -dynamiclib \
+    -Wl,-install_name,"$ORIG_INSTALL_NAME" \
+    -o "$RELINK_DIR/App_x64" \
+    "$RELINK_DIR/snapshot_x64.S"
+  xcrun strip -x "$RELINK_DIR/App_x64"
+  LIPO_INPUTS+=("$RELINK_DIR/App_x64")
+
+  if [[ "$ORIG_ARCHS" == *"arm64"* ]]; then
+    if [[ -z "$GEN_SNAPSHOT_ARM64" ]]; then
+      echo "ERROR: Original App.framework includes arm64, but gen_snapshot_arm64 was not found under $ENGINE_CACHE" >&2
+      exit 1
+    fi
+    echo "    Generating arm64 AOT assembly snapshot..."
+    "$GEN_SNAPSHOT_ARM64" \
+      --deterministic \
+      --snapshot_kind=app-aot-assembly \
+      --assembly="$RELINK_DIR/snapshot_arm64.S" \
+      "$APP_DILL"
+    echo "    Linking arm64 App.framework slice (mmacosx-version-min=11.0)..."
+    xcrun clang -arch arm64 -mmacosx-version-min=11.0 -dynamiclib \
+      -Wl,-install_name,"$ORIG_INSTALL_NAME" \
+      -o "$RELINK_DIR/App_arm64" \
+      "$RELINK_DIR/snapshot_arm64.S"
+    xcrun strip -x "$RELINK_DIR/App_arm64"
+    LIPO_INPUTS+=("$RELINK_DIR/App_arm64")
+  fi
+
+  lipo -create "${LIPO_INPUTS[@]}" -output "$APP_DYLIB"
+  echo "    Rebuilt App.framework archs: $(lipo -archs "$APP_DYLIB")"
+
+  echo "==> Verifying Big Sur Mach-O load commands and dlsym exports"
+  otool -arch x86_64 -l "$APP_DYLIB" | grep -E 'cmd (LC_DYLD_INFO|LC_DYLD_CHAINED_FIXUPS|LC_DYLD_EXPORTS_TRIE)|minos|sdk' || true
+  if ! otool -arch x86_64 -l "$APP_DYLIB" | grep -q 'LC_DYLD_INFO_ONLY'; then
+    echo "ERROR: Rebuilt x86_64 App.framework does not contain LC_DYLD_INFO_ONLY" >&2
+    exit 1
+  fi
+  nm -arch x86_64 -gU "$APP_DYLIB"
+
+  cat > "$RELINK_DIR/verify_dlsym.c" <<'EOF'
+#include <dlfcn.h>
+#include <stdio.h>
+
+int main(int argc, char** argv) {
+  if (argc < 2) {
+    fprintf(stderr, "Usage: %s <path-to-App-dylib>\n", argv[0]);
+    return 2;
+  }
+  void* h = dlopen(argv[1], RTLD_NOW);
+  if (!h) {
+    fprintf(stderr, "dlopen failed: %s\n", dlerror());
+    return 1;
+  }
+  void* vm_data = dlsym(h, "kDartVmSnapshotData");
+  void* vm_inst = dlsym(h, "kDartVmSnapshotInstructions");
+  void* iso_data = dlsym(h, "kDartIsolateSnapshotData");
+  void* iso_inst = dlsym(h, "kDartIsolateSnapshotInstructions");
+  void* uni_data = dlsym(h, "kDartSnapshotData");
+  void* uni_text = dlsym(h, "kDartSnapshotText");
+
+  int has_split = vm_data && vm_inst && iso_data && iso_inst;
+  int has_uni = uni_data && uni_text;
+  printf("dlsym split: vm_data=%p vm_inst=%p iso_data=%p iso_inst=%p\n",
+         vm_data, vm_inst, iso_data, iso_inst);
+  printf("dlsym unified: data=%p text=%p\n", uni_data, uni_text);
+  if (!has_split && !has_uni) {
+    fprintf(stderr, "ERROR: Missing expected Dart AOT snapshot symbols via dlsym\n");
+    return 1;
+  }
+  printf("verify_dlsym: OK (%s)\n", has_split ? "split" : "unified");
+  return 0;
+}
+EOF
+  xcrun clang -arch x86_64 -o "$RELINK_DIR/verify_dlsym" "$RELINK_DIR/verify_dlsym.c"
+  "$RELINK_DIR/verify_dlsym" "$APP_DYLIB"
 fi
 
 echo "==> Verifying built bundle metadata"

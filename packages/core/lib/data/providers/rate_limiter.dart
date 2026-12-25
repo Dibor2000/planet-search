@@ -82,8 +82,28 @@ class RateLimiter {
 
     final waiter = _RateLimiterWaiter(Completer<void>(), cancelToken);
     _waiters.addLast(waiter);
+
+    void Function()? onCancel;
+    if (cancelToken != null) {
+      onCancel = () {
+        if (!waiter.completer.isCompleted) {
+          _waiters.remove(waiter);
+          waiter.completer.completeError(
+            ProviderCancelledException.forProvider(providerId: providerId),
+          );
+        }
+      };
+      cancelToken.addListener(onCancel);
+    }
+
     _pump();
-    await waiter.completer.future;
+    try {
+      await waiter.completer.future;
+    } finally {
+      if (onCancel != null) {
+        cancelToken?.removeListener(onCancel);
+      }
+    }
 
     if (cancelToken?.isCancelled == true) {
       release();

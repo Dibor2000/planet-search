@@ -156,7 +156,7 @@ class CustomSitePatentProvider implements PatentProvider {
 
     try {
       return parseResponse(
-        response.body,
+        utf8.decode(response.bodyBytes, allowMalformed: true),
         requestUri: uri,
         contentType: response.headers['content-type'],
         page: page,

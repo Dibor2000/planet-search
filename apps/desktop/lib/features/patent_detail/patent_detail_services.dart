@@ -33,7 +33,9 @@ abstract interface class ExternalUrlLauncher {
   Future<bool> launch(String url);
 }
 
-/// Windows implementation of [ExternalUrlLauncher] using `cmd /c start "" <url>`.
+/// Windows implementation of [ExternalUrlLauncher] using `rundll32.exe`
+/// `url.dll,FileProtocolHandler` so URLs containing `&` are not split or
+/// interpreted by `cmd.exe`.
 class WindowsExternalUrlLauncher implements ExternalUrlLauncher {
   const WindowsExternalUrlLauncher();
 
@@ -45,8 +47,8 @@ class WindowsExternalUrlLauncher implements ExternalUrlLauncher {
     }
     try {
       final process = await Process.start(
-        'cmd',
-        <String>['/c', 'start', '', uri.toString()],
+        'rundll32.exe',
+        <String>['url.dll,FileProtocolHandler', uri.toString()],
         runInShell: false,
       );
       final exitCode = await process.exitCode;

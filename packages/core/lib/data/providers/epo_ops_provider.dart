@@ -237,14 +237,14 @@ class EpoOpsPatentProvider implements PatentProvider {
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw ProviderException(
-        'EPO OPS search failed with HTTP ${response.statusCode}: ${response.body}',
+        'EPO OPS search failed with HTTP ${response.statusCode}: ${utf8.decode(response.bodyBytes, allowMalformed: true)}',
         providerId: providerId,
         statusCode: response.statusCode,
       );
     }
 
     return parseSearchResponse(
-      response.body,
+      utf8.decode(response.bodyBytes, allowMalformed: true),
       page: page,
       pageSize: pageSize,
     );
@@ -279,7 +279,9 @@ class EpoOpsPatentProvider implements PatentProvider {
       );
     }
 
-    var patent = parseBiblioResponse(biblioResponse.body);
+    var patent = parseBiblioResponse(
+      utf8.decode(biblioResponse.bodyBytes, allowMalformed: true),
+    );
     if (patent == null) {
       return null;
     }
@@ -388,7 +390,9 @@ class EpoOpsPatentProvider implements PatentProvider {
       );
     }
 
-    return parseImagesResponse(response.body).images;
+    return parseImagesResponse(
+      utf8.decode(response.bodyBytes, allowMalformed: true),
+    ).images;
   }
 
   @override
@@ -420,7 +424,9 @@ class EpoOpsPatentProvider implements PatentProvider {
       );
     }
 
-    return parseImagesResponse(response.body).pdfUrl;
+    return parseImagesResponse(
+      utf8.decode(response.bodyBytes, allowMalformed: true),
+    ).pdfUrl;
   }
 
   /// Parses an EPO OPS `/published-data/search` XML payload.
@@ -747,7 +753,9 @@ class EpoOpsPatentProvider implements PatentProvider {
       );
     }
 
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    final decoded = jsonDecode(
+      utf8.decode(response.bodyBytes, allowMalformed: true),
+    ) as Map<String, dynamic>;
     final token = decoded['access_token'] as String?;
     if (token == null || token.isEmpty) {
       throw const ProviderAuthException(
@@ -817,7 +825,7 @@ class EpoOpsPatentProvider implements PatentProvider {
         cancelToken: cancelToken,
       );
       if (response.statusCode >= 200 && response.statusCode < 300) {
-        return response.body;
+        return utf8.decode(response.bodyBytes, allowMalformed: true);
       }
       return null;
     } on ProviderCancelledException {

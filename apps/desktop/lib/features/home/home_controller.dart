@@ -659,6 +659,7 @@ class HomeController extends Notifier<HomeState> {
                 final historyFiltersJson = _buildHistoryFiltersJson(
                   mode: mode,
                   adv: adv,
+                  rawQuery: trimmed,
                 );
                 final historyFuture =
                     ref.read(searchHistoryRepositoryProvider).addEntry(
@@ -886,6 +887,9 @@ class HomeController extends Notifier<HomeState> {
     final parsedMode = SearchMode.fromStorageKey(item.mode);
     final effectiveMode =
         parsedMode.isEnabled ? parsedMode : state.selectedMode;
+    final restoredAdv = effectiveMode == SearchMode.advanced
+        ? _parseAdvancedFromFiltersJson(item.filtersJson)
+        : null;
     if (effectiveMode != SearchMode.copyright &&
         effectiveMode != SearchMode.patentability) {
       final snapshot = await ref
@@ -910,13 +914,17 @@ class HomeController extends Notifier<HomeState> {
           clearCurrentProgress: true,
           wasCancelled: false,
           resultsFilter: const ResultsFilterState(),
+          advancedParams: restoredAdv?.params ?? state.advancedParams,
           showAdvancedForm: false,
         );
         return;
       }
     }
-    state = state.copyWith(selectedMode: effectiveMode);
-    await submitSearch(item.query);
+    state = state.copyWith(
+      selectedMode: effectiveMode,
+      advancedParams: restoredAdv?.params ?? state.advancedParams,
+    );
+    await submitSearch(restoredAdv?.rawQuery ?? item.query);
   }
 
   /// Executes a [SavedSearch], restoring its locally saved snapshot if present
@@ -925,6 +933,9 @@ class HomeController extends Notifier<HomeState> {
     final parsedMode = SearchMode.fromStorageKey(savedSearch.mode);
     final effectiveMode =
         parsedMode.isEnabled ? parsedMode : state.selectedMode;
+    final restoredAdv = effectiveMode == SearchMode.advanced
+        ? _parseAdvancedFromFiltersJson(savedSearch.filtersJson)
+        : null;
     if (effectiveMode != SearchMode.copyright &&
         effectiveMode != SearchMode.patentability) {
       final snapshot = await ref
@@ -949,13 +960,17 @@ class HomeController extends Notifier<HomeState> {
           clearCurrentProgress: true,
           wasCancelled: false,
           resultsFilter: const ResultsFilterState(),
+          advancedParams: restoredAdv?.params ?? state.advancedParams,
           showAdvancedForm: false,
         );
         return;
       }
     }
-    state = state.copyWith(selectedMode: effectiveMode);
-    await submitSearch(savedSearch.query);
+    state = state.copyWith(
+      selectedMode: effectiveMode,
+      advancedParams: restoredAdv?.params ?? state.advancedParams,
+    );
+    await submitSearch(restoredAdv?.rawQuery ?? savedSearch.query);
   }
 
   /// Resets active search results back to the centered hero search state.
@@ -1280,6 +1295,7 @@ class HomeController extends Notifier<HomeState> {
   String _buildHistoryFiltersJson({
     required SearchMode mode,
     AdvancedSearchParams? adv,
+    String? rawQuery,
   }) {
     final payload = <String, dynamic>{
       'sessionId': currentSessionId,
@@ -1287,6 +1303,8 @@ class HomeController extends Notifier<HomeState> {
     };
     if (mode == SearchMode.advanced && adv != null && adv.hasAnyFilter) {
       payload['advanced'] = <String, dynamic>{
+        if (rawQuery != null && rawQuery.trim().isNotEmpty)
+          'rawQuery': rawQuery.trim(),
         if (adv.applicant.trim().isNotEmpty) 'applicant': adv.applicant.trim(),
         if (adv.inventor.trim().isNotEmpty) 'inventor': adv.inventor.trim(),
         if (adv.ipcCpc.trim().isNotEmpty) 'ipcCpc': adv.ipcCpc.trim(),
@@ -1297,6 +1315,51 @@ class HomeController extends Notifier<HomeState> {
       };
     }
     return jsonEncode(payload);
+  }
+
+  static ({AdvancedSearchParams params, String? rawQuery})?
+      _parseAdvancedFromFiltersJson(String? filtersJson) {
+    if (filtersJson == null || filtersJson.trim().isEmpty) {
+      return null;
+    }
+    try {
+      final decoded = jsonDecode(filtersJson);
+      if (decoded is! Map<String, dynamic>) {
+        return null;
+      }
+      final rawAdv = decoded['advanced'];
+      if (rawAdv is! Map<String, dynamic>) {
+        return null;
+      }
+      final rawCountries = rawAdv['countries'];
+      final countries = rawCountries is List
+          ? rawCountries
+              .map((c) => c.toString().trim().toUpperCase())
+              .where((c) => c.isNotEmpty)
+              .toSet()
+          : const <String>{};
+      final rawStatus = rawAdv['status'] as String?;
+      final status = rawStatus == null
+          ? null
+          : PatentStatus.values.where((s) => s.name == rawStatus).firstOrNull;
+      final rawQuery = rawAdv['rawQuery'] as String?;
+      final trimmedRawQuery =
+          rawQuery != null && rawQuery.trim().isNotEmpty ? rawQuery.trim() : null;
+      return (
+        params: AdvancedSearchParams(
+          applicant: (rawAdv['applicant'] as String?) ?? '',
+          inventor: (rawAdv['inventor'] as String?) ?? '',
+          ipcCpc: (rawAdv['ipcCpc'] as String?) ?? '',
+          countries: Set<String>.unmodifiable(countries),
+          yearFrom: (rawAdv['yearFrom'] as num?)?.toInt(),
+          yearTo: (rawAdv['yearTo'] as num?)?.toInt(),
+          status: status,
+        ),
+        rawQuery: trimmedRawQuery,
+      );
+    } on FormatException {
+      return null;
+    }
   }
 
   static int _modeCategory(SearchMode mode) {

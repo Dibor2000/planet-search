@@ -578,10 +578,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           begin: const Offset(0, 0.04),
           end: Offset.zero,
         ).animate(
-          CurvedAnimation(
-            parent: animation,
-            curve: Curves.easeOutCubic,
-          ),
+          animation.drive(CurveTween(curve: Curves.easeOutCubic)),
         );
         return FadeTransition(
           opacity: animation,

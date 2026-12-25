@@ -343,5 +343,76 @@ void main() {
 
       await service.dispose();
     });
+
+    test('resolves 2-hop English pivot chain (de->en->ru) when direct pack is absent',
+        () async {
+      final tempDir = await Directory.systemTemp.createTemp('ct2_pivot_');
+      addTearDown(() async {
+        if (await tempDir.exists()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+
+      Future<void> writePack(String id, String src, String tgt) async {
+        final dir = Directory('${tempDir.path}${Platform.pathSeparator}$id');
+        await dir.create(recursive: true);
+        await File('${dir.path}${Platform.pathSeparator}manifest.json')
+            .writeAsString('''
+{
+  "schemaVersion": 1,
+  "packId": "$id",
+  "srcLang": "$src",
+  "tgtLang": "$tgt",
+  "version": "0.1.0",
+  "baseModel": "Helsinki-NLP/opus-mt-$src-$tgt",
+  "license": "CC-BY-4.0",
+  "files": []
+}
+''');
+      }
+
+      await writePack('patent-translator-de-en', 'de', 'en');
+
+      final packManager = LanguagePackManager(packsDirectory: tempDir);
+      final ffiBackend = CTranslate2FfiBackend(
+        packManager: packManager,
+        libraryPath: 'non_existent_patent_translator_ffi.dll',
+      );
+
+      // Missing en->ru second hop => chain unresolved.
+      await expectLater(
+        () => ffiBackend.translateBatch(
+          const <String>['Hallo'],
+          sourceLang: 'de',
+          targetLang: 'ru',
+        ),
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            contains('No verified language pack installed for de->ru'),
+          ),
+        ),
+      );
+
+      // Installing en->ru completes the 2-hop pivot chain; now it proceeds to library loading.
+      await writePack('patent-translator-en-ru', 'en', 'ru');
+      await expectLater(
+        () => ffiBackend.translateBatch(
+          const <String>['Hallo'],
+          sourceLang: 'de',
+          targetLang: 'ru',
+        ),
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            contains('unavailable'),
+          ),
+        ),
+      );
+
+      await ffiBackend.dispose();
+    });
   });
 }

@@ -666,4 +666,64 @@ void main() {
       <String>{'US1000001A1', 'EP2000002A1'},
     );
   });
+
+  test('circuit-breaks provider after first timeout or transport failure in batch', () async {
+    final limiter = RateLimiter(
+      maxRequests: 10,
+      perDuration: const Duration(seconds: 1),
+      maxConcurrent: 1,
+    );
+    addTearDown(limiter.dispose);
+
+    var failingCalls = 0;
+    final failingProvider = _FakePatentProvider(
+      id: 'epo_ops',
+      onSearch: (_, cancelToken) => limiter.run(
+        () async {
+          failingCalls++;
+          await Future<void>.delayed(const Duration(milliseconds: 10));
+          throw const ProviderTimeoutException(
+            'connection timed out',
+            providerId: 'epo_ops',
+          );
+        },
+        cancelToken: cancelToken,
+      ),
+    );
+    final healthyProvider = _FakePatentProvider(
+      id: 'rospatent_opendata',
+      onSearch: (_, __) async => const SearchResult(
+        totalCount: 1,
+        items: <Patent>[
+          Patent(
+            id: 'ru-cb-1',
+            source: 'rospatent_opendata',
+            number: 'RU2800001C1',
+            country: 'RU',
+            title: 'Датчик температуры',
+            language: 'ru',
+          ),
+        ],
+      ),
+    );
+
+    final events = await service
+        .executeSearch(
+          query: 'датчик температуры мембрана электролит',
+          providers: <PatentProvider>[failingProvider, healthyProvider],
+          exactThreshold: 5,
+          enableExpandedFallback: false,
+        )
+        .toList();
+
+    final completed = events.last;
+    expect(completed.stage, SearchStage.completed);
+    expect(failingCalls, equals(1));
+    final epoErrors = completed.result!.providerErrors
+        .where((e) => e.providerId == 'epo_ops')
+        .toList();
+    expect(epoErrors, hasLength(1));
+    expect(epoErrors.single.error, isA<ProviderTimeoutException>());
+    expect(completed.result!.items.map((p) => p.number), contains('RU2800001C1'));
+  });
 }

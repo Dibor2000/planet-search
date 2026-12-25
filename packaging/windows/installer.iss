@@ -11,7 +11,7 @@
 
 #define MyAppName "Patent Search"
 #define MyAppPublisher "Patent Search"
-#define MyAppURL "https://github.com/patent-search/patent-search"
+#define MyAppURL "https://github.com/Dibor2000/planet-search"
 #define MyAppExeName "patent_search_desktop.exe"
 #define BuildReleaseDir "..\..\apps\desktop\build\windows\x64\runner\Release"
 #define PatdataProgId "PatentSearch.PatdataArchive"
@@ -105,11 +105,11 @@ Name: "associatepatdata"; Description: "{cm:AssocFileExtension,{#MyAppName},.pat
 
 [Files]
 Source: "{#BuildReleaseDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: core
-Source: "langpacks\en-ru\*"; DestDir: "{localappdata}\com.patentsearch\patent_search_desktop\translator_packs\en-ru"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: langpacks\en_ru
-Source: "langpacks\ru-en\*"; DestDir: "{localappdata}\com.patentsearch\patent_search_desktop\translator_packs\ru-en"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: langpacks\ru_en
-Source: "langpacks\de-ru\*"; DestDir: "{localappdata}\com.patentsearch\patent_search_desktop\translator_packs\de-ru"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: langpacks\de_ru
-Source: "langpacks\zh-ru\*"; DestDir: "{localappdata}\com.patentsearch\patent_search_desktop\translator_packs\zh-ru"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: langpacks\zh_ru
-Source: "langpacks\ja-ru\*"; DestDir: "{localappdata}\com.patentsearch\patent_search_desktop\translator_packs\ja-ru"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: langpacks\ja_ru
+Source: "langpacks\en-ru\*"; DestDir: "{userappdata}\com.patentsearch\patent_search_desktop\translator_packs\patent-translator-en-ru"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: langpacks\en_ru
+Source: "langpacks\ru-en\*"; DestDir: "{userappdata}\com.patentsearch\patent_search_desktop\translator_packs\patent-translator-ru-en"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: langpacks\ru_en
+Source: "langpacks\de-ru\*"; DestDir: "{userappdata}\com.patentsearch\patent_search_desktop\translator_packs\patent-translator-de-en"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: langpacks\de_ru
+Source: "langpacks\zh-ru\*"; DestDir: "{userappdata}\com.patentsearch\patent_search_desktop\translator_packs\patent-translator-zh-en"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: langpacks\zh_ru
+Source: "langpacks\ja-ru\*"; DestDir: "{userappdata}\com.patentsearch\patent_search_desktop\translator_packs\patent-translator-ja-en"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: langpacks\ja_ru
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"

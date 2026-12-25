@@ -1029,6 +1029,22 @@ class QueryPreparationService {
     final providerById = <String, PatentProvider>{
       for (final provider in providers) provider.id: provider,
     };
+    final providerTokens = <String, CancellationToken>{};
+    final parentListeners = <void Function()>[];
+    for (final provider in providers) {
+      final childToken = CancellationToken();
+      providerTokens[provider.id] = childToken;
+      if (cancelToken != null) {
+        void listener() => childToken.cancel();
+        parentListeners.add(listener);
+        cancelToken.addListener(listener);
+        if (cancelToken.isCancelled) {
+          childToken.cancel();
+        }
+      }
+    }
+    final succeededInBatch = <String>{};
+    final trippedProviders = <String>{};
     final total = plans.length;
     var completed = 0;
 
@@ -1038,6 +1054,7 @@ class QueryPreparationService {
         completed++;
         return;
       }
+      final providerToken = providerTokens[provider.id]!;
       try {
         if (cancelToken?.isCancelled == true) {
           completed++;
@@ -1053,11 +1070,26 @@ class QueryPreparationService {
           }
           return;
         }
+        if (providerToken.isCancelled) {
+          completed++;
+          if (!controller.isClosed) {
+            controller.add((
+              items: const <Patent>[],
+              succeededProviderId: null,
+              error: null,
+              completedPlans: completed,
+              totalPlans: total,
+              cancelled: false,
+            ));
+          }
+          return;
+        }
         final result = await provider.search(
           plan.searchQuery,
-          cancelToken: cancelToken,
+          cancelToken: providerToken,
         );
         completed++;
+        succeededInBatch.add(provider.id);
         if (!controller.isClosed) {
           controller.add((
             items: result.items,
@@ -1077,26 +1109,38 @@ class QueryPreparationService {
             error: null,
             completedPlans: completed,
             totalPlans: total,
-            cancelled: true,
+            cancelled: cancelToken?.isCancelled == true,
           ));
         }
       } catch (error, stackTrace) {
         completed++;
-        _logger.warning(
-          'Search tier ${plan.tier.name} (${plan.language ?? 'default'}) '
-          'failed for ${provider.id}',
-          error,
-          stackTrace,
-        );
+        final shouldTrip = !succeededInBatch.contains(provider.id) &&
+            _isProviderUnavailableError(error);
+        final isFirstTrip = shouldTrip && trippedProviders.add(provider.id);
+        if (isFirstTrip) {
+          providerToken.cancel();
+        }
+        final suppressDuplicate =
+            shouldTrip && !isFirstTrip && trippedProviders.contains(provider.id);
+        if (!suppressDuplicate) {
+          _logger.warning(
+            'Search tier ${plan.tier.name} (${plan.language ?? 'default'}) '
+            'failed for ${provider.id}',
+            error,
+            stackTrace,
+          );
+        }
         if (!controller.isClosed) {
           controller.add((
             items: const <Patent>[],
             succeededProviderId: null,
-            error: ProviderFailure(
-              providerId: provider.id,
-              error: error,
-              stackTrace: stackTrace,
-            ),
+            error: suppressDuplicate
+                ? null
+                : ProviderFailure(
+                    providerId: provider.id,
+                    error: error,
+                    stackTrace: stackTrace,
+                  ),
             completedPlans: completed,
             totalPlans: total,
             cancelled: cancelToken?.isCancelled == true,
@@ -1107,6 +1151,11 @@ class QueryPreparationService {
 
     unawaited(
       Future.wait(futures).whenComplete(() {
+        if (cancelToken != null) {
+          for (final listener in parentListeners) {
+            cancelToken.removeListener(listener);
+          }
+        }
         if (!controller.isClosed) {
           unawaited(controller.close());
         }
@@ -1114,6 +1163,19 @@ class QueryPreparationService {
     );
 
     return controller.stream;
+  }
+
+  static bool _isProviderUnavailableError(Object error) {
+    if (error is ProviderTimeoutException ||
+        error is ProviderRateLimitException ||
+        error is ProviderAuthException) {
+      return true;
+    }
+    if (error is ProviderException) {
+      final code = error.statusCode;
+      return code == 429 || (code != null && code >= 500) || error.cause != null;
+    }
+    return false;
   }
 
   static List<Patent> _blendRerankScores(

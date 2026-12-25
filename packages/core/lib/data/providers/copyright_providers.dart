@@ -97,7 +97,9 @@ class CrossRefCopyrightProvider implements CopyrightProvider {
     }
 
     try {
-      return parseSearchResponse(response.body);
+      return parseSearchResponse(
+        utf8.decode(response.bodyBytes, allowMalformed: true),
+      );
     } catch (error, stackTrace) {
       _logger.warning('CrossRef response parse error', error, stackTrace);
       throw ProviderException(
@@ -340,7 +342,9 @@ class OpenLibraryCopyrightProvider implements CopyrightProvider {
     }
 
     try {
-      return parseSearchResponse(response.body);
+      return parseSearchResponse(
+        utf8.decode(response.bodyBytes, allowMalformed: true),
+      );
     } catch (error, stackTrace) {
       _logger.warning('OpenLibrary response parse error', error, stackTrace);
       throw ProviderException(

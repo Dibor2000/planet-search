@@ -171,6 +171,39 @@ void main() {
       );
       limiter.dispose();
     });
+
+    test('immediately cancels queued waiter when token is cancelled', () async {
+      final limiter = RateLimiter(
+        maxRequests: 1,
+        perDuration: const Duration(seconds: 10),
+        maxConcurrent: 1,
+      );
+      final releaseFirst = Completer<void>();
+      final firstStarted = Completer<void>();
+
+      final firstFuture = limiter.run(() async {
+        firstStarted.complete();
+        await releaseFirst.future;
+        return 1;
+      });
+      await firstStarted.future;
+
+      final queuedToken = CancellationToken();
+      final queuedFuture = limiter.run(
+        () async => 2,
+        cancelToken: queuedToken,
+      );
+
+      queuedToken.cancel();
+      await expectLater(
+        queuedFuture.timeout(const Duration(milliseconds: 500)),
+        throwsA(isA<ProviderCancelledException>()),
+      );
+
+      releaseFirst.complete();
+      expect(await firstFuture, equals(1));
+      limiter.dispose();
+    });
   });
 
   group('ResilientHttpClient', () {

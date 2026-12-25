@@ -118,7 +118,7 @@ class OpenAlexOnlineProvider implements PatentProvider {
 
     try {
       return parseSearchResponse(
-        response.body,
+        utf8.decode(response.bodyBytes, allowMalformed: true),
         page: page,
         pageSize: pageSize,
       );
@@ -169,7 +169,9 @@ class OpenAlexOnlineProvider implements PatentProvider {
     }
 
     try {
-      final decoded = jsonDecode(response.body);
+      final decoded = jsonDecode(
+        utf8.decode(response.bodyBytes, allowMalformed: true),
+      );
       if (decoded is! Map<String, dynamic>) {
         return null;
       }

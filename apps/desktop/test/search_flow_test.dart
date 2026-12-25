@@ -685,8 +685,15 @@ void main() {
       );
 
       await enterAndSubmitQuery(tester, 'battery electrolyte');
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 250));
+      for (var i = 0; i < 40; i++) {
+        if (find
+            .byKey(const Key('search_in_progress_results_banner'))
+            .evaluate()
+            .isNotEmpty) {
+          break;
+        }
+        await tester.pump(const Duration(milliseconds: 25));
+      }
 
       // Fast result must be visible with the in-progress intermediate banner!
       expect(find.byKey(const Key('search_in_progress_results_banner')), findsOneWidget);

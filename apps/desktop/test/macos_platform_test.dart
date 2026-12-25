@@ -98,6 +98,80 @@ void main() {
       final second = await storage.getOrCreateKey();
       expect(second, equals(first));
     });
+
+    test('mirrors Keychain-saved key to fallback file for lock recovery',
+        () async {
+      final tempDir = Directory.systemTemp.createTempSync('mac_key_mirror_');
+      addTearDown(() {
+        if (tempDir.existsSync()) {
+          tempDir.deleteSync(recursive: true);
+        }
+      });
+
+      var keychainLocked = false;
+      final storage = MacOsSecureKeyStorage(
+        processRunner: (exe, args) async {
+          if (keychainLocked) {
+            return ProcessResult(0, 1, '', 'Keychain locked');
+          }
+          if (args.contains('find-generic-password')) {
+            return ProcessResult(0, 44, '', 'item not found');
+          }
+          if (args.contains('add-generic-password')) {
+            return ProcessResult(0, 0, '', '');
+          }
+          return ProcessResult(0, 0, '', '');
+        },
+        supportDirProvider: () async => tempDir,
+      );
+
+      final created = await storage.getOrCreateKey();
+      final keyFile =
+          File(p.join(tempDir.path, MacOsSecureKeyStorage.fallbackKeyFileName));
+      expect(keyFile.existsSync(), isTrue);
+      expect(keyFile.readAsStringSync().trim(), equals(created));
+
+      keychainLocked = true;
+      final recovered = await storage.getOrCreateKey();
+      expect(recovered, equals(created));
+    });
+  });
+
+  group('resolveDefaultUpdateManifestUri', () {
+    test('selects manifest URL based on platform and macOS version', () {
+      expect(
+        resolveDefaultUpdateManifestUri(
+          isMacOS: false,
+          osVersion: 'Windows 11',
+          envOverride: '',
+        ).toString(),
+        equals(kDefaultUpdateManifestUrl),
+      );
+      expect(
+        resolveDefaultUpdateManifestUri(
+          isMacOS: true,
+          osVersion: 'Version 11.7.11 (Build 20G1443)',
+          envOverride: '',
+        ).toString(),
+        equals(kDefaultMacOsBigSurUpdateManifestUrl),
+      );
+      expect(
+        resolveDefaultUpdateManifestUri(
+          isMacOS: true,
+          osVersion: 'Version 15.2 (Build 24C101)',
+          envOverride: '',
+        ).toString(),
+        equals(kDefaultMacOsUpdateManifestUrl),
+      );
+      expect(
+        resolveDefaultUpdateManifestUri(
+          isMacOS: true,
+          osVersion: 'Version 11.7.11',
+          envOverride: 'https://example.test/custom_manifest.json',
+        ).toString(),
+        equals('https://example.test/custom_manifest.json'),
+      );
+    });
   });
 
   group('macOS launchers', () {

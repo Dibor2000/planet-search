@@ -437,6 +437,45 @@ class CTranslate2FfiBackend implements TranslationBackend {
     }
   }
 
+  Future<List<InstalledLanguagePack>?> _resolvePackChain({
+    required String sourceLang,
+    required String targetLang,
+  }) async {
+    final src = sourceLang.trim().toLowerCase();
+    final dst = targetLang.trim().toLowerCase();
+    if (src.isEmpty || dst.isEmpty || src == dst) {
+      return null;
+    }
+
+    final direct = await _packManager.getInstalledPack(
+      sourceLang: src,
+      targetLang: dst,
+    );
+    if (direct != null) {
+      return <InstalledLanguagePack>[direct];
+    }
+
+    if (src != 'en' && dst != 'en') {
+      final toEn = await _packManager.getInstalledPack(
+        sourceLang: src,
+        targetLang: 'en',
+      );
+      if (toEn == null) {
+        return null;
+      }
+      final fromEn = await _packManager.getInstalledPack(
+        sourceLang: 'en',
+        targetLang: dst,
+      );
+      if (fromEn == null) {
+        return null;
+      }
+      return <InstalledLanguagePack>[toEn, fromEn];
+    }
+
+    return null;
+  }
+
   @override
   Future<bool> isAvailable({
     required String sourceLang,
@@ -444,11 +483,11 @@ class CTranslate2FfiBackend implements TranslationBackend {
   }) async {
     if (_disposed) return false;
     try {
-      final pack = await _packManager.getInstalledPack(
+      final chain = await _resolvePackChain(
         sourceLang: sourceLang,
         targetLang: targetLang,
       );
-      if (pack == null) {
+      if (chain == null || chain.isEmpty) {
         return false;
       }
       return await _ensureLibraryLoaded();
@@ -457,45 +496,17 @@ class CTranslate2FfiBackend implements TranslationBackend {
     }
   }
 
-  @override
-  Future<List<String>> translateBatch(
-    List<String> texts, {
-    required String sourceLang,
-    required String targetLang,
+  Future<List<String>> _translateSingleHop(
+    List<String> texts,
+    InstalledLanguagePack pack, {
     int? beamSize,
     int? maxDecodingLength,
     CancellationToken? cancellationToken,
   }) async {
-    if (_disposed) {
-      throw StateError('CTranslate2FfiBackend has been disposed.');
-    }
-    cancellationToken?.throwIfCancelled();
-
-    if (texts.isEmpty) {
-      return const <String>[];
-    }
-
-    final InstalledLanguagePack? pack = await _packManager.getInstalledPack(
-      sourceLang: sourceLang,
-      targetLang: targetLang,
-    );
-    if (pack == null) {
-      throw StateError(
-        'No verified language pack installed for $sourceLang->$targetLang.',
-      );
-    }
-
     final verified = await _packManager.verifyPackIntegrity(pack.manifest.packId);
     if (!verified) {
       throw StateError(
         'Language pack ${pack.manifest.packId} failed SHA-256 verification.',
-      );
-    }
-
-    final libReady = await _ensureLibraryLoaded();
-    if (!libReady) {
-      throw StateError(
-        'Native library ${defaultLibraryName()} is unavailable.',
       );
     }
 
@@ -537,6 +548,55 @@ class CTranslate2FfiBackend implements TranslationBackend {
     return (response['translations'] as List<dynamic>)
         .map((e) => e.toString())
         .toList(growable: false);
+  }
+
+  @override
+  Future<List<String>> translateBatch(
+    List<String> texts, {
+    required String sourceLang,
+    required String targetLang,
+    int? beamSize,
+    int? maxDecodingLength,
+    CancellationToken? cancellationToken,
+  }) async {
+    if (_disposed) {
+      throw StateError('CTranslate2FfiBackend has been disposed.');
+    }
+    cancellationToken?.throwIfCancelled();
+
+    if (texts.isEmpty) {
+      return const <String>[];
+    }
+
+    final chain = await _resolvePackChain(
+      sourceLang: sourceLang,
+      targetLang: targetLang,
+    );
+    if (chain == null || chain.isEmpty) {
+      throw StateError(
+        'No verified language pack installed for $sourceLang->$targetLang.',
+      );
+    }
+
+    final libReady = await _ensureLibraryLoaded();
+    if (!libReady) {
+      throw StateError(
+        'Native library ${defaultLibraryName()} is unavailable.',
+      );
+    }
+
+    var current = texts;
+    for (final pack in chain) {
+      cancellationToken?.throwIfCancelled();
+      current = await _translateSingleHop(
+        current,
+        pack,
+        beamSize: beamSize,
+        maxDecodingLength: maxDecodingLength,
+        cancellationToken: cancellationToken,
+      );
+    }
+    return current;
   }
 
   @override

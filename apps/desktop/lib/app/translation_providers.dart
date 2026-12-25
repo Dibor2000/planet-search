@@ -85,7 +85,9 @@ typedef AiPatentBlockTranslator = Future<String> Function({
 /// when BYOK AI credentials are not configured.
 final aiPatentTranslatorProvider = Provider<AiPatentBlockTranslator?>((ref) {
   final settings = ref.watch(settingsControllerProvider).valueOrNull;
-  if (settings == null || settings.aiMode != AiMode.byok) {
+  if (settings == null ||
+      settings.aiMode != AiMode.byok ||
+      !settings.aiTaskTranslation) {
     return null;
   }
 

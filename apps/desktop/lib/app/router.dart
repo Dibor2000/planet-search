@@ -42,11 +42,7 @@ CustomTransitionPage<T> _buildSlidePage<T>({
     reverseTransitionDuration: duration,
     child: child,
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      final curved = CurvedAnimation(
-        parent: animation,
-        curve: Curves.easeOutCubic,
-        reverseCurve: Curves.easeInCubic,
-      );
+      final curved = animation.drive(CurveTween(curve: Curves.easeOutCubic));
       return FadeTransition(
         opacity: curved,
         child: SlideTransition(

@@ -237,7 +237,8 @@ void main() {
         });
 
         final mockClient = _FakeUpdateHttpClient((request) async {
-          if (request.url.path.endsWith('update_manifest.json')) {
+          if (request.url.path.contains('update_manifest') &&
+              request.url.path.endsWith('.json')) {
             return http.StreamedResponse(
               Stream<List<int>>.value(utf8.encode(manifestJson)),
               200,
@@ -423,7 +424,8 @@ void main() {
         });
 
         final mockClient = _FakeUpdateHttpClient((request) async {
-          if (request.url.path.endsWith('update_manifest.json')) {
+          if (request.url.path.contains('update_manifest') &&
+              request.url.path.endsWith('.json')) {
             return http.StreamedResponse(
               Stream<List<int>>.value(utf8.encode(manifestJson)),
               200,

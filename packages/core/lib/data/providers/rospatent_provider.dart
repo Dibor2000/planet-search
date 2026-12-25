@@ -814,7 +814,7 @@ class RospatentApiProvider implements PatentProvider {
     }
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw ProviderException(
-        'Rospatent API search failed with HTTP ${response.statusCode}: ${response.body}',
+        'Rospatent API search failed with HTTP ${response.statusCode}: ${utf8.decode(response.bodyBytes, allowMalformed: true)}',
         providerId: providerId,
         statusCode: response.statusCode,
       );
@@ -866,7 +866,7 @@ class RospatentApiProvider implements PatentProvider {
     }
     if (searchResponse.statusCode < 200 || searchResponse.statusCode >= 300) {
       throw ProviderException(
-        'Rospatent API search failed with HTTP ${searchResponse.statusCode}: ${searchResponse.body}',
+        'Rospatent API search failed with HTTP ${searchResponse.statusCode}: ${utf8.decode(searchResponse.bodyBytes, allowMalformed: true)}',
         providerId: providerId,
         statusCode: searchResponse.statusCode,
       );

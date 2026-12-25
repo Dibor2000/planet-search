@@ -238,14 +238,14 @@ class UsptoPatentProvider implements PatentProvider {
     }
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw ProviderException(
-        'PatentsView search failed with HTTP ${response.statusCode}: ${response.body}',
+        'PatentsView search failed with HTTP ${response.statusCode}: ${utf8.decode(response.bodyBytes, allowMalformed: true)}',
         providerId: providerId,
         statusCode: response.statusCode,
       );
     }
 
     return parsePatentsViewSearchResponse(
-      response.body,
+      utf8.decode(response.bodyBytes, allowMalformed: true),
       page: query.page < 1 ? 1 : query.page,
       pageSize: query.pageSize.clamp(1, 100),
     );
@@ -489,13 +489,15 @@ class UsptoPatentProvider implements PatentProvider {
     }
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw ProviderException(
-        'USPTO ODP request failed with HTTP ${response.statusCode}: ${response.body}',
+        'USPTO ODP request failed with HTTP ${response.statusCode}: ${utf8.decode(response.bodyBytes, allowMalformed: true)}',
         providerId: providerId,
         statusCode: response.statusCode,
       );
     }
 
-    return parseOdpDetailsResponse(response.body);
+    return parseOdpDetailsResponse(
+      utf8.decode(response.bodyBytes, allowMalformed: true),
+    );
   }
 
   Patent _parsePatentsViewItem(Map<String, dynamic> item) {

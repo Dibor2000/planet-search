@@ -11,19 +11,47 @@ import 'package:path_provider/path_provider.dart';
 /// Current desktop application semantic version.
 const String kAppVersion = '1.0.0';
 
-/// Default remote update manifest URL (overridable via `--dart-define` or Riverpod).
-const String kDefaultUpdateManifestUrl = String.fromEnvironment(
-  'UPDATE_MANIFEST_URL',
-  defaultValue:
-      'https://github.com/patentsearch/patent-search/releases/latest/download/update_manifest.json',
-);
+/// Optional build-time override passed via `--dart-define=UPDATE_MANIFEST_URL=...`.
+const String kDefaultUpdateManifestUrlOverride =
+    String.fromEnvironment('UPDATE_MANIFEST_URL');
+
+/// Default remote update manifest URL for Windows releases.
+const String kDefaultUpdateManifestUrl =
+    'https://github.com/Dibor2000/planet-search/releases/latest/download/update_manifest.json';
+
+/// Default remote update manifest URL for macOS 12+ releases.
+const String kDefaultMacOsUpdateManifestUrl =
+    'https://github.com/Dibor2000/planet-search/releases/latest/download/update_manifest_macos.json';
+
+/// Default remote update manifest URL for macOS 11 (Big Sur) releases.
+const String kDefaultMacOsBigSurUpdateManifestUrl =
+    'https://github.com/Dibor2000/planet-search/releases/latest/download/update_manifest_macos_bigsur.json';
+
+/// Selects the default update manifest [Uri] for the host OS and version.
+Uri resolveDefaultUpdateManifestUri({
+  required bool isMacOS,
+  String osVersion = '',
+  String envOverride = kDefaultUpdateManifestUrlOverride,
+}) {
+  final override = envOverride.trim();
+  if (override.isNotEmpty) {
+    return Uri.parse(override);
+  }
+  if (isMacOS) {
+    if (RegExp(r'\b11(\.\d+)*\b').hasMatch(osVersion)) {
+      return Uri.parse(kDefaultMacOsBigSurUpdateManifestUrl);
+    }
+    return Uri.parse(kDefaultMacOsUpdateManifestUrl);
+  }
+  return Uri.parse(kDefaultUpdateManifestUrl);
+}
 
 /// Launches a downloaded and SHA-256-verified desktop installer.
 abstract interface class UpdateInstallerLauncher {
   Future<bool> launch(File installerFile);
 }
 
-/// Windows implementation of [UpdateInstallerLauncher] using `cmd /c start`.
+/// Windows implementation of [UpdateInstallerLauncher] launching the installer directly.
 class WindowsUpdateInstallerLauncher implements UpdateInstallerLauncher {
   const WindowsUpdateInstallerLauncher();
 
@@ -34,9 +62,10 @@ class WindowsUpdateInstallerLauncher implements UpdateInstallerLauncher {
     }
     try {
       await Process.start(
-        'cmd',
-        <String>['/c', 'start', '', installerFile.path],
+        installerFile.path,
+        const <String>[],
         mode: ProcessStartMode.detached,
+        runInShell: false,
       );
       return true;
     } catch (_) {
@@ -78,7 +107,10 @@ final updateServiceProvider = Provider<UpdateService>((ref) {
 
 /// Provides the remote update manifest [Uri].
 final updateManifestUriProvider = Provider<Uri>((ref) {
-  return Uri.parse(kDefaultUpdateManifestUrl);
+  return resolveDefaultUpdateManifestUri(
+    isMacOS: Platform.isMacOS,
+    osVersion: Platform.operatingSystemVersion,
+  );
 });
 
 /// Provides the current application version string compared against remote manifests.

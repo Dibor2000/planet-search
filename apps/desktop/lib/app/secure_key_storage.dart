@@ -228,6 +228,7 @@ class MacOsSecureKeyStorage implements DbKeyStorage {
   }
 
   Future<void> _writeKey(String key) async {
+    var keychainWritten = false;
     try {
       final result = await _processRunner(
         '/usr/bin/security',
@@ -242,11 +243,19 @@ class MacOsSecureKeyStorage implements DbKeyStorage {
           key,
         ],
       );
-      if (result.exitCode == 0) {
-        return;
-      }
+      keychainWritten = result.exitCode == 0;
     } catch (_) {
       // Fall through to local fallback file if Keychain is locked/unavailable.
+    }
+
+    // Always mirror the key to the chmod-600 app support file so an ad-hoc
+    // app update or locked Keychain never causes a new random key to lock the
+    // user out of their existing encrypted SQLite database.
+    if (keychainWritten) {
+      try {
+        await _writeFallbackFile(key);
+      } catch (_) {}
+      return;
     }
 
     await _writeFallbackFile(key);
